@@ -8,7 +8,9 @@ advisory as GitHub returned it, and the containers that were running.
 Run from repo root with:
     python3 -m unittest discover tests/
 """
+import json
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,24 +45,34 @@ CLICKHOUSE_1385 = {
 
 
 def fake_run(plausible_tag="v3.2.0", extra=(), built="2026-05-15T09:19:45Z",
-             clickhouse="24.12.6.70", postgres=False):
+             clickhouse="24.12.6.70", postgres=False, retagged=False):
     # Shaped like the real commands: `docker ps` has no image-id field (that
     # assumption crashed the first live run), so ids come from `docker inspect`.
+    # `retagged`: postgres:16-alpine was pulled again but the container not
+    # recreated, so `docker ps` shows a bare id and the image has no RepoDigests.
     rows = [f"plausible-plausible-1\tghcr.io/plausible/community-edition:{plausible_tag}",
             "plausible-plausible_events_db-1\tclickhouse/clickhouse-server:24.12-alpine",
             *(["plausible-plausible_db-1\tpostgres:16-alpine"] if postgres else []),
             *extra]
+    configured = dict(r.split("\t") for r in rows)
+    if retagged:
+        rows = [r.replace("postgres:16-alpine", "f46107955874") for r in rows]
     ids = {"plausible-plausible-1": "sha256:p", "plausible-plausible_events_db-1": "sha256:c",
            "plausible-plausible_db-1": "sha256:d"}
 
     def run(cmd):
         if cmd[:2] == ["docker", "ps"]:
             assert "ImageID" not in cmd[-1], "docker ps --format has no ImageID field"
-            return "\n".join(rows) + "\n"
+            names_only = "{{.Image}}" not in cmd[-1]
+            return "\n".join(r.split("\t")[0] if names_only else r for r in rows) + "\n"
         if cmd[:2] == ["docker", "inspect"]:
-            return ids.get(cmd[-1], "sha256:other") + "\n"
+            image_id = ids.get(cmd[-1], "sha256:other")
+            return cmd[3].replace("{{.Config.Image}}", configured[cmd[-1]]).replace(
+                "{{.Image}}", image_id) + "\n"
         if cmd[:3] == ["docker", "image", "inspect"]:
             created = built if cmd[3] != "sha256:c" else "2025-03-11T12:17:16Z"
+            if retagged and cmd[3] == "sha256:d":
+                return f"{created}\t[]\tarm64\n"
             return f'{created}\t["repo@sha256:{cmd[3][-1]}-pulled"]\tarm64\n'  # RepoDigests
         if cmd[:2] == ["docker", "exec"]:
             if cmd[2] == "plausible-plausible_db-1":
@@ -216,6 +228,14 @@ class Check(unittest.TestCase):
         self.assertIn("still 16.15", of(status, "info")[0]["detail"])
         self.assertIn("Nothing to act on.", ia.render(status))
 
+    def test_a_container_whose_tag_moved_on_is_still_recognised(self):
+        # 2026-12-04: reported as "f46107955874 is running but not in WATCHED".
+        status = self.run_check(plausible_tag="v3.2.1", postgres=True, retagged=True,
+                                newer_build_for=("postgres",))
+        self.assertEqual(ia.actionable(status), [])
+        pg = status["containers"][-1]
+        self.assertEqual((pg["image"], pg["version"]), ("postgres:16-alpine", "16.15"))
+
     def test_a_new_postgres_minor_is_a_notice_naming_it(self):
         status = self.run_check(plausible_tag="v3.2.1", postgres=True,
                                 newer_build_for=("postgres",), registry_pg="16.16")
@@ -245,6 +265,54 @@ class Check(unittest.TestCase):
         self.assertTrue(ia.subject_for(self.run_check(plausible_tag="v3.2.0")).startswith("SECURITY"))
         notice_only = self.run_check(plausible_tag="v3.2.1", newer_build_for=("clickhouse",))
         self.assertTrue(ia.subject_for(notice_only).startswith("Docker images: 1"))
+
+
+class RecheckIfAffected(unittest.TestCase):
+    """Plausible was upgraded on 2026-11-30, the day after the weekly check, and
+    the digest went on reporting the fixed advisory until 2026-12-04."""
+
+    OLD = {"checked_at": "2026-11-29T21:30:02+00:00", "containers": [], "findings": [
+        {"severity": "affected", "container": "plausible-plausible-1", "detail": "3.2.1 is affected"}]}
+
+    def recheck(self, new, old=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "image-advisories.json"
+            path.write_text(json.dumps(old or self.OLD))
+
+            def check():
+                if isinstance(new, Exception):
+                    raise new
+                return new
+            try:
+                ia.recheck_if_affected(path, check)
+            except OSError:
+                pass  # the digest logs it; the saved warning must survive
+            return json.loads(path.read_text())
+
+    def status(self, findings=(), **entry):
+        return {"checked_at": "2026-12-01T22:00:00+00:00", "findings": list(findings),
+                "containers": [{"container": "plausible-plausible-1", **entry}]}
+
+    def test_an_upgrade_clears_the_warning(self):
+        new = self.status(advisories_read=2)
+        self.assertEqual(self.recheck(new), new)
+
+    def test_an_upgrade_to_another_affected_version_still_warns(self):
+        new = self.status(self.OLD["findings"], advisories_read=2)
+        self.assertEqual(of(self.recheck(new), "affected"), self.OLD["findings"])
+
+    def test_a_recheck_that_could_not_tell_keeps_the_warning(self):
+        error = {"severity": "error", "container": "plausible-plausible-1", "detail": "HTTP 403"}
+        gone = {"checked_at": "x", "containers": [], "findings": []}
+        for new in (self.status([error], advisories_read=0), self.status(version="unknown"),
+                    gone, OSError("docker not running")):
+            with self.subTest(new=new):
+                self.assertEqual(self.recheck(new), self.OLD)
+
+    def test_a_clean_status_is_not_rechecked(self):
+        # Otherwise the digest would hide a weekly cron that has stopped running.
+        clean = {"checked_at": "x", "containers": [], "findings": []}
+        self.assertEqual(self.recheck(AssertionError("should not run"), old=clean), clean)
 
 
 if __name__ == "__main__":

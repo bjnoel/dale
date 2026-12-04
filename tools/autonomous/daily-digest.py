@@ -1335,6 +1335,15 @@ def main():
     # 4. Focus tracker
     focus_summary = load_focus_summary(repo_dir)
 
+    # 4a. A security warning is repeated daily from a weekly result, so confirm it
+    # still holds first. On any failure the saved warning stands.
+    if not dry_run:
+        try:
+            import image_advisories
+            image_advisories.recheck_if_affected()
+        except Exception as e:
+            log(f"Warning: image advisory recheck failed: {e}")
+
     # 4b. Publishing pipeline. Wrapped because a broken health reader must not
     # stop the email: this section exists to make silence impossible, so it
     # cannot itself become a new way for the digest not to arrive.

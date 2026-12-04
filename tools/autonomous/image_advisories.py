@@ -179,12 +179,14 @@ def run(cmd):
 
 
 def running_containers(_run=run):
-    # `docker ps --format` has no image-id field; the container's inspect does.
-    out = _run(["docker", "ps", "--format", "{{.Names}}\t{{.Image}}"])
-    containers = [dict(zip(("name", "image"), line.split("\t")))
-                  for line in out.splitlines() if line.strip()]
-    for c in containers:
-        c["image_id"] = _run(["docker", "inspect", "--format", "{{.Image}}", c["name"]]).strip()
+    # Names only from `docker ps`: its image column turns into a bare id once the
+    # tag has been pulled again without recreating the container. Config.Image
+    # keeps the name the container was started with.
+    containers = []
+    for name in _run(["docker", "ps", "--format", "{{.Names}}"]).split():
+        image, image_id = _run(["docker", "inspect", "--format",
+                                "{{.Config.Image}}\t{{.Image}}", name]).strip().split("\t")
+        containers.append({"name": name, "image": image, "image_id": image_id})
     return containers
 
 
@@ -347,6 +349,24 @@ def render(status):
     if not actionable(status):
         lines.append("Nothing to act on.")
     return "\n".join(lines)
+
+
+def recheck_if_affected(status_file=STATUS_FILE, _check=check):
+    """Re-run the check if the saved result names an affected container.
+
+    The daily digest calls this before repeating a warning, because the weekly
+    result outlives the upgrade that fixes it. The new result replaces the old
+    only if it read the advisories for every container the old one named: a
+    check that could not tell must not clear a warning. Never emails."""
+    old = json.loads(Path(status_file).read_text())
+    affected = {f["container"] for f in old["findings"] if f["severity"] == "affected"}
+    if not affected:
+        return
+    new = _check()
+    read = {c["container"] for c in new["containers"] if "advisories_read" in c}
+    errors = {f["container"] for f in new["findings"] if f["severity"] == "error"}
+    if affected <= read - errors:
+        Path(status_file).write_text(json.dumps(new, indent=2) + "\n")
 
 
 def main():
