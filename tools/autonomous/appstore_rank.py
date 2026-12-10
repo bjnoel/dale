@@ -54,6 +54,10 @@ TERMS = {
         "propagation tracker",
         "seedling tracker",
         "harvest tracker",
+        # 2026-12-10 probe: `orchid` added to the en-AU keyword field in 1.0.18.
+        # Top 10 after ~4 weeks earns an orchid custom product page; ~#20 like
+        # bonsai means drop it. Was #46 AU / #96 US before the keyword.
+        "orchid tracker",
     ],
     # broad plant/garden terms: held by PictureThis/Planta, not winnable at 0 ratings
     "broad": [
