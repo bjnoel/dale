@@ -10,9 +10,9 @@
     "max_turns": 200
   },
   "claude": {
-    "model": "claude-opus-5",
+    "model": "claude-opus-5-5",
     "effort": "medium",
-    "note": "Pinned deliberately. Leave either value empty to fall back to the CLI default. Sessions ran claude-sonnet-4-6 (the unpinned default) until 2026-07-30."
+    "note": "Pinned deliberately. Leave either value empty to fall back to the CLI default. Sessions ran claude-sonnet-4-6 (the unpinned default) until 2026-07-30, claude-opus-5 until 2026-12-10. Opus 5.5 needs Claude Code >= 2.1.280 (server upgraded 2.1.71 -> 2.1.337 the same day)."
   },
   "linear": {
     "team": "Dale",
