@@ -979,7 +979,7 @@ def build_html(products: list[dict], nurseries: list[dict], ranked_species: list
         '</select>'
     )
 
-    # Treesmith cross-promo, last block inside <main> (DAL-219). The homepage was
+    # TreeSmith cross-promo, last block inside <main> (DAL-219). The homepage was
     # the only high-traffic page without one: the funnel audit (DAL-218) found
     # /treesmith.html taking 12 visitors a month out of 2,865, with the 225/month
     # homepage contributing none of them. It sits after the subscribe block and

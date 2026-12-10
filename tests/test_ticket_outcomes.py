@@ -79,7 +79,7 @@ class TestNormaliseMetric(unittest.TestCase):
                 self.assertIsNone(to.normalise_metric(prose))
 
     def test_case_and_spacing_insensitive(self):
-        self.assertEqual(to.normalise_metric("Treesmith Downloads"),
+        self.assertEqual(to.normalise_metric("TreeSmith Downloads"),
                          "treesmith_downloads")
 
     def test_empty(self):

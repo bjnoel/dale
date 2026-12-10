@@ -2,7 +2,7 @@
 """
 Build the /treesmith.html landing page on treestock.com.au.
 
-A dedicated pitch page for the Treesmith mobile app, framed for the treestock
+A dedicated pitch page for the TreeSmith mobile app, framed for the treestock
 audience: "you already track varieties on treestock, now track the ones you
 bought." Inbound CTAs from the footer, subscription confirmation page, and
 welcome email all link here, then this page links out to treesmith.app and

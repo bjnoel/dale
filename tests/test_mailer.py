@@ -64,7 +64,7 @@ class ReplyToTest(unittest.TestCase):
     For the whole life of the list we sent From `alerts@mail.treestock.com.au`,
     a subdomain with no MX and no A record, and set no Reply-To at all. So every
     reply to every email ever sent hard-bounced, while the welcome email and the
-    Treesmith intro both told people to "just reply to this email". Nothing
+    TreeSmith intro both told people to "just reply to this email". Nothing
     caught it because nothing looked at the reply path. These tests are that
     look.
     """

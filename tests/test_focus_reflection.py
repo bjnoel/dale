@@ -53,7 +53,7 @@ def _tracker(archived=None):
         "parents": {
             "treestock": "treestock.com.au growth",
             "beestock": "beestock.com.au (discontinued 2026-07-23, frozen static)",
-            "treesmith": "Track A (Treesmith) revenue",
+            "treesmith": "Track A (TreeSmith) revenue",
             "walkthrough": "Track A (Walkthrough, paused) revenue",
             "revenue": "Direct monetisation",
         },
@@ -88,7 +88,7 @@ class ArchivedParentTests(unittest.TestCase):
         self.assertNotIn("beestock", joined)
         self.assertNotIn("walkthrough", joined)
         # Live channels are still offered
-        self.assertIn("Track A (Treesmith) revenue", alts)
+        self.assertIn("Track A (TreeSmith) revenue", alts)
         self.assertIn("Direct monetisation", alts)
 
     def test_the_bug_without_the_filter(self):

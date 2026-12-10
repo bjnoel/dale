@@ -410,7 +410,7 @@ def get_linear_tasks(data_dir):
 
 
 def get_treesmith_status(data_dir):
-    """Render the Treesmith mirror manifest written by refresh_treesmith_status.py.
+    """Render the TreeSmith mirror manifest written by refresh_treesmith_status.py.
 
     Deliberately compact (DAL-179): the mirrors are on local disk, so this block
     tells a session what exists and where, and the session reads the files it
@@ -418,16 +418,16 @@ def get_treesmith_status(data_dir):
     """
     path = os.path.join(data_dir, "treesmith-status.json")
     if not os.path.exists(path):
-        return ("No Treesmith mirror manifest. Run "
+        return ("No TreeSmith mirror manifest. Run "
                 "tools/autonomous/refresh_treesmith_status.py (DAL-179).")
     try:
         with open(path) as f:
             manifest = json.load(f)
     except (json.JSONDecodeError, IOError) as e:
-        return f"Treesmith manifest unreadable: {e}"
+        return f"TreeSmith manifest unreadable: {e}"
 
     lines = [
-        "Benedict's Treesmith repos are mirrored READ-ONLY on this server. Push is",
+        "Benedict's TreeSmith repos are mirrored READ-ONLY on this server. Push is",
         "disabled. Read these paths directly instead of assuming what the app does,",
         "and propose app changes rather than editing the Flutter code.",
         "",
@@ -931,7 +931,7 @@ starting the next.
 ## Today's Data Summary
 {data_summary}
 
-## Treesmith Codebase (read-only mirrors, DAL-179)
+## TreeSmith Codebase (read-only mirrors, DAL-179)
 {treesmith_status}
 
 ## Token Usage History

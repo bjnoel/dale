@@ -109,18 +109,18 @@ send_email = functools.partial(_send_email, user_agent="treestock-variety-alerts
 SITE_URL = "https://treestock.com.au"
 UNSUBSCRIBE_BASE = f"{SITE_URL}/unsubscribe.html"
 
-# Treesmith cross-promo, shown above the unsubscribe footer. Inline styles for
+# TreeSmith cross-promo, shown above the unsubscribe footer. Inline styles for
 # email clients. No em dashes (treestock copy rule).
 TREESMITH_PROMO = (
     '<div style="margin:24px 0 0;padding:16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px">'
-    '<p style="margin:0 0 6px;color:#14532d;font-weight:600;font-size:0.95em">Track your collection with Treesmith</p>'
+    '<p style="margin:0 0 6px;color:#14532d;font-weight:600;font-size:0.95em">Track your collection with TreeSmith</p>'
     '<p style="margin:0 0 10px;color:#166534;font-size:0.85em">'
-    'Treesmith is a mobile app for plant collectors. Catalog every tree, log grafts and harvests, '
+    'TreeSmith is a mobile app for plant collectors. Catalog every tree, log grafts and harvests, '
     'and capture growth photos over time. Built by the same person behind treestock.'
     '</p>'
     f'<a href="{SITE_URL}/treesmith.html?utm_source=treestock&utm_medium=email&utm_campaign=variety-alert" '
     'style="display:inline-block;background:#15803d;color:white;padding:8px 16px;border-radius:6px;'
-    'text-decoration:none;font-size:0.85em;font-weight:500">See Treesmith</a>'
+    'text-decoration:none;font-size:0.85em;font-weight:500">See TreeSmith</a>'
     '</div>'
 )
 

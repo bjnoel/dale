@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Append-only keyword rank series for Treesmith (DAL-257).
+"""Append-only keyword rank series for TreeSmith (DAL-257).
 
 `appstore_rank.py` and `playstore_rank.py` both measure well and neither
 remembers anything. Every comparison to date has been a hand-run two-file diff,

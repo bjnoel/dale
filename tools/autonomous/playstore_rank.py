@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google Play keyword rank measurement for Treesmith.
+"""Google Play keyword rank measurement for TreeSmith.
 
 The Play-side twin of `appstore_rank.py`, sharing its term set rather than
 copying it. Reads the public Play search page (no credentials, no cost) and
@@ -149,7 +149,7 @@ def render(rows_by_country):
     """Render the comparison. Returns plain text."""
     countries = list(rows_by_country.keys())
     lines = []
-    lines.append("Treesmith Google Play keyword rank")
+    lines.append("TreeSmith Google Play keyword rank")
     lines.append("=" * 72)
     lines.append("")
 

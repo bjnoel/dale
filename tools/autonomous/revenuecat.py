@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RevenueCat reader: receipt-grade Treesmith revenue (DAL-265, DEC-260).
+"""RevenueCat reader: receipt-grade TreeSmith revenue (DAL-265, DEC-260).
 
 Why this exists
 ---------------
@@ -298,7 +298,7 @@ def collect(project_id=None, api_key=None, _opener=None):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Read validated Treesmith revenue from RevenueCat.")
+        description="Read validated TreeSmith revenue from RevenueCat.")
     parser.add_argument("--json", action="store_true",
                         help="emit the full summary as JSON")
     args = parser.parse_args(argv)

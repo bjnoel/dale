@@ -203,7 +203,7 @@ class FallbackTests(unittest.TestCase):
     def test_unenriched_species_uses_blurb_and_stays_clean(self):
         self.assertIn("Generic unenriched blurb.", UNENRICHED_PAGE)
         self.assertNotIn('id="sources"', UNENRICHED_PAGE)
-        self.assertIn("Track your collection with Treesmith", UNENRICHED_PAGE)
+        self.assertIn("Track your collection with TreeSmith", UNENRICHED_PAGE)
         self.assertNotIn(EM_DASH, UNENRICHED_PAGE)
         self.assertNotIn(EN_DASH, UNENRICHED_PAGE)
 

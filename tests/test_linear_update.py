@@ -89,11 +89,11 @@ class BlocklistTests(unittest.TestCase):
 
     def test_no_bee_substring_false_positives(self):
         # "bee" as a bare pattern would match "been", "between", "beetle".
-        # These are all legitimate treestock/Treesmith tickets.
+        # These are all legitimate treestock/TreeSmith tickets.
         self.assertAllowed("treestock: species pages have been flat since June")
         self.assertAllowed("treestock: fix ordering between digest and species pages")
         self.assertAllowed("treestock: add fruit fly and beetle pest notes to guides")
-        self.assertAllowed("Treesmith: App Store rating and review audit")
+        self.assertAllowed("TreeSmith: App Store rating and review audit")
         self.assertAllowed(
             "treestock: bare-root season subscriber email",
             "Bare-root stock has been listed by 4 nurseries.",
@@ -113,9 +113,9 @@ class DuplicateTitleTests(unittest.TestCase):
 
     # (identifier, title) pairs as cmd_create assembles them
     BACKLOG = [
-        ("DAL-220", "treestock: Treesmith CTA on nursery pages (Daleys, Ladybird)"),
-        ("DAL-173", "Treesmith: email treestock subscribers about app launch"),
-        ("DAL-221", "treestock: build send_broadcast.py for one-time Treesmith email to all subscribers"),
+        ("DAL-220", "treestock: TreeSmith CTA on nursery pages (Daleys, Ladybird)"),
+        ("DAL-173", "TreeSmith: email treestock subscribers about app launch"),
+        ("DAL-221", "treestock: build send_broadcast.py for one-time TreeSmith email to all subscribers"),
         ("DAL-215", "Regenerate archive_links.json: 11 newly-enabled species have unused RFCA further-reading"),
         ("DAL-84", "treestock: Weekly Facebook content post from digest data"),
     ]
@@ -132,32 +132,32 @@ class DuplicateTitleTests(unittest.TestCase):
     def test_catches_the_real_duplicates(self):
         # DAL-236, created 2026-07-27, duplicating DAL-220 from 2026-07-23
         self.assertFlagged(
-            "Treestock: add Treesmith CTA to nursery pages (follow-up from DAL-218 audit)",
+            "Treestock: add TreeSmith CTA to nursery pages (follow-up from DAL-218 audit)",
             "DAL-220",
         )
         # DAL-226, same session, duplicating DAL-173
         self.assertFlagged(
-            "Treesmith: dedicated one-off email to treestock subscribers pitching the app",
+            "TreeSmith: dedicated one-off email to treestock subscribers pitching the app",
             "DAL-173",
         )
 
     def test_allows_genuinely_distinct_tickets(self):
         self.assertNotFlagged("treestock: bare-root season subscriber email (July-August)")
-        self.assertNotFlagged("Treesmith: verify Android Play Store listing is live and discoverable")
+        self.assertNotFlagged("TreeSmith: verify Android Play Store listing is live and discoverable")
         self.assertNotFlagged("treestock: add app store badge images to /treesmith.html")
-        self.assertNotFlagged("Treesmith: competitive pricing analysis vs plant tracker apps")
+        self.assertNotFlagged("TreeSmith: competitive pricing analysis vs plant tracker apps")
 
     def test_treestock_and_treesmith_are_not_interchangeable(self):
-        # Both site names survive tokenisation, so a Treesmith ticket must not
+        # Both site names survive tokenisation, so a TreeSmith ticket must not
         # collide with the treestock ticket it happens to share words with.
         score = linear_update.title_overlap(
-            "Treesmith: weekly Facebook content post from digest data",
+            "TreeSmith: weekly Facebook content post from digest data",
             "treestock: Weekly Facebook content post from digest data",
         )
         self.assertGreater(score, 0.7, "near-identical titles should still score high")
         self.assertLess(
             linear_update.title_overlap("treestock: nursery scraper health grid",
-                                        "Treesmith: App Store rating and review audit"),
+                                        "TreeSmith: App Store rating and review audit"),
             0.3,
         )
 

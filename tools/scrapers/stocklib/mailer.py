@@ -34,7 +34,7 @@ FROM_NAME = "treestock.com.au"
 #
 # We send From a subdomain with no MX and no A record, so for the whole life of
 # this list every reply to every email we have ever sent hard-bounced, while the
-# welcome email and the Treesmith intro both said "just reply to this email".
+# welcome email and the TreeSmith intro both said "just reply to this email".
 # Nothing detected it because nothing was watching the bounce.
 #
 # This is the apex, which carries Benedict's Fastmail MX, and it is a person's

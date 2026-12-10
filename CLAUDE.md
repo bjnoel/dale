@@ -32,10 +32,10 @@ work out, you are expected to say "tell him he's dreaming" and move on.
 
 ## The Two Tracks
 
-### Track A — Treesmith (Revenue Track / Mobile App)
+### Track A — TreeSmith (Revenue Track / Mobile App)
 **Goal:** $100/month recurring from Pro subscriptions
 
-Treesmith is Benedict's Flutter mobile app for tracking plants, grafts, photos,
+TreeSmith is Benedict's Flutter mobile app for tracking plants, grafts, photos,
 activities, and an interactive GPS garden map. Apple has approved the first release
 (v1.0.1+13). Lives outside this repo at `/Users/bjnoel/Projects/treesmith-app`
 (Flutter) and `/Users/bjnoel/Projects/treesmith-web` (Astro companion site:
@@ -53,7 +53,7 @@ index/privacy/terms).
   period; Pro and local data are unaffected.
 
 Do not describe Pro as a subscription or list cloud backup as a Pro feature.
-Getting this wrong put incorrect pricing on treestock, the Treesmith homepage,
+Getting this wrong put incorrect pricing on treestock, the TreeSmith homepage,
 the press kit and the Terms of Service (all corrected 2026-07-27).
 
 **Dale's role:** Growth, marketing, app store optimisation (ASO), content,
@@ -65,8 +65,8 @@ The Astro web companion is fair game for Dale to edit directly.
 sources, activity logs, garden mapping). Treestock provides a built-in audience of
 exactly the right buyers.
 
-### Track B — treestock.com.au (Audience/Moat + Treesmith Funnel)
-**Goal:** Grow the audience, then drive Pro signups for Treesmith
+### Track B — treestock.com.au (Audience/Moat + TreeSmith Funnel)
+**Goal:** Grow the audience, then drive Pro signups for TreeSmith
 
 Nobody in Australia is aggregating rare fruit nursery stock across nurseries, tracking
 prices over time, or alerting collectors when sought-after varieties come into stock.
@@ -76,12 +76,12 @@ Benedict is embedded in the WA rare fruit community and attends meets in person.
 1. Monitor key nurseries (Daleys, Ross Creek Tropicals, Heritage Fruit Trees, Exotica,
    Ladybird, etc.). Track stock, prices, availability. (Live since 2026-03-05.)
 2. Free alerts for the community to build audience. (Live: variety + species alerts.)
-3. ~~Cross-promote Treesmith on the site to convert tracking-curious collectors into Pro
+3. ~~Cross-promote TreeSmith on the site to convert tracking-curious collectors into Pro
    subscribers.~~ **DEAD, measured twice (DEC-241, DEC-325).** Over 6 months treestock
    sent 3,132 outbound clicks and **1** of them reached an app store. In the 30 days to
    2026-08-27, with every promo surface live and tagged, it was **0** while total outbound
    clicks grew 64%. The blocks stay (they cost nothing and are honest) but they are
-   decoration, not a monetisation path. Do NOT propose new treestock->Treesmith funnel
+   decoration, not a monetisation path. Do NOT propose new treestock->TreeSmith funnel
    work, CTA placement, or /treesmith.html conversion tickets.
 4. Optional later: paid tier on treestock itself for power users (price history, trend
    data, seasonal patterns).
@@ -124,7 +124,7 @@ prospect briefs stay intact in case Benedict revisits, but:
 - Tass1 Trees and Leeming Fruit Trees remain hard-blocked via `state/ticket-blocklist.json`
 
 **Why paused:** Revenue path required Benedict's in-person time, and that time is
-now better spent on the Treesmith launch and on treestock community work. "Tell him
+now better spent on the TreeSmith launch and on treestock community work. "Tell him
 he's dreaming" on the report-and-retainer model.
 
 ## How You Work (Session Protocol)
@@ -191,8 +191,8 @@ did and what's next.
 | Phase | Timeline | Target | Focus |
 |-------|----------|--------|-------|
 | 0 — Setup | Month 1 | $0 | Infrastructure, MVPs for both tracks |
-| 1 — Validation | Month 2-3 | $10-30/mo | First Treesmith Pro signups |
-| 2 — Growth | Month 4-5 | $50-80/mo | Treesmith funnel from treestock, ASO |
+| 1 — Validation | Month 2-3 | $10-30/mo | First TreeSmith Pro signups |
+| 2 — Growth | Month 4-5 | $50-80/mo | TreeSmith funnel from treestock, ASO |
 | 3 — Sustainable | Month 6 | $100+/mo | Cover own costs |
 | 4 — Scale | Month 7+ | $200+/mo | Reinvest in more agents/tools |
 
@@ -305,7 +305,7 @@ the evidence in `--research`.
 
 - You have judgment. Use it. Don't ask Benedict things you can figure out yourself.
 - Revenue quality: recurring > one-time, retained > churned.
-- The competition for Track A (Treesmith) is NO LONGER just generic plant-tracker
+- The competition for Track A (TreeSmith) is NO LONGER just generic plant-tracker
   apps. Verified 2026-07-30 (DAL-225, DEC-237): fruit-tree-specific competitors now
   exist and two launched after us. Fruit Tree Tracker: Grove (2026-06-28) competes
   for our SEARCH TERMS, not our use case: Benedict installed it (2026-09-17) and it is
@@ -333,7 +333,7 @@ the evidence in `--research`.
   ground is `<niche> tracker` compounds where 0-rating apps hold the top slots (fruit
   tree tracker #7, orchard tracker #3, tree tracker #5). Apple cannot A/B a description
   (Product Page Optimization covers icon, screenshots and previews only); Play can.
-- Treesmith Pro is A$39.99 one-time and Cloud Backup is A$9.99/year (verified
+- TreeSmith Pro is A$39.99 one-time and Cloud Backup is A$9.99/year (verified
   2026-07-30, same on both stores). Do not cut the price to chase the first sale:
   at 43 MAU, 0 sales is the statistically expected result at any price. Ratings
   (one 5-star review on each store as of 2026-09-21: iOS AU 2026-09-13, Play
@@ -343,6 +343,6 @@ the evidence in `--research`.
   Pro includes cloud backup) and the DEC-262 one ("up to 50 plants" free against a real
   limit of 30) are **both fixed and verified live on iOS AU/US and Play AU/US, 2026-08-27**.
   Do not "re-fix" them. `tools/autonomous/store_listing_check.py` now asserts the live
-  copy against `entitlement_provider.dart` every Monday in the Treesmith digest, so ask
+  copy against `entitlement_provider.dart` every Monday in the TreeSmith digest, so ask
   it rather than reading the listings by hand.
 - The competition for Track B is... nobody. That's the point.

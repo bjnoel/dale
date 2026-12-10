@@ -1,5 +1,5 @@
 """
-Tests for the Treesmith intro drip email (DAL-173).
+Tests for the TreeSmith intro drip email (DAL-173).
 
 Benedict's brief was specific: the email goes to new subscribers about a week
 after they subscribe, and never again. Three things can go wrong and all three
@@ -12,7 +12,7 @@ are expensive:
      exists to prevent.
 
 Plus the copy itself has to survive the two errors this repo has already made
-in Treesmith copy: calling Pro a subscription (corrected 2026-07-27) and the
+in TreeSmith copy: calling Pro a subscription (corrected 2026-07-27) and the
 wrong App Store id / "Android beta" in the original DAL-173 draft.
 
 Run from repo root with:
@@ -193,7 +193,7 @@ class CopyTest(unittest.TestCase):
             self.assertNotIn("beta", body.lower())
 
     def test_landing_link_is_attributable(self):
-        # DEC-239: every Treesmith surface carries a distinct utm_content so the
+        # DEC-239: every TreeSmith surface carries a distinct utm_content so the
         # funnel audit can tell them apart.
         for body in (self.html, self.text):
             self.assertIn("utm_content=intro_email", body)

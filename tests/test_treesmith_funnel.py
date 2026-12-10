@@ -1,12 +1,12 @@
 """
-Tests for the treestock -> Treesmith funnel surfaces (DAL-219, DAL-222).
+Tests for the treestock -> TreeSmith funnel surfaces (DAL-219, DAL-222).
 
 The funnel audit (DAL-218) found /treesmith.html taking 12 unique visitors a
 month out of treestock's 2,865, with the 225/month homepage contributing none of
 them because it carried no CTA at all. These tests pin the two fixes so a later
 refactor cannot quietly remove them:
 
-  * the homepage and category landing pages carry a Treesmith promo block, and
+  * the homepage and category landing pages carry a TreeSmith promo block, and
     it stays BELOW the results (treestock rule 1: nothing above the results);
   * every promo context deep-links only to /treesmith.html (hub and spoke) and
     tags a distinct utm_content so Plausible can attribute per surface;
@@ -82,11 +82,11 @@ class HomepagePromoTest(unittest.TestCase):
         )["index.html"]
 
     def test_homepage_has_the_promo(self):
-        self.assertIn("Track your collection with Treesmith", self.home)
+        self.assertIn("Track your collection with TreeSmith", self.home)
         self.assertIn("utm_content=homepage", self.home)
 
     def test_landing_page_has_the_promo(self):
-        self.assertIn("Track your collection with Treesmith", self.landing)
+        self.assertIn("Track your collection with TreeSmith", self.landing)
         self.assertIn("utm_content=landing", self.landing)
 
     def test_promo_sits_below_the_results(self):
@@ -97,7 +97,7 @@ class HomepagePromoTest(unittest.TestCase):
         for name, html in (("homepage", self.home), ("landing", self.landing)):
             with self.subTest(page=name):
                 results = html.index('<div id="results">')
-                promo = html.index("Track your collection with Treesmith")
+                promo = html.index("Track your collection with TreeSmith")
                 self.assertLess(results, promo)
                 if DIGEST_SIGNUP_ENABLED:
                     self.assertIn('id="subscribeForm"', html)
@@ -108,7 +108,7 @@ class HomepagePromoTest(unittest.TestCase):
     def test_promo_is_inside_main(self):
         for name, html in (("homepage", self.home), ("landing", self.landing)):
             with self.subTest(page=name):
-                promo = html.index("Track your collection with Treesmith")
+                promo = html.index("Track your collection with TreeSmith")
                 self.assertLess(promo, html.index("</main>"))
 
 

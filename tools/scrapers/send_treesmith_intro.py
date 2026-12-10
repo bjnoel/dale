@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Send the one-off Treesmith introduction email to a treestock subscriber, about a
+Send the one-off TreeSmith introduction email to a treestock subscriber, about a
 week after they subscribe, once and never again (DAL-173).
 
 Benedict's brief on the ticket: "run it as a proof of concept first (send it as
@@ -108,7 +108,7 @@ The next part is what happens after you buy something rare. It disappears into
 a spreadsheet or a notes app, and you lose track of what you grafted it onto,
 when it fruited, or where the scion came from.
 
-I built Treesmith to fix that. It is a mobile app for plant collectors:
+I built TreeSmith to fix that. It is a mobile app for plant collectors:
 
 {features}
 
@@ -139,7 +139,7 @@ def build_html() -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Treesmith, a companion app for your collection</title>
+<title>TreeSmith, a companion app for your collection</title>
 </head>
 <body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px;">
@@ -166,7 +166,7 @@ def build_html() -> str:
       </p>
 
       <p style="margin:0 0 12px;">
-        I built <strong>Treesmith</strong> to fix that. It is a mobile app for plant collectors:
+        I built <strong>TreeSmith</strong> to fix that. It is a mobile app for plant collectors:
       </p>
 
       <ul style="margin:0 0 20px;padding-left:20px;">{features}</ul>
@@ -257,7 +257,7 @@ def run_drip(dry_run: bool = False, now: datetime | None = None) -> int:
     due = eligible_subscribers(subscribers, sends_log, now)
 
     if not due:
-        print("No subscribers due the Treesmith intro email.")
+        print("No subscribers due the TreeSmith intro email.")
         return 0
 
     capped = due[:MAX_PER_RUN]
@@ -283,7 +283,7 @@ def run_drip(dry_run: bool = False, now: datetime | None = None) -> int:
             sends_log[sub["email"].strip().lower()] = now.isoformat()
             save_sends_log(SENDS_LOG, sends_log)
             sent += 1
-    print(f"Sent {sent} of {len(capped)} Treesmith intro email(s).")
+    print(f"Sent {sent} of {len(capped)} TreeSmith intro email(s).")
     return 0 if sent == len(capped) else 1
 
 

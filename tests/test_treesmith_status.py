@@ -1,7 +1,7 @@
 """
-Tests for the Treesmith read-only mirror manifest (DAL-179).
+Tests for the TreeSmith read-only mirror manifest (DAL-179).
 
-Autonomous Dale used to have zero visibility into Benedict's Treesmith repos,
+Autonomous Dale used to have zero visibility into Benedict's TreeSmith repos,
 which is how DAL-174 and DAL-175 came to ask for RevenueCat and paywall code
 that had already shipped. tools/autonomous/refresh_treesmith_status.py pulls
 two read-only mirrors and writes a manifest that session-prompt.py renders.
@@ -357,7 +357,7 @@ class DeployedMirrorTests(unittest.TestCase):
             )
             self.assertIn("DISABLED", result.stdout,
                           f"{path} has a live push URL: Dale must not be able "
-                          f"to push to Benedict's Treesmith repos")
+                          f"to push to Benedict's TreeSmith repos")
             hook = Path(path, ".git", "hooks", "pre-push")
             self.assertTrue(hook.is_file(), f"{path} is missing its pre-push guard")
 

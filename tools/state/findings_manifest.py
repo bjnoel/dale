@@ -72,7 +72,7 @@ MOVES = [
      "sitemap submission, so discovery was not the constraint. Do NOT propose new content pages."),
 
     (("a", "funnel_from_treestock"), "treestock-funnel-dead", "2026-08-27",
-     "The treestock -> Treesmith funnel is DEAD, measured twice: 3,132 outbound clicks over six "
+     "The treestock -> TreeSmith funnel is DEAD, measured twice: 3,132 outbound clicks over six "
      "months produced 1 app-store click ever, and 0 in the last 30 days while traffic grew 64%."),
 
     (("a", "store_listing_accuracy_defect"), "store-listing-accuracy", "2026-08-27",

@@ -3,7 +3,7 @@ treestock.com.au page layout.
 
 The <head> and the site <header> are shared with beestock via stocklib.layout
 (parameterised by a SiteConfig); this module binds them to the treestock config
-and keeps the treestock-specific breadcrumb, footer, Treesmith promo, and the
+and keeps the treestock-specific breadcrumb, footer, TreeSmith promo, and the
 render_page convenience wrapper. Pure f-strings, no template engine.
 
 Usage:
@@ -189,7 +189,7 @@ def render_footer(max_width: str = CONTENT_MAX_WIDTH, extra_text: str = "") -> s
         ' &middot; '
         '<a href="/compare/nurseries.html" class="inline-block py-1.5 px-1 hover:text-gray-900">Compare Nurseries</a>'
         ' &middot; '
-        '<a href="/treesmith.html" class="inline-block py-1.5 px-1 hover:text-gray-900">Treesmith app</a>'
+        '<a href="/treesmith.html" class="inline-block py-1.5 px-1 hover:text-gray-900">TreeSmith app</a>'
     )
     # "My alerts" is in NAV_ITEMS now, and render_footer iterates the same
     # list, so leaving it here too would print it twice in the footer. It was
@@ -213,7 +213,7 @@ def render_footer(max_width: str = CONTENT_MAX_WIDTH, extra_text: str = "") -> s
 
 
 def render_treesmith_promo(context: str = "variety") -> str:
-    """Tasteful Treesmith cross-promo block for high-traffic pages.
+    """Tasteful TreeSmith cross-promo block for high-traffic pages.
 
     Reuses the copy/styling from build_treesmith_page.py. Designed to sit below
     the results and watch form (below the fold) so it never competes with the
@@ -236,18 +236,18 @@ def render_treesmith_promo(context: str = "variety") -> str:
     }.get(context, "Keep a record of the trees you actually buy.")
     grafting = context in ("variety", "rootstock")
     anchor = "#grafting" if grafting else ""
-    cta = "See how graft tracking works" if grafting else "See Treesmith"
+    cta = "See how graft tracking works" if grafting else "See TreeSmith"
     return f"""
-  <!-- Treesmith cross-promo (below the fold) -->
+  <!-- TreeSmith cross-promo (below the fold) -->
   <aside class="bg-green-50 border border-green-200 rounded-lg p-5 mb-8">
     <div class="flex items-start gap-4">
-      <img src="/treesmith/icon-96.png" alt="Treesmith app icon" width="48" height="48"
+      <img src="/treesmith/icon-96.png" alt="TreeSmith app icon" width="48" height="48"
            loading="lazy" decoding="async"
            class="w-12 h-12 rounded-xl shadow flex-shrink-0">
       <div class="min-w-0">
-        <h3 class="font-semibold text-green-900 mb-1">Track your collection with Treesmith</h3>
+        <h3 class="font-semibold text-green-900 mb-1">Track your collection with TreeSmith</h3>
         <p class="text-sm text-green-900 mb-3">
-          {lead} Treesmith is a phone app for keeping track of your trees. Log grafts
+          {lead} TreeSmith is a phone app for keeping track of your trees. Log grafts
           and harvests, and add photos as they grow. It's free for up to 30 plants on
           iOS and Android, and it's made by the same person who runs treestock.
         </p>

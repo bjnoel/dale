@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Refresh the read-only Treesmith mirrors and write a status manifest (DAL-179).
+"""Refresh the read-only TreeSmith mirrors and write a status manifest (DAL-179).
 
-Autonomous Dale runs on Hetzner and cannot see Benedict's Treesmith repos, which
+Autonomous Dale runs on Hetzner and cannot see Benedict's TreeSmith repos, which
 led to tickets being filed for work that was already shipped (DAL-174, DAL-175
 asked for RevenueCat and paywall code that had been integrated for weeks).
 
@@ -208,7 +208,7 @@ def build_manifest():
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "note": (
-            "Read-only mirrors of Benedict's Treesmith repos (DAL-179). "
+            "Read-only mirrors of Benedict's TreeSmith repos (DAL-179). "
             "Push is disabled: Dale proposes app changes, Benedict commits them. "
             "Read files directly from the paths below rather than asking for them."
         ),

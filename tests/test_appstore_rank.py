@@ -212,7 +212,7 @@ class TestSeriesFlag(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = self._run(["--country", "AU", "--csv",
                              os.path.join(tmp, "series.csv")], self.RANKED)
-        self.assertIn("Treesmith App Store keyword rank", out)
+        self.assertIn("TreeSmith App Store keyword rank", out)
         self.assertNotIn("Appended", out)
 
     def test_a_bad_timestamp_is_refused_rather_than_written(self):

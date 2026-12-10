@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""App Store keyword rank measurement for Treesmith.
+"""App Store keyword rank measurement for TreeSmith.
 
 Reads the iTunes Search API (no credentials, no cost) and reports where our app
 appears for a fixed set of terms, on any storefront.
@@ -181,7 +181,7 @@ def render(rows_by_country):
     """Render the comparison. Returns plain text."""
     countries = list(rows_by_country.keys())
     lines = []
-    lines.append("Treesmith App Store keyword rank")
+    lines.append("TreeSmith App Store keyword rank")
     lines.append("=" * 72)
     lines.append("")
 

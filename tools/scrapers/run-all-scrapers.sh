@@ -333,10 +333,10 @@ echo "$(ts) Building sample digest page..."
 python3 "$SCRIPT_DIR/build_sample_digest.py" "$DIGEST_DIR" 2>&1 || echo "$(ts) WARNING: Sample digest page build failed (non-fatal)"
 echo "$(ts) Sample digest page complete."
 
-# Build Treesmith app landing page (cross-promotion)
-echo "$(ts) Building Treesmith landing page..."
-python3 "$SCRIPT_DIR/build_treesmith_page.py" "$DIGEST_DIR" 2>&1 || echo "$(ts) WARNING: Treesmith landing page build failed (non-fatal)"
-echo "$(ts) Treesmith landing page complete."
+# Build TreeSmith app landing page (cross-promotion)
+echo "$(ts) Building TreeSmith landing page..."
+python3 "$SCRIPT_DIR/build_treesmith_page.py" "$DIGEST_DIR" 2>&1 || echo "$(ts) WARNING: TreeSmith landing page build failed (non-fatal)"
+echo "$(ts) TreeSmith landing page complete."
 
 # Build location pages (WA/QLD/NSW/VIC, fruit-species-filtered)
 echo "$(ts) Building location pages..."

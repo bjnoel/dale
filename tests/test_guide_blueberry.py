@@ -90,9 +90,9 @@ class BlueberryGuideTests(unittest.TestCase):
 
     def test_treesmith_promo_present_below_guide(self):
         for st, html in BLUEBERRY_PAGES.items():
-            self.assertIn("Track your collection with Treesmith", html, f"{st} missing promo")
+            self.assertIn("Track your collection with TreeSmith", html, f"{st} missing promo")
             self.assertLess(html.index("Growing Blueberry in"),
-                            html.index("Track your collection with Treesmith"),
+                            html.index("Track your collection with TreeSmith"),
                             f"{st} promo must sit below the guide")
 
     def test_generic_blurb_replaced_when_guide_exists(self):

@@ -91,9 +91,9 @@ class PomegranateGuideTests(unittest.TestCase):
 
     def test_treesmith_promo_present_below_guide(self):
         for st, html in POMEGRANATE_PAGES.items():
-            self.assertIn("Track your collection with Treesmith", html, f"{st} missing promo")
+            self.assertIn("Track your collection with TreeSmith", html, f"{st} missing promo")
             self.assertLess(html.index("Growing Pomegranate in"),
-                            html.index("Track your collection with Treesmith"),
+                            html.index("Track your collection with TreeSmith"),
                             f"{st} promo must sit below the guide")
 
     # --- per-state uniqueness ---
