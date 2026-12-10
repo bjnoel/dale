@@ -400,7 +400,16 @@
       "contact_form": null,
       "preferred_channel": "whatsapp",
       "status": "personal",
-      "touches": [],
+      "touches": [
+        {
+          "date": "2026-12-10",
+          "direction": "out",
+          "channel": "whatsapp",
+          "by": "benedict",
+          "summary": "WhatsApp to Cyrus with the November report (https://treestock.com.au/reports/primal-fruits-2026-11-4e8cc77534.html): 182 people, 68% of clicks from WA, macadamias most clicked. Said we'd fixed the links that lost the treestock tag on their old -p product addresses, so December tagging should look better.",
+          "evidence": "Sent by Benedict 2026-12-10 from a draft in session; confirmed in chat, hand-logged (WhatsApp can't be BCC'd)"
+        }
+      ],
       "open_action": null,
       "notes": "Benedict knows Cyrus personally, WhatsApp direct. Do not cold-email. Parkwood, Perth, local pickup.\n\nAFFILIATE: joined Primal Club (GoAffPro) 2026-08-10. Attribution proven 2026-08-31 by a real sale: order AZYX0, A$657.80, commission A$32.89 (GoAffPro notification forwarded by Benedict). Benedict confirmed commission received 2026-09-17, which closed the signup action."
     },
@@ -532,6 +541,14 @@
           "by": "benedict",
           "summary": "Instagram DM to @fruitopianursery with the September report (https://treestock.com.au/reports/fruitopia-2026-09-e8836ebea6.html): 113 people, nearly double August, almost all from states they ship to, Thai guava the most clicked. Asked whether they'd be open to a GoAffPro referral arrangement at 5% on orders through a treestock link, listing unchanged either way, with an easy out ('or not really your thing?').",
           "evidence": "Benedict confirmed sent 2026-10-18; text is Dale's draft from this session, not a transcript of the sent DM"
+        },
+        {
+          "date": "2026-12-10",
+          "direction": "out",
+          "channel": "instagram",
+          "by": "benedict",
+          "summary": "Instagram DM to @fruitopianursery with the November report (https://treestock.com.au/reports/fruitopia-2026-11-e8e050601c.html): 102 people, about the same as October, Thai guava most clicked again.",
+          "evidence": "Sent by Benedict 2026-12-10 from a draft in session; confirmed in chat, hand-logged (Instagram can't be BCC'd)"
         }
       ],
       "open_action": null,
@@ -1166,7 +1183,8 @@
           "channel": "email",
           "by": "benedict",
           "summary": "Cristen Reed emailed ben@treestock.com.au, subject 'How to Register My Nursery Grow Thyme Nursery': asked to be added to treestock and how to join. Inbound request, so it is the consent record for listing them.",
-          "evidence": "Email pasted by Benedict 2026-11-23"
+          "evidence": "Email pasted by Benedict 2026-11-23",
+          "unsolicited": true
         },
         {
           "date": "2026-11-23",
