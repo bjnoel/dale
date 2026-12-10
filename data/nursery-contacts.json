@@ -650,8 +650,8 @@
         }
       ],
       "open_action": {
-        "owner": "benedict",
-        "what": "Send the allowlist email drafted 2026-12-10: since 2026-12-01 a Cloudflare managed challenge (cf-mitigated: challenge) blocks TreestockBot on /shop/, product-sitemap.xml and the Store API, so the scraper fails nightly. Ask them to allowlist the UA or 178.104.20.9. Do NOT work around it with a browser UA. If they decline, remove them as with Heaven on Earth. Nov 2026: 76 people sent, 52 of 84 clicks from VIC.",
+        "owner": "dale",
+        "what": "Allowlist email sent by Benedict 2026-12-10 (BCC job logs the touch). Awaiting reply. If they allowlist TreestockBot/178.104.20.9, confirm the next nightly scrape succeeds and the page drops 'Stock checks paused'. If they decline, remove them as with Heaven on Earth. Do NOT work around the Cloudflare challenge with a browser UA. No reply by mid-January: one short follow-up at most.",
         "since": "2026-12-10"
       },
       "notes": "9th largest referral destination in the last 30 days and we have no contact route recorded."
