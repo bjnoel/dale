@@ -3,6 +3,8 @@
   "common_name": "Pear",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments, the Australian apple and pear industry, and horticultural research.",
   "sources": [
+    {"id": "indaily-hillsapples", "name": "InDaily: Hills apple quality up and crop slightly down (2020)", "short": "InDaily", "url": "https://www.indailysa.com.au/news/archive/2020/03/02/hills-apple-quality-up-and-crop-slightly-down"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "australianpears", "name": "Australian Pears (Apple and Pear Australia): about Australian pears", "short": "Australian Pears", "url": "https://www.australianpears.com.au/about-australian-pears/"},
     {"id": "centralnsw-packham", "name": "Central NSW Museums (Orange): Charles Henry Packham and the Packham's Triumph pear", "short": "Central NSW Museums", "url": "https://www.centralnswmuseums.com.au/charles-henry-packham/"},
     {"id": "op-pearrootstocks", "name": "Orange Pippin Trees: rootstocks for pear trees", "short": "Orange Pippin Trees rootstocks", "url": "https://www.orangepippintrees.com/articles/fruit-tree-advice/rootstocks-for-pear-trees"},
@@ -49,6 +51,48 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing pears in South Australia. Nearly all the state's pears come from the Adelaide Hills, where cool winters suit European pears, while on the warmer Adelaide Plains nashi and low chill pears are the easier choice.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "European pears need a cold winter to flower well, and the Adelaide Hills supply it. Winters on the Adelaide Plains are milder, so lean towards nashi or low chill pears there. A very cold spring at flowering can stop some varieties setting fruit, and long, hot, dry spells leave fruit smaller, so keep the water up through summer.",
+          "cites": [
+            "daleys-chill",
+            "indaily-hillsapples"
+          ]
+        },
+        {
+          "heading": "Where pears grow in SA",
+          "body": "The Adelaide Hills grow about 93 per cent of South Australia's roughly 5,000 tonne pear crop, from the same orchards and growers as the Hills apples.",
+          "cites": [
+            "indaily-hillsapples"
+          ]
+        },
+        {
+          "heading": "Harvest window in SA",
+          "body": "Hills pear picking starts in early February and is usually finished by mid-March, a few weeks ahead of most of the apple harvest. As with all European pears, pick them mature but still firm and ripen them off the tree.",
+          "cites": [
+            "indaily-hillsapples",
+            "psu-pearripen"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Codling moth is present in South Australia and attacks pears as well as apples. Pears are also a fruit fly host, and while Queensland fruit fly is not established in South Australia, PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely.",
+          "cites": [
+            "ipdm-codlingmoth",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I grow a European pear or a nashi in Adelaide?",
+          "a": "In the Adelaide Hills, either. On the plains, where winters are mild, nashi and low chill pears are the safer bet, because standard European pears can flower poorly without enough cold. Both need a pollination partner that flowers at the same time."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing pears in Western Australia. WA grows European pears in its cool south and crisp nashi in the warmer Swan Valley and Perth foothills, and it shares apples' rare good luck: it is free of codling moth.",
       "sections": [

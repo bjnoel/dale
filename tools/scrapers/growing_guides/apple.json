@@ -3,6 +3,8 @@
   "common_name": "Apple",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments, the Australian apple and pear industry, and horticultural research.",
   "sources": [
+    {"id": "indaily-hillsapples", "name": "InDaily: Hills apple quality up and crop slightly down (2020)", "short": "InDaily", "url": "https://www.indailysa.com.au/news/archive/2020/03/02/hills-apple-quality-up-and-crop-slightly-down"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "daleys-apple", "name": "Daleys Fruit Tree Nursery: growing apples", "short": "Daleys: growing apples", "url": "https://www.daleysfruit.com.au/fruit%20pages/apple.htm"},
     {"id": "daleys-apples-shop", "name": "Daleys Fruit Tree Nursery: apple varieties and chill needs", "short": "Daleys apple varieties", "url": "https://www.daleysfruit.com.au/Shop/Deciduous_FruitsApples.html"},
     {"id": "daleys-chill", "name": "Daleys Fruit Tree Nursery: chill factor guide", "short": "Daleys chill guide", "url": "https://www.daleysfruit.com.au/fruit%20pages/chillfactor.htm"},
@@ -58,6 +60,48 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing apples in South Australia. The Adelaide Hills are the state's apple country, growing most of its crop in cool valleys less than an hour from the city, while the warm Adelaide Plains call for a low chill variety.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Apples need winter chill to flower and set fruit evenly. The elevated Adelaide Hills get enough for mainstream varieties, which is why the state's orchards are there. The Adelaide Plains have mild winters, so on the plains choose a low chill apple such as Anna or Dorsett Golden. The long, hot, dry summers ripen late apples well, but a dry spell can leave fruit smaller, so water steadily through summer.",
+          "cites": [
+            "daleys-chill",
+            "indaily-hillsapples"
+          ]
+        },
+        {
+          "heading": "Where apples grow in SA",
+          "body": "South Australia grows around 10 per cent of Australia's apples. The Adelaide Hills is the state's most important and longest established growing area, with 80 per cent of its growers and about 80 per cent of its 30,000 tonne crop, from orchards around Lenswood, Woodside, Lobethal and Nairne. Most SA apple growers are small, farming less than 20 hectares.",
+          "cites": [
+            "aussieapples",
+            "indaily-hillsapples"
+          ]
+        },
+        {
+          "heading": "Harvest window in SA",
+          "body": "Hills apple picking gets going in late February and runs on into April and May, carried by the late maturing varieties such as Pink Lady and Sundowner.",
+          "cites": [
+            "indaily-hillsapples"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Codling moth is present in South Australia and is the main apple pest to manage. Apples are also a fruit fly host, and while Queensland fruit fly is not established in South Australia, PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely.",
+          "cites": [
+            "ipdm-codlingmoth",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which apple varieties fruit on the mild Adelaide Plains?",
+          "a": "Yes, if you choose the variety for the climate. Mild plains winters often fall short of the chill standard apples need, so pick a low chill apple such as Anna or Dorsett Golden and plant two varieties that flower together for pollination. In the Adelaide Hills, most varieties will do."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing apples in Western Australia. WA is a serious apple state with a remarkable distinction: it is one of the last apple-growing regions on earth still free of codling moth, the pest that troubles orchards almost everywhere else. It is also the birthplace of Pink Lady.",
       "sections": [

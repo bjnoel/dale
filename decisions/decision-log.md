@@ -16689,3 +16689,36 @@ other state's region tokens, FAQ JSON-LD present, FAQ overlap guard (which does 
 **Remaining.** Ticket stays In Progress. Next batches: apple, pear, olive, jujube (the
 ticket's list), then the held-back guided species by SA stock: macadamia, banana, blueberry,
 passionfruit, pomegranate, feijoa, jaboticaba.
+
+## DEC-365 (2026-12-10): SA growing-guide overlays, batch 2: apple, pear, olive, jujube (DAL-305)
+**Decision.** Wrote South Australia overlays for apple, pear, olive and jujube, the rest of
+the ticket's named list. All four were already inside the SA cap and rendered the shared core
+only; they now carry an SA body. SA still builds 21 pages.
+
+**Why this channel despite the "treestock stale" reflection.** Same answer as DEC-364: DAL-305
+is the only Dale-labelled ticket and DEC-363 forbids picking anything else. No new approach is
+claimed; this is finishing assigned work.
+
+**The finding worth keeping: feral olives are a declared weed in SA** (Landscape South
+Australia Act 2019). Cultivated trees "planted and maintained for use" are exempt (Green
+Adelaide), so selling and planting olives is legal, but the SA olive page now tells buyers to
+harvest the crop and pull seedlings rather than leave fruit for the birds. Writing an olive
+page for SA that omitted this would have been the one way to get this batch wrong.
+
+**Sources added (each fetched at 200 and read):** InDaily 2020 (Hills = ~80% of SA's 30,000 t
+apple crop, 93% of its 5,000 t pear crop; pears picked early Feb to mid-March, apples from
+~20 Feb into April/May; Lenswood, Woodside, Lobethal, Nairne), Aussie Apples (SA ~10% of
+national apples, 80% of SA growers in the Hills, most under 20 ha), Green Adelaide feral olive,
+City of Burnside olive history (HMS Buffalo 1836, Davenport at Beaumont, 1851 prize),
+FreshPlaza/ABC 2025 (Renmark jujube grower, SA Jujube Growers' Association, exports to Hong
+Kong and Singapore). Vinehealth Qfly reused from batch 1. Not cited: CSIRO (403), a Hort
+Innovation report (404). The Eyre Peninsula olive fact sheet is a scanned PDF, unread, not cited.
+
+**Test fix.** `test_guided_species_below_the_cap_gets_no_page_where_it_has_no_overlay` had
+olive hardcoded as "a guide with no SA overlay" and went stale the moment olive got one. It now
+picks any guide lacking an overlay in every uncovered state. One apple FAQ was reworded to
+clear the FAQ/section overlap guard. Suite green (4,141).
+
+**Remaining.** Ticket stays In Progress. The held-back guided species by SA stock: macadamia,
+banana, blueberry, passionfruit, pomegranate, feijoa, jaboticaba; then the other ~45 guides
+before the per-species SA tests switch on.

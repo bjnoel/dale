@@ -3,6 +3,8 @@
   "common_name": "Olive",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments and recognised olive-industry bodies.",
   "sources": [
+    {"id": "greenadelaide-olive", "name": "Green Adelaide (Government of South Australia): feral olive", "short": "Green Adelaide", "url": "https://www.greenadelaide.sa.gov.au/discover/get-help-with-weeds/feral-olive"},
+    {"id": "burnside-olives", "name": "City of Burnside: Olives, from the Buffalo to Beaumont", "short": "City of Burnside", "url": "https://burnside.sa.gov.au/Latest-News/History-Corner/Olives-From-the-Buffalo-to-Beaumont"},
     {"id": "australis-selection", "name": "Australis Plants: olive variety selection guide", "short": "Australis selection guide", "url": "https://australisplants.com/olives/varietySelection.htm"},
     {"id": "australis-varieties", "name": "Australis Plants: olive variety descriptions", "short": "Australis varieties", "url": "https://australisplants.com/olives/varieties.htm"},
     {"id": "jumanga", "name": "Jumanga Olives (WA): olive variety information", "short": "Jumanga Olives", "url": "https://www.jumangaolives.com.au/technicalinfo/olive-variety-information/"},
@@ -54,6 +56,39 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing olives in South Australia. Olives arrived with the first colonists in 1836, and Adelaide's Mediterranean climate suits them so well that they now grow wild, so a garden olive in SA comes with a duty to keep it from spreading.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Adelaide and much of agricultural South Australia have the hot, dry summers and mild, wet winters that olives evolved with. Olives need only a low winter chill to flower, which the state clears easily, and established trees ride out dry summers, though water while the fruit is filling gives a better crop.",
+          "cites": [
+            "dpird-132",
+            "aoa-water"
+          ]
+        },
+        {
+          "heading": "Olives in SA history",
+          "body": "Several olive trees arrived aboard HMS Buffalo with Governor Hindmarsh in 1836, and early plantings followed in North Adelaide, Elder Park and Hackney. Sir Samuel Davenport planted groves at Beaumont House in Adelaide's eastern suburbs, which grew to more than 14,000 trees, and won a prize for South Australian olive oil at the 1851 International Exhibition in London.",
+          "cites": [
+            "burnside-olives"
+          ]
+        },
+        {
+          "heading": "Feral olives and your garden",
+          "body": "Feral olives are a declared weed in South Australia under the Landscape South Australia Act 2019. Birds and foxes eat the oil rich fruit and spread the seed, sometimes over many kilometres, into bushland. Trees planted and maintained for use are not declared, so a garden or orchard olive is fine, but harvest the crop rather than leaving it for the birds, and pull out any seedlings that come up nearby.",
+          "cites": [
+            "greenadelaide-olive"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is it legal to plant an olive tree in South Australia?",
+          "a": "Yes. Feral olives are a declared weed in SA, but trees planted and maintained for use are not declared. The responsibility that comes with one is to pick the fruit and remove any wild seedlings, so your tree does not seed the bush."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing olives in Western Australia. The south-west has a Mediterranean climate that is close to ideal for olives, and they are a long-established WA crop, concentrated in the districts north of Perth.",
       "sections": [

@@ -122,11 +122,20 @@ class ComboSelectionTests(unittest.TestCase):
         """
         if not self.UNOVERLAID_STATES:
             self.skipTest("every build state now has overlays on every guide")
-        sel = self._select(self._head() + [("olive", self.MIN)])
+        # Any guided species lacking an overlay in every uncovered state. Chosen, not
+        # typed: a hardcoded slug goes stale the night its overlay is written (olive
+        # did, DAL-305 batch 2).
+        slug = next(
+            (p.stem for p in sorted(GUIDES_DIR.glob("*.json"))
+             if gg.has_guide(p.stem)
+             and not any(gg.render_state_overlay(p.stem, st) for st in self.UNOVERLAID_STATES)),
+            None)
+        self.assertIsNotNone(slug, "no guide left without an overlay in an uncovered state")
+        sel = self._select(self._head() + [(slug, self.MIN)])
         for st in self.UNOVERLAID_STATES:
-            self.assertFalse(gg.render_state_overlay("olive", st),
-                             f"fixture stale: olive now has a {st} overlay")
-            self.assertNotIn("olive", sel[st],
+            self.assertFalse(gg.render_state_overlay(slug, st),
+                             f"fixture stale: {slug} now has a {st} overlay")
+            self.assertNotIn(slug, sel[st],
                              f"{st}: a guide with no {st} overlay must not beat the cap")
 
     def test_min_products_outranks_the_guide(self):

@@ -3,6 +3,8 @@
   "common_name": "Jujube",
   "sources_note": "Growing guidance on this page draws on Australian and international horticultural research, state agriculture departments, and recognised jujube growers and grower associations. Chinese jujube (Ziziphus jujuba) is the deciduous, temperate species grown here, not the evergreen tropical Indian jujube (Ziziphus mauritiana).",
   "sources": [
+    {"id": "freshplaza-jujube", "name": "FreshPlaza (from ABC News): Australia expands jujube production for export markets (August 2025)", "short": "FreshPlaza", "url": "https://www.freshplaza.com/asia/article/9755257/australia-expands-jujube-production-for-export-markets/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "nmsu-h330", "name": "New Mexico State University Extension: Chinese Jujube (Guide H-330, Shengrui Yao)", "short": "NMSU jujube guide", "url": "https://pubs.nmsu.edu/_h/H330.pdf"},
     {"id": "nmsu-h335", "name": "New Mexico State University Extension: Jujube Propagation (Guide H-335)", "short": "NMSU propagation", "url": "https://pubs.nmsu.edu/_h/H335/index.html"},
     {"id": "crfg", "name": "California Rare Fruit Growers: Jujube fruit facts", "short": "CRFG jujube", "url": "https://crfg.org/homepage/library/fruitfacts/jujube/"},
@@ -47,6 +49,40 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing jujubes in South Australia. The tree shrugs off the heat, drought and salty, alkaline soils that trouble other fruit across much of the state, and SA has a commercial jujube industry of its own, centred on growers in the Riverland.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Jujube needs only a little winter chill to set fruit, tolerates almost any summer heat, and grows in soils with high salinity or alkalinity, which describes a lot of South Australia. The Food Forest, a South Australian farm, rates it as handling salt and southern Australian weather better than olives. It is drought tolerant once established, but regular water while the fruit fills is what gives a quality crop.",
+          "cites": [
+            "foodforest"
+          ]
+        },
+        {
+          "heading": "Where jujubes grow in SA",
+          "body": "At Renmark in the Riverland, one family has grown thousands of jujube trees for more than a decade after switching from wine grapes. The state's growers have formed the South Australian Jujube Growers' Association, which is pushing for a national body to open new export markets; some growers already export to Hong Kong and Singapore.",
+          "cites": [
+            "freshplaza-jujube"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Jujube has no serious disease or insect pests in Australia, though birds are learning to take the fruit. Jujube is a fruit fly host, and while Queensland fruit fly is not established in South Australia, PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely. Keep the spiny root suckers down by mowing or hoeing.",
+          "cites": [
+            "foodforest",
+            "jujubetrees-fruitfly",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a jujube grow in salty or alkaline South Australian soil?",
+          "a": "Yes, it is one of the best fruit trees for it. Jujube tolerates high salinity, high alkalinity and long dry spells, though regular summer watering while the fruit is filling gives a much better crop."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing jujubes in Western Australia. WA is one of Australia's two leading jujube states, and the fit is excellent: the hot dry summers and mild winters of the south-west and the warm inland are close to the tree's ideal, and jujube laughs off the heat, drought and poor soils that trouble other fruit trees here.",
       "sections": [
