@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Scan the BUILT site. run-all-scrapers.sh used to pass `--content`, a Tailwind
+   v3 flag that v4 silently ignores, so the purge saw only whatever automatic
+   detection found near this file. Any class that appeared only in a template
+   (stocklib/templates/*.j2) never made it into styles.css: on 2026-12-08 the
+   /treesmith.html button lost its side padding (px-8), the trademark line its
+   gap (mb-12) and the Pro card its green border (border-green-300). The file
+   had not changed since 2026-11-06 despite a "complete" log line every night.
+   Relative to this file as deployed: /opt/dale/scrapers -> /opt/dale/dashboard. */
+@source "../dashboard";
+
 /* Force-generate the responsive content-width utilities.
    The width token (treestock_layout.CONTENT_MAX_WIDTH) is composed in a Python
    string and interpolated into pages, so Tailwind v4's automatic source

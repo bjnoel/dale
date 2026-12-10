@@ -409,11 +409,11 @@ echo "$(ts) Building affiliate disclosure page..."
 python3 "$SCRIPT_DIR/build_affiliate_disclosure.py" "$DIGEST_DIR" 2>&1 || echo "$(ts) WARNING: affiliate disclosure build failed (non-fatal)"
 echo "$(ts) Affiliate disclosure complete."
 
-# Build Tailwind CSS (purged, scans all generated HTML for used classes)
+# Build Tailwind CSS (purged). What it scans is the `@source` line in
+# tailwind-input.css: Tailwind v4 has no --content flag and ignores it.
 echo "$(ts) Building Tailwind CSS..."
 if tailwindcss --input "$SCRIPT_DIR/tailwind-input.css" \
-    --output "$DIGEST_DIR/styles.css" \
-    --content "$DIGEST_DIR/**/*.html" --minify 2>&1; then
+    --output "$DIGEST_DIR/styles.css" --minify 2>&1; then
     echo "$(ts) Tailwind CSS complete ($(wc -c < "$DIGEST_DIR/styles.css") bytes)."
 else
     echo "$(ts) WARNING: Tailwind CSS build failed (non-fatal)"

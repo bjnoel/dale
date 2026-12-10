@@ -4,14 +4,14 @@
    primary landmark. #}
 
   <section class="text-center mb-10">
-    <img src="/treesmith/icon-160.png" alt="Treesmith app icon"
+    <img src="/treesmith/icon-160.png" alt="TreeSmith app icon"
          width="80" height="80"
          class="block w-20 h-20 mx-auto mb-4 rounded-2xl shadow">
     <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
       Track the trees you buy from treestock
     </h1>
     <p class="text-lg text-gray-600 max-w-xl mx-auto mb-6">
-      Treesmith is a phone app for keeping track of every tree in your
+      TreeSmith is a phone app for keeping track of every tree in your
       collection. Log grafts and harvests, and add photos as they grow. It's
       made by the same person who runs treestock.
     </p>
@@ -24,43 +24,51 @@
        reserves the space before the images load. #}
     <div class="flex gap-2 flex-wrap justify-center items-center">
       <a href="{{ ios_url }}" class="inline-block">
-        <img src="/treesmith/app-store-badge.svg" alt="Download Treesmith on the App Store"
+        <img src="/treesmith/app-store-badge.svg" alt="Download TreeSmith on the App Store"
              width="120" height="40" class="h-10 w-auto">
       </a>
       <a href="{{ android_url }}" class="inline-block">
-        <img src="/treesmith/google-play-badge.png" alt="Get Treesmith on Google Play"
+        <img src="/treesmith/google-play-badge.png" alt="Get TreeSmith on Google Play"
              width="155" height="60" class="h-[60px] w-auto">
       </a>
     </div>
     <p class="text-xs text-gray-400 mt-3">Free for up to 30 plants. Pro is a one-time purchase that unlocks unlimited plants.</p>
   </section>
 
+  {# The App Store's own first three screenshots, in its order (exported from
+     the 2026-11-12 set, 634x1380 JPEG). When the store set changes, replace
+     these rather than keeping a second, older set here: the May launch
+     screenshots sat on this page for six months after the store moved on. #}
   <section class="grid sm:grid-cols-3 gap-6 mb-12">
     <div>
-      <img src="/treesmith/grid.png" alt="Plant grid view in Treesmith"
-           class="w-full rounded-lg border border-gray-200 mb-3">
-      <h2 class="text-base font-semibold text-gray-900 mb-1">Your collection at a glance</h2>
+      <img src="/treesmith/store-01-map.jpg" alt="TreeSmith garden map with plants pinned by GPS"
+           width="634" height="1380" loading="lazy"
+           class="w-full h-auto rounded-lg border border-gray-200 mb-3">
+      <h2 class="text-base font-semibold text-gray-900 mb-1">A map of your plants</h2>
       <p class="text-sm text-gray-600">
-        Every plant with its photos, species and variety, plus where and when
-        you got it.
+        Pin every plant to a map of your garden, and move it with a tap. Find
+        the one you planted last winter without walking the whole block.
       </p>
     </div>
     <div>
-      <img src="/treesmith/detail.png" alt="Plant detail with photo timeline"
-           class="w-full rounded-lg border border-gray-200 mb-3">
-      <h2 class="text-base font-semibold text-gray-900 mb-1">Growth over time</h2>
+      <img src="/treesmith/store-02-details.jpg" alt="TreeSmith plant details with its graft records"
+           width="634" height="1380" loading="lazy"
+           class="w-full h-auto rounded-lg border border-gray-200 mb-3">
+      <h2 class="text-base font-semibold text-gray-900 mb-1">Record the fine details, like grafts</h2>
+      <p class="text-sm text-gray-600">
+        Species, variety, source nursery and date for every plant, plus each
+        graft with its scion source, rootstock and whether it took.
+      </p>
+    </div>
+    <div>
+      <img src="/treesmith/store-03-photos.jpg" alt="TreeSmith photo record of a persimmon tree"
+           width="634" height="1380" loading="lazy"
+           class="w-full h-auto rounded-lg border border-gray-200 mb-3">
+      <h2 class="text-base font-semibold text-gray-900 mb-1">A photo record of every plant</h2>
       <p class="text-sm text-gray-600">
         Photos of flowering, fruiting, new growth and harvest, each one dated
-        and saved with the plant.
-      </p>
-    </div>
-    <div>
-      <img src="/treesmith/activity.png" alt="Activity log in Treesmith"
-           class="w-full rounded-lg border border-gray-200 mb-3">
-      <h2 class="text-base font-semibold text-gray-900 mb-1">A full care history</h2>
-      <p class="text-sm text-gray-600">
-        Log watering, pruning, feeding, repotting, harvests, pest treatments
-        and grafts, so you can look back at what you've done with each tree.
+        and saved with the plant. The activity log keeps the rest: watering,
+        pruning, feeding and pest treatments.
       </p>
     </div>
   </section>
@@ -68,7 +76,7 @@
   <section class="bg-green-50 border border-green-200 rounded-lg p-6 mb-10">
     <h2 class="text-lg font-semibold text-green-900 mb-2">Why we built it</h2>
     <p class="text-sm text-green-900 mb-2">
-      treestock helps you find where to buy a rare variety. Treesmith helps you
+      treestock helps you find where to buy a rare variety. TreeSmith helps you
       remember which one you bought, where it came from, when you grafted it,
       and how it's gone since.
     </p>
@@ -85,7 +93,7 @@
       where the scion wood came from, and whether it took.
     </p>
     <p class="text-sm text-gray-700">
-      The Treesmith site also has a
+      The TreeSmith site also has a
       <a href="{{ grafting_techniques_url }}" class="underline text-green-700">guide to 19 grafting techniques</a>,
       with sources and notes on which stock and season each one suits. It's
       worth a read before your next whip-and-tongue, whether you use the app or

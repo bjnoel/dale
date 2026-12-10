@@ -55,8 +55,9 @@ run python3 build_llms.py "$DIGEST_DIR"
 run python3 build_sitemap.py "$DIGEST_DIR/species" "$DIGEST_DIR"
 
 echo ">>> tailwind"
+# Scans via the @source line in tailwind-input.css (v4 ignores --content).
 tailwindcss --input "$SCRIPT_DIR/tailwind-input.css" --output "$DIGEST_DIR/styles.css" \
-    --content "$DIGEST_DIR/**/*.html" --minify 2>&1 | tail -2
+    --minify 2>&1 | tail -2
 echo
 
 echo ">>> purge cloudflare"

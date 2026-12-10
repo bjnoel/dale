@@ -20,14 +20,14 @@ from stocklib.utm import treesmith_store_links
 from treestock_layout import render_page, CONTENT_MAX_WIDTH
 
 
-TITLE = "Treesmith, the plant-tracking app for collectors"
+TITLE = "TreeSmith, the plant-tracking app for collectors"
 DESCRIPTION = (
-    "Treesmith is a mobile app for serious plant collectors. Catalog every "
-    "tree, log grafts and harvests, capture photos over time. Free on iOS "
-    "and Android."
+    "TreeSmith is a phone app for serious plant collectors. Map every tree, "
+    "log grafts and harvests, and keep a photo record of each one. Free on "
+    "iOS and Android."
 )
 CANONICAL = "https://treestock.com.au/treesmith.html"
-OG_IMAGE = "https://treestock.com.au/treesmith/grid.png"
+OG_IMAGE = "https://treestock.com.au/treesmith/store-01-map.jpg"
 
 APP_BASE = "https://treesmith.app/"
 UTM_PARAMS = "utm_source=treestock&utm_medium=treesmith_page&utm_campaign=treesmith_launch"
@@ -73,7 +73,7 @@ def build_page() -> str:
         max_width=CONTENT_MAX_WIDTH,
         show_nav=True,
         active_path="",
-        og_title="Treesmith, the plant-tracking app for collectors",
+        og_title=TITLE,
         og_description=DESCRIPTION,
         og_image=OG_IMAGE,
         og_type="website",
