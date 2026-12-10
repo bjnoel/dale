@@ -134,6 +134,21 @@ class GroundTruthParsing(unittest.TestCase):
 
 
 class StorefrontDivergence(unittest.TestCase):
+    """These test the comparison, not the ground truth, so they bring their own
+    entitlements file. Pointing them at the server's mirror made them error on
+    every machine but the server (GroundTruthParsing covers the real file)."""
+
+    def setUp(self):
+        import tempfile
+
+        self._tmp = tempfile.TemporaryDirectory()
+        self.mirror = self._tmp.name
+        path = os.path.join(self.mirror, slc.ENTITLEMENTS)
+        os.makedirs(os.path.dirname(path))
+        with open(path, "w") as fh:
+            fh.write("const int freePlantLimit = 30;\nconst int freeLocationLimit = 1;\n")
+        self.addCleanup(self._tmp.cleanup)
+
     def test_two_storefronts_disagreeing_on_the_free_limit_is_a_failure(self):
         # DEC-262: AU was right and US was wrong, so a per-store check that
         # only ever ran on AU would have reported all clear.
@@ -146,7 +161,7 @@ class StorefrontDivergence(unittest.TestCase):
 
         result = slc.check(
             targets=[("ios", "AU"), ("ios", "US")],
-            mirror=slc.APP_MIRROR,
+            mirror=self.mirror,
             fetchers={"ios": lambda c: fake(c)},
         )
         self.assertFalse(result["ok"])
@@ -158,7 +173,7 @@ class StorefrontDivergence(unittest.TestCase):
 
         result = slc.check(
             targets=[("android", "AU")],
-            mirror=slc.APP_MIRROR,
+            mirror=self.mirror,
             fetchers={"android": boom},
         )
         self.assertFalse(result["ok"])

@@ -125,7 +125,15 @@ class AwaitingFirstEventTest(unittest.TestCase):
                 if n not in missing]
 
     def test_declared_event_inside_grace_is_awaiting_not_a_defect(self):
-        data = self._classify(self._rows_for_everything_except({"graft_added"}))
+        # Pin the clock. On the real one this test expired with the grace
+        # window on 2026-10-12 and failed every run after.
+        real_days_since = ta._days_since
+        ta._days_since = lambda d: ta.AWAITING_GRACE_DAYS - 1
+        try:
+            data = self._classify(
+                self._rows_for_everything_except({"graft_added"}))
+        finally:
+            ta._days_since = real_days_since
         self.assertEqual([a["event"] for a in data["awaiting"]], ["graft_added"])
         self.assertEqual(data["never_seen"], [])
 
