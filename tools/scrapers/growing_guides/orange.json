@@ -3,6 +3,8 @@
   "common_name": "Orange",
   "sources_note": "Growing guidance on this page draws on Citrus Australia, Australian state agriculture departments, university horticulture extension, and the Rare Fruit Council of Australia and WANATCA archives.",
   "sources": [
+    {"id": "citrusaus-sa", "name": "Citrus Australia: Riverland, South Australia", "short": "Citrus Australia", "url": "https://citrusaustralia.com.au/growers-industry/regions/south-australia/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "citrusaus-nsw", "name": "Citrus Australia: New South Wales growing region", "short": "Citrus Australia NSW", "url": "https://citrusaustralia.com.au/growers-industry/regions/new-south-wales/"},
     {"id": "citrusaus-qld", "name": "Citrus Australia: Queensland growing region", "short": "Citrus Australia QLD", "url": "https://citrusaustralia.com.au/growers-industry/regions/queensland/"},
     {"id": "citrusaus-murray", "name": "Citrus Australia: Murray Valley growing region", "short": "Citrus Australia Murray Valley", "url": "https://citrusaustralia.com.au/growers-industry/regions/murray-valley/"},
@@ -62,6 +64,45 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing oranges in South Australia. The Riverland is the country's third largest citrus region, and Adelaide's hot, dry summers and mild winters suit a backyard navel just as well.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "South Australia has a Mediterranean climate: hot, dry summers and cool, wet winters. That suits oranges well as long as they are watered through summer, because almost all of Adelaide's rain falls in the cool months when the tree needs it least. The warm Adelaide Plains ripen navels reliably; the cooler, frostier Adelaide Hills are harder going, so a hills orange wants the warmest, most sheltered north-facing spot you have.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Where oranges grow in SA",
+          "body": "Commercial citrus is concentrated in the Riverland along the River Murray, around Renmark, Berri, Loxton and Waikerie. It is the third largest citrus region in Australia, with about 5,500 hectares planted at the 2020 census and around a fifth of the national industry. Washington Navel is the main orange there, with Valencia grown for juice and the late market.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Alkaline soil and trace elements",
+          "body": "Much of Adelaide and the Riverland sits on alkaline, often limestone-rich soil, and citrus on high pH soil commonly shows iron, zinc and manganese deficiency as yellowing between the leaf veins. Dig in plenty of compost, keep a deep mulch, and use a citrus fertiliser that carries trace elements, with a chelated iron or foliar zinc spray if new leaves come out pale.",
+          "cites": [
+            "ucipm-fert"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Queensland fruit fly is not established in South Australia, and PIRSA eradicates each outbreak under quarantine. The Riverland has been fighting a run of them since late 2020: 58 outbreaks were still being managed there in October 2026, with the earliest reinstatement date for all of them set at 13 January 2027. Inside an outbreak area, home-grown fruit cannot be moved out freely, so check PIRSA's outbreak map for your address before you share a crop.",
+          "cites": [
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can interstate nurseries send an orange tree to South Australia?",
+          "a": "Yes. Several of the nurseries in the table above post trees to South Australia, and the table only lists sellers that ship to an SA address. The border rules most people run into are about carrying FRUIT into the state, not about buying a nursery tree from a seller set up to send it."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing oranges in Western Australia. The Mediterranean south west, with its hot dry summers and mild wet winters, is close to ideal for citrus, and an orange tree is a fixture of the backyard. Oranges are grown commercially from the hills around Perth north to the Gascoyne.",
       "sections": [

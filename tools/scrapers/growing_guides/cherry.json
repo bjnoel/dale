@@ -3,6 +3,9 @@
   "common_name": "Cherry",
   "sources_note": "Growing guidance on this page draws on Cherry Growers Australia, Australian state agriculture departments (DPIRD and Business Queensland), horticultural research and recognised industry sources.",
   "sources": [
+    {"id": "visit-ahills", "name": "Visit Adelaide Hills: pick your own fruit", "short": "Visit Adelaide Hills", "url": "https://www.visitadelaidehills.com.au/fruit-picking"},
+    {"id": "indaily-jauma", "name": "InDaily: Hills cherry season off to bumper start (2023)", "short": "InDaily", "url": "https://www.indailysa.com.au/citymag/archive/2023/11/28/hills-cherry-season-off-to-bumper-start-in-lead-up-to-jaumafest"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "wanatca-cherries", "name": "Crawford, The True Cherries: Description of Species, WANATCA Yearbook Vol 21 (1997), p.27", "short": "WANATCA Yearbook 21", "url": "https://wanatca.org.au/yearbooks/Y21all.pdf"},
     {"id": "cga-varieties", "name": "Cherry Growers Australia: cherry varieties and management", "short": "Cherry Growers Australia", "url": "https://www.cherrygrowers.org.au/cherry-industry-essentials/varieties-and-management/"},
     {"id": "cga-australian", "name": "Cherry Growers Australia: the Australian cherry (regions and season)", "short": "Cherry Growers Australia", "url": "https://www.cherrygrowers.org.au/cherry-industry-essentials/australian-cherries/"},
@@ -58,6 +61,48 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing cherries in South Australia. The cool Adelaide Hills, less than an hour from the city, are cherry country, while the warm Adelaide Plains call for a low chill variety.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Cherries need a cold winter to flower well. The elevated Adelaide Hills get it, which is why orchards there grow classic cherries. The Adelaide Plains have mild winters that can leave high chill varieties flowering poorly, so on the plains choose a low chill cherry. Across the state the hot, dry summer is easier on cherries than a humid one, but late spring rain on ripening fruit is the big risk.",
+          "cites": [
+            "visit-ahills"
+          ]
+        },
+        {
+          "heading": "Where cherries grow in SA",
+          "body": "The Adelaide Hills are the centre of South Australian cherry growing, with orchards around Lenswood, Forest Range and Kersbrook, many of them open for pick your own over the summer holidays.",
+          "cites": [
+            "visit-ahills",
+            "indaily-jauma"
+          ]
+        },
+        {
+          "heading": "Harvest window in SA",
+          "body": "Hills cherries are in season from about mid-November to mid-January, depending on the weather, and growers stagger their varieties so the picking runs across that whole window.",
+          "cites": [
+            "visit-ahills",
+            "indaily-jauma"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Rain close to harvest splits ripe fruit, and growers stagger varieties partly so one wet week does not take the whole crop. Birds will strip an unnetted tree. Cherries are a fruit fly host, and while Queensland fruit fly is not established in South Australia, PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely.",
+          "cites": [
+            "indaily-jauma",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a cherry fruit on the Adelaide Plains?",
+          "a": "It can, if you choose the variety for the climate. Mild plains winters often do not deliver the chill that standard cherries need, so look for a low chill variety such as Minnie Royal paired with Royal Lee, and give it a cool, sunny spot. If you are in the Hills, most varieties will do."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing cherries in Western Australia. Cherries are the hardest of the stone fruits to grow in WA, because almost nowhere in the state gets the long, cold winter they need, but the coolest southern hill and forest districts do grow them, and quarantine rules shape where you can buy a tree.",
       "sections": [

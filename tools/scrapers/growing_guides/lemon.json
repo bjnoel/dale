@@ -3,6 +3,8 @@
   "common_name": "Lemon",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments (NSW DPI, DPIRD WA and Business Queensland), Citrus Australia, the Rare Fruit Council of Australia archives, and recognised horticultural sources.",
   "sources": [
+    {"id": "citrusaus-sa", "name": "Citrus Australia: Riverland, South Australia", "short": "Citrus Australia", "url": "https://citrusaustralia.com.au/growers-industry/regions/south-australia/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "nsw-garden", "name": "NSW Department of Primary Industries: citrus in the garden (Agfact H2.1.7)", "short": "NSW DPI citrus in the garden", "url": "https://www.dpi.nsw.gov.au/agriculture/horticulture/citrus/content/crop-management/orchard-management-factsheets/garden"},
     {"id": "nsw-nutrition", "name": "NSW Department of Primary Industries: citrus nutrition (Agfact H2.3.11)", "short": "NSW DPI citrus nutrition", "url": "https://www.dpi.nsw.gov.au/agriculture/horticulture/citrus/content/crop-management/nutrition-factsheets/nutrition"},
     {"id": "nsw-lemon-climate", "name": "NSW Department of Primary Industries: growing lemons in Australia, climatic requirements", "short": "NSW DPI lemon climate", "url": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0009/137709/3-lemon-climatic-requirements.pdf"},
@@ -51,6 +53,45 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing lemons in South Australia. The backyard lemon is an Adelaide institution, and the dry summers and mild winters of the plains suit it very well.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Lemons like Adelaide's Mediterranean pattern of hot, dry summers and mild, wet winters, provided they are watered deeply through summer. The plains rarely frost hard enough to worry an established tree. Lemons are among the more cold tender citrus, so in the Adelaide Hills plant against a north-facing wall and cover young trees on frosty nights.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Where lemons grow in SA",
+          "body": "South Australia's commercial citrus is in the Riverland, around Renmark, Berri, Loxton and Waikerie, the third largest citrus region in Australia. Away from the river, lemons are above all a home garden tree here, grown in suburbs right across the Adelaide Plains.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Alkaline soil and trace elements",
+          "body": "Much of Adelaide and the Riverland sits on alkaline, often limestone-rich soil, and citrus on high pH soil commonly shows iron, zinc and manganese deficiency as yellowing between the leaf veins. Dig in plenty of compost, keep a deep mulch, and use a citrus fertiliser that carries trace elements, with a chelated iron or foliar zinc spray if new leaves come out pale.",
+          "cites": [
+            "nsw-nutrition"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Queensland fruit fly is not established in South Australia, and PIRSA eradicates each outbreak under quarantine. The Riverland has been fighting a run of them since late 2020: 58 outbreaks were still being managed there in October 2026, with the earliest reinstatement date for all of them set at 13 January 2027. Inside an outbreak area, home-grown fruit cannot be moved out freely, so check PIRSA's outbreak map for your address before you share a crop.",
+          "cites": [
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "My Adelaide lemon has yellow leaves with green veins. What is wrong?",
+          "a": "On Adelaide's alkaline soils that pattern usually points to a trace element shortage, most often iron, zinc or manganese, which the tree cannot take up at high pH. A citrus fertiliser with trace elements, plenty of compost and a chelated iron or zinc spray on the new growth normally brings the colour back within a season or two."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing lemons in Western Australia. The dry Mediterranean south-west suits citrus well, but WA's strict quarantine shapes where you buy your tree, and a different fruit fly is the one to plan around.",
       "sections": [

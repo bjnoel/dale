@@ -16653,3 +16653,39 @@ product question), DAL-305 (SA growing-guide overlays, candidate for Todo). Done
 (shipped as `monthly_partner_reports.py`), DAL-306 (test_prompt_size is green at HEAD).
 Cancelled the other 13 with a one-line reason each: DAL-252, 258, 301, 303, 304, 307,
 308, 309, 310, 311, 313, 314, 315.
+
+## DEC-364 (2026-12-10): SA growing-guide overlays, batch 1: citrus and cherry (DAL-305)
+**Decision.** Wrote South Australia overlays for orange, mandarin, lemon, lime and cherry.
+Cherry was #32 by SA stock and held back by `MAX_COMBOS_PER_STATE`; its overlay now creates
+`buy-cherry-trees-south-australia.html` (SA builds 21 pages, was 20). The four citrus species
+were already inside the cap and rendered the shared core only; they now carry an SA body.
+
+**Why this channel despite the "treestock stale" reflection.** DAL-305 is the only
+Dale-labelled Todo ticket, and DEC-363 says to work only those. It is also not more of the
+stale work: species+state is the best page type we build on both SEO and referral yield
+(findings b/seo-page-type-yield, b/page-type-referral-yield), and SA pages are new pages in
+a state we do not cover with any body copy, not rework of WA/QLD/NSW/VIC.
+
+**A premise in the ticket was out of date and was not written into the copy.** The research
+comment framed SA as a "fruit fly free area" whose only restriction is carrying fruit across
+the border. As of October 2026, 58 Queensland fruit fly outbreaks were still being managed in
+the Riverland (earliest reinstatement for all of them 13 January 2027, per Vinehealth
+Australia), so the overlays say Qfly is not ESTABLISHED in SA and is eradicated outbreak by
+outbreak, and point readers at PIRSA's outbreak map. PIRSA's own sites (pir.sa.gov.au,
+fruitfly.sa.gov.au) return 403 to this server, so they are not cited; every cited URL was
+fetched at 200 and read.
+
+**Sources added:** Citrus Australia SA region page (Riverland: third largest, ~5,500 ha at the
+2020 census, ~20% of the industry, Renmark/Berri/Loxton/Waikerie, Washington Navel, Imperial,
+Afourer, Valencia), Vinehealth Qfly outbreaks, Visit Adelaide Hills (cherries mid-November to
+mid-January, Forest Range), InDaily (Lenswood, rain splitting). Alkaline-soil trace element
+advice reuses each guide's existing nutrition citation.
+
+**Format.** Inserted as text into the hand-formatted JSON (209 added lines, 0 changed), not
+re-dumped, so the diff stays reviewable. Suite green (4,141 tests). The per-species SA tests
+self-skip until every guide has an SA overlay, so the SA pages were checked by hand: no
+other state's region tokens, FAQ JSON-LD present, FAQ overlap guard (which does cover SA) green.
+
+**Remaining.** Ticket stays In Progress. Next batches: apple, pear, olive, jujube (the
+ticket's list), then the held-back guided species by SA stock: macadamia, banana, blueberry,
+passionfruit, pomegranate, feijoa, jaboticaba.

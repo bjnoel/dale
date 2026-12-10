@@ -3,6 +3,8 @@
   "common_name": "Mandarin",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments, Citrus Australia and citrus industry bodies, university horticulture extension, and the WANATCA and Rare Fruit Council of Australia archives.",
   "sources": [
+    {"id": "citrusaus-sa", "name": "Citrus Australia: Riverland, South Australia", "short": "Citrus Australia", "url": "https://citrusaustralia.com.au/growers-industry/regions/south-australia/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "citrus-au-season", "name": "Citrus Australia: when Australian mandarins are in season", "short": "Citrus Australia season", "url": "https://www.citrusaustralia.com.au/buying-australian/season/"},
     {"id": "ifas-satsuma", "name": "University of Florida IFAS: the satsuma mandarin (CH116)", "short": "UF/IFAS satsuma", "url": "https://ask.ifas.ufl.edu/publication/CH116"},
     {"id": "ucr-hickson", "name": "UC Riverside Citrus Variety Collection: Hickson mandarin", "short": "UC Riverside Hickson", "url": "https://citrusvariety.ucr.edu/citrus/hickson.html"},
@@ -60,6 +62,45 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing mandarins in South Australia. The Riverland grows Imperial and Afourer commercially, and in an Adelaide backyard a mandarin is one of the easiest citrus to fit in.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "South Australia's Mediterranean climate, with hot dry summers and wet winters, ripens mandarins well wherever the tree gets summer water. The Adelaide Plains are warm enough for every common variety. In the cooler, frostier Adelaide Hills, give a young tree a sheltered north-facing spot and frost cover for its first winters.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Where mandarins grow in SA",
+          "body": "The Riverland, around Renmark, Berri, Loxton and Waikerie, is the state's citrus district and the third largest in the country. Its mandarin plantings are led by Imperial and Afourer, beside the navels and Valencias that make up most of the area.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Alkaline soil and trace elements",
+          "body": "Much of Adelaide and the Riverland sits on alkaline, often limestone-rich soil, and citrus on high pH soil commonly shows iron, zinc and manganese deficiency as yellowing between the leaf veins. Dig in plenty of compost, keep a deep mulch, and use a citrus fertiliser that carries trace elements, with a chelated iron or foliar zinc spray if new leaves come out pale.",
+          "cites": [
+            "ifas-micronutrient"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Queensland fruit fly is not established in South Australia, and PIRSA eradicates each outbreak under quarantine. The Riverland has been fighting a run of them since late 2020: 58 outbreaks were still being managed there in October 2026, with the earliest reinstatement date for all of them set at 13 January 2027. Inside an outbreak area, home-grown fruit cannot be moved out freely, so check PIRSA's outbreak map for your address before you share a crop.",
+          "cites": [
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which mandarin is the safest pick for an Adelaide garden?",
+          "a": "The two the Riverland grows commercially, Imperial and Afourer, are a sound start, because they are proven in South Australian heat. Imperial is an early, easy-peeling mandarin; Afourer ripens much later, so planting one of each spreads the harvest."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing mandarins in Western Australia. WA grows excellent citrus and a backyard mandarin is almost a given, but the state's strict quarantine shapes everything from which trees you can buy to which pests you have to watch.",
       "sections": [

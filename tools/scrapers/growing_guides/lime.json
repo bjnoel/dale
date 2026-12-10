@@ -3,6 +3,8 @@
   "common_name": "Lime",
   "sources_note": "Growing guidance on this page draws on Australian state agriculture departments, Citrus Australia, CSIRO, university citrus research, and the Rare Fruit Council of Australia archives.",
   "sources": [
+    {"id": "citrusaus-sa", "name": "Citrus Australia: Riverland, South Australia", "short": "Citrus Australia", "url": "https://citrusaustralia.com.au/growers-industry/regions/south-australia/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"},
     {"id": "rfca-lemonlime", "name": "Rare Fruit Council of Australia archives: Improved Lemon and Lime Varieties", "short": "RFCA lemon and lime varieties", "url": "https://rfcarchives.org.au/Next/Fruits/Citrus/NewLemonLime5-93.htm"},
     {"id": "rfca-rootstocks", "name": "Rare Fruit Council of Australia archives: Citrus Rootstocks", "short": "RFCA citrus rootstocks", "url": "https://rfcarchives.org.au/Next/Fruits/Citrus/CitrusRootstocks1-93.htm"},
     {"id": "rfca-citrus", "name": "Rare Fruit Council of Australia archives: Citrus (species and varieties)", "short": "RFCA citrus", "url": "https://rfcarchives.org.au/Next/Fruits/Citrus/Citrus.htm"},
@@ -50,6 +52,45 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing limes in South Australia. Adelaide's warm, dry summers suit a Tahitian lime, as long as you respect that limes are the most frost tender of the common citrus.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Limes want warmth, and the hot, dry summers of the Adelaide Plains and the Riverland provide plenty of it, with irrigation doing the work that summer rain does in the tropics. Winter is the limit: limes take frost damage more easily than lemons or oranges, so they are a much riskier tree in the frost hollows of the Adelaide Hills than on the plains.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Where limes grow in SA",
+          "body": "South Australia's citrus industry is centred on the Riverland, around Renmark, Berri, Loxton and Waikerie, and is built on navels, Valencias and mandarins rather than limes. In SA a lime is mainly a backyard and courtyard tree, which suits it: a warm wall in a suburban Adelaide garden is close to ideal.",
+          "cites": [
+            "citrusaus-sa"
+          ]
+        },
+        {
+          "heading": "Alkaline soil and trace elements",
+          "body": "Much of Adelaide and the Riverland sits on alkaline, often limestone-rich soil, and citrus on high pH soil commonly shows iron, zinc and manganese deficiency as yellowing between the leaf veins. Dig in plenty of compost, keep a deep mulch, and use a citrus fertiliser that carries trace elements, with a chelated iron or foliar zinc spray if new leaves come out pale.",
+          "cites": [
+            "ufifas-ph"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Queensland fruit fly is not established in South Australia, and PIRSA eradicates each outbreak under quarantine. The Riverland has been fighting a run of them since late 2020: 58 outbreaks were still being managed there in October 2026, with the earliest reinstatement date for all of them set at 13 January 2027. Inside an outbreak area, home-grown fruit cannot be moved out freely, so check PIRSA's outbreak map for your address before you share a crop.",
+          "cites": [
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I grow a lime in the Adelaide Hills?",
+          "a": "Yes, with care. Choose the warmest, most sheltered north-facing position, avoid low spots where cold air pools, and cover young trees on frosty nights for their first few winters. A large pot that can be moved under the eaves in winter is a good fallback in the coldest gardens."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing limes in Western Australia. Perth's warm, dry Mediterranean climate suits citrus well, and limes do fine here given the warmest, most frost-free corner of the garden. The thing that really sets a lime apart in WA is biosecurity: the state keeps citrus diseases out with strict import rules, so where you buy your tree matters as much as how you grow it.",
       "sections": [

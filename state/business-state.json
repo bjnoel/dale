@@ -1,7 +1,7 @@
 {
   "version": "3.1.0",
-  "last_updated": "2026-09-21",
-  "session_count": 138,
+  "last_updated": "2026-12-10",
+  "session_count": 139,
   "phase": 0,
   "phase_name": "Setup",
   "runway_months_remaining": 6,
@@ -98,7 +98,7 @@
       "in_stock": 5595,
       "species_matched_pct": 73,
       "taxonomy_source": "scion-exchange fruit_species (164 species)",
-      "subscribers": 12,
+      "subscribers": 13,
       "revenue_total": 0,
       "seo": {
         "measured": "2026-07-30 (DAL-235, DEC-243), 28d to 2026-07-27, GSC",
