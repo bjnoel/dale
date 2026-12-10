@@ -14,6 +14,7 @@ Run from repo root with:
 import importlib.util
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -218,6 +219,44 @@ class TestTouchedByHuman(unittest.TestCase):
         issue = {"comments": {"nodes": [{"user": None}]},
                  "history": {"nodes": [{"actor": None}]}}
         self.assertFalse(linear_update._touched_by_human(issue))
+
+
+class TicketCreationIsOffTests(unittest.TestCase):
+    """DEC-363 (2026-12-10): Dale works tickets, it does not open them.
+
+    Generation sessions filled the backlog to its cap on 2026-09-17 and Dale
+    then did no work for 12 weeks; 2 of 9 automated GSC review tickets were
+    ever worked. create and ask now refuse unless Benedict asked, and never
+    under the autonomous runner.
+    """
+
+    def test_autonomous_runner_is_refused_even_with_the_flag(self):
+        reason = linear_update.creation_refusal(
+            ["Title", "--benedict-asked"], environ={"DALE_AUTONOMOUS": "1"})
+        self.assertIsNotNone(reason)
+        self.assertIn("autonomous", reason)
+
+    def test_interactive_without_the_flag_is_refused(self):
+        self.assertIsNotNone(linear_update.creation_refusal(["Title"], environ={}))
+
+    def test_interactive_with_the_flag_may_proceed(self):
+        self.assertIsNone(
+            linear_update.creation_refusal(["Title", "--benedict-asked"], environ={}))
+
+    def test_create_and_ask_exit_before_touching_linear(self):
+        from unittest import mock
+        for cmd in (linear_update.cmd_create, linear_update.cmd_ask):
+            with mock.patch.dict("os.environ", {"DALE_AUTONOMOUS": "1"}), \
+                 mock.patch.object(linear_update, "graphql") as gql, \
+                 mock.patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as cm:
+                    cmd(["Title", "--description", "d", "--benedict-asked"])
+                self.assertEqual(cm.exception.code, 5)
+                gql.assert_not_called()
+
+    def test_flag_is_stripped_before_parsing(self):
+        with unittest.mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(linear_update._guard_creation(["T", "--benedict-asked"]), ["T"])
 
 
 if __name__ == "__main__":

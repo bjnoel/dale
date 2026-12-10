@@ -8,8 +8,8 @@ queries, opportunity queries (pos 11-30), content snapshot, and recommended
 improvement actions.
 
 Usage:
-    python3 gsc_page_review.py                  # Generate report, post to Linear
-    python3 gsc_page_review.py --dry-run        # Print to stdout, no Linear post
+    python3 gsc_page_review.py                  # Generate report, save to disk
+    python3 gsc_page_review.py --dry-run        # Print to stdout, save nothing
     python3 gsc_page_review.py --pages 10       # Review top 10 instead of 5
     python3 gsc_page_review.py --days 28        # Use last 28 days of GSC data
 """
@@ -18,7 +18,6 @@ import argparse
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -37,7 +36,6 @@ GSC_REPORT_PATH = "/opt/dale/data/gsc_report.json"
 CREDENTIALS_PATH = "/opt/dale/secrets/gsc-credentials.json"
 SITE_URL = "sc-domain:treestock.com.au"
 SITE_BASE = "https://treestock.com.au"
-LINEAR_SCRIPT = "/opt/dale/autonomous/linear_update.py"
 
 # CTR benchmarks by average position (industry approximations)
 # If actual CTR < UNDERPERFORM_THRESHOLD * expected, flag it
@@ -435,88 +433,6 @@ def format_review_brief(pages_data, review_date):
     return "\n".join(lines)
 
 
-def build_review_card(pages_data, report_date):
-    """The <=100 word decision card that goes in the description.
-
-    The full brief runs to ~800 words and used to be pasted straight into the
-    description, which is most of why the backlog became unreadable. Benedict
-    needs one line to decide whether this fortnight's review is worth a slot;
-    the tables belong in the research comment.
-    """
-    pages = len(pages_data)
-    opportunities = sum(len(p.get("opportunity_queries", [])) for p in pages_data)
-
-    # Lead with the single best opportunity: highest impressions among pages
-    # sitting just off page one, which is where a rank nudge pays most.
-    best = None
-    for p in pages_data:
-        for q in p.get("opportunity_queries", []):
-            if best is None or q["impressions"] > best[1]["impressions"]:
-                best = (p, q)
-
-    lines = [
-        f"Fortnightly GSC review: {pages} pages, {opportunities} queries stuck at "
-        f"position 11-30 where a small rank gain pays.",
-        "",
-    ]
-    if best:
-        page, q = best
-        path = page["url"].replace(SITE_BASE, "") or "/"
-        lines += [
-            f"**Why now:** `{path}` ranks {q['position']:.0f} for "
-            f"\"{q['keys'][0]}\" on {q['impressions']} impressions and "
-            f"{q['clicks']} clicks.",
-            "",
-        ]
-    lines += [
-        "**Cost:** $0 · Dale autonomous.",
-        "",
-        "`L0 · treestock_organic_visitors`",
-    ]
-    return "\n".join(lines)
-
-
-def post_to_linear(report_md, report_date, pages_data=None, dry_run=False):
-    """Create a Linear ticket: decision card in the description, brief in a comment."""
-    if dry_run:
-        print(f"[DRY RUN] Would create Linear ticket: GSC page review - {report_date}")
-        return None
-
-    title = f"treestock: GSC page review - {report_date}"
-    description = build_review_card(pages_data or [], report_date)
-
-    try:
-        result = subprocess.run(
-            [
-                sys.executable,
-                LINEAR_SCRIPT,
-                "create",
-                title,
-                "--description", description,
-                "--research", report_md,
-                "--labels", "SEO,Track B",
-                "--priority", "3",
-                # Each fortnight's title differs only by date, so the duplicate
-                # guard in linear_update.py would block it. This recurrence is
-                # intentional: one ticket per review window.
-                "--allow-duplicate",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-        if result.returncode == 0:
-            ticket_id = result.stdout.strip().split()[-1] if result.stdout else "unknown"
-            print(f"Created Linear ticket: {ticket_id}")
-            return ticket_id
-        else:
-            print(f"WARNING: Linear create failed: {result.stderr[:200]}", file=sys.stderr)
-            return None
-    except Exception as e:
-        print(f"WARNING: Could not create Linear ticket: {e}", file=sys.stderr)
-        return None
-
-
 def run_review(pages=5, days=28, dry_run=False):
     today = datetime.utcnow().date()
     end_date = today - timedelta(days=3)  # 3-day GSC lag
@@ -662,20 +578,18 @@ def run_review(pages=5, days=28, dry_run=False):
     save_review_log(review_log)
     print(f"Review log updated: {REVIEW_LOG_PATH}")
 
-    # Post to Linear
-    ticket_id = post_to_linear(report_md, review_date, pages_data=pages_data, dry_run=dry_run)
-
+    # No Linear ticket (DEC-363): Dale no longer opens tickets. Of the 9 this
+    # script opened, 2 were worked. The brief stays on disk for whenever
+    # Benedict wants it.
     print()
     print(f"=== Done: {len(pages_data)} pages reviewed ===")
-    if ticket_id:
-        print(f"Linear ticket: {ticket_id}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fortnightly GSC page review generator")
     parser.add_argument("--pages", type=int, default=5, help="Number of pages to review (default: 5)")
     parser.add_argument("--days", type=int, default=28, help="Days of GSC data to analyse (default: 28)")
-    parser.add_argument("--dry-run", action="store_true", help="Print report to stdout, do not save or post to Linear")
+    parser.add_argument("--dry-run", action="store_true", help="Print report to stdout, do not save")
     args = parser.parse_args()
 
     run_review(pages=args.pages, days=args.days, dry_run=args.dry_run)

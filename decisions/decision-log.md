@@ -16623,3 +16623,33 @@ remove both kinds, which is what their clicker meant.
 (written by build_scion_wood_page.py, 35 varieties). Probed live: unknown slug 404, a real
 tree variety with no scion listing (mango-r2e2) 404, bad type 400, no rows written.
 /scion-wood.html is now linked from the Guides menu, the rootstock guide and species pages.
+
+## DEC-363 (2026-12-10): Dale stops creating tickets; works only Dale-labelled Todo
+
+**Benedict:** "consider one aspect of Dale a failure -- creating new tickets on my behalf,
+I would like to disable this functionality and only have Dale complete tickets assigned to it."
+
+**What the record showed.** The generation session (run whenever Todo was empty and the
+backlog under 10) filled the backlog to its cap of 15 on 2026-09-17. From then until today
+every hourly run exited "No todo tickets, backlog is healthy (15/10)": twelve weeks with no
+session at all. The 30-day expiry sweep should have cleared the backlog and cleared none,
+because Dale's research comments are posted with Benedict's API key and
+`_touched_by_human` reads them as his. `gsc_page_review.py` opened 9 fortnightly tickets
+(DAL-187 to DAL-315); 2 were worked, 6 cancelled, 1 still open.
+
+**Change.**
+- `dale-runner.sh`: generation sessions removed. No Dale ticket in Todo or In Progress
+  means exit. Exports `DALE_AUTONOMOUS=1`.
+- `linear_update.py create` and `ask` exit 5 unless `--benedict-asked`, and always under
+  `DALE_AUTONOMOUS`. Enforced in code, tested (`TicketCreationIsOffTests`).
+- `linear_poller.py`: Dale's work is the `Dale` label only; unassigned no longer counts.
+- `session-prompt.py`: proposal instructions, backlog list and the generation prompt
+  removed. Blocked = comment and hand the ticket back. Emergency fixes go here, not in a
+  Done ticket. Ideas go in one **Noticed** line in the session summary.
+- `gsc_page_review.py`: writes its brief to disk, opens no ticket.
+
+**Year-end ticket review, same day.** 17 open. Kept: DAL-276 (Benedict's, the $100/mo
+product question), DAL-305 (SA growing-guide overlays, candidate for Todo). Done: DAL-247
+(shipped as `monthly_partner_reports.py`), DAL-306 (test_prompt_size is green at HEAD).
+Cancelled the other 13 with a one-line reason each: DAL-252, 258, 301, 303, 304, 307,
+308, 309, 310, 311, 313, 314, 315.

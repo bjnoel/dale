@@ -865,53 +865,8 @@ No Linear data available. Do read-only work only (research, analysis).
             _format_ticket(lines, t)
         lines.append("")
 
-    # Backlog status (show titles so autonomous Dale doesn't create duplicates)
-    backlog = linear_data.get("backlog", [])
-    backlog_count = linear_data.get("backlog_count", len(backlog))
-    max_backlog = linear_data.get("max_backlog", 20)
-    remaining = max_backlog - backlog_count
-    lines.append(f"### Backlog: {backlog_count}/{max_backlog} slots used")
-    if remaining > 0:
-        lines.append(f"You may propose up to {remaining} more tickets.")
-    else:
-        lines.append("**Backlog is FULL.** Do not create new tickets until some are resolved.")
-    if backlog:
-        lines.append("**Existing backlog tickets (do NOT create duplicates):**")
-        for t in backlog:
-            lines.append(f"- {t['id']}: {t['title']}")
-    elif linear_data.get("poll_ok"):
-        # Say it out loud. Silently omitting this block is indistinguishable
-        # from a failed poll, and a missing list reads as "nothing exists yet".
-        lines.append("**The backlog is genuinely empty** (confirmed by a successful poll, "
-                     "not an API failure).")
-    if not linear_data.get("poll_ok"):
-        lines.append("")
-        lines.append("**WARNING: this queue came from a failed or pre-fix poll, so the lists "
-                     "above are unverified and may be incomplete or empty when tickets exist.** "
-                     "Do NOT create tickets this session.")
-    lines.append("")
-
-    # Cancelled tickets (do not recreate)
-    cancelled = linear_data.get("cancelled", [])
-    if cancelled:
-        lines.append(f"### Cancelled/Rejected Tickets ({len(cancelled)})")
-        lines.append("**Do NOT recreate these. Benedict cancelled them for a reason.**")
-        for t in cancelled:
-            lines.append(f"- ~~{t['id']}: {t['title']}~~")
-        lines.append("")
-
-    # Recently completed tickets (already done, do not re-propose)
-    completed = linear_data.get("completed", [])
-    if completed:
-        lines.append(f"### Recently Completed ({len(completed)})")
-        lines.append("**Already done. Do not re-propose.**")
-        for t in completed:
-            lines.append(f"- {t['id']}: {t['title']}")
-        lines.append("")
-
     if not in_progress and not todo:
-        lines.append("No approved tickets to work on. Do read-only work only (research, analysis).")
-        lines.append("If you identify work that should be done, create a Backlog ticket and stop.")
+        lines.append("No approved tickets to work on. Stop: do not research, propose or create anything.")
 
     return "\n".join(lines)
 
@@ -930,7 +885,6 @@ def build_prompt():
     # Read state files from the repo
     business_state = render_business_state(os.path.join(repo, "state", "business-state.json"))
     findings_index = render_findings_index(os.path.join(repo, "state", "findings"))
-    questions = read_file(os.path.join(repo, "state", "questions-for-benedict.md"), max_lines=40)
     recent_decisions = get_last_n_decisions(
         os.path.join(repo, "decisions", "decision-log.md"), n=5
     )
@@ -986,9 +940,6 @@ starting the next.
 ## Pending Approvals
 {pending_approvals}
 
-## Questions for Benedict
-{questions}
-
 ## Rules for Autonomous Operation
 
 ### What you CAN do without a ticket (read-only / research)
@@ -1005,8 +956,8 @@ starting the next.
 
 ### Emergency exception
 If something is BROKEN (scraper crash, dashboard 500, data corruption),
-fix it immediately without a ticket. Then create a Done ticket documenting
-what broke and what you fixed.
+fix it immediately without a ticket. Then record what broke and what you fixed
+in decisions/decision-log.md. Do not create a ticket for it.
 
 ### Ticket workflow
 For each ticket you work on:
@@ -1038,104 +989,15 @@ When you produce a deliverable (outreach email draft, brief, analysis), attach i
 directly to the Linear ticket as a comment. Do NOT save it as a separate file in
 deliverables/. Benedict reads tickets on his phone and needs everything in one place.
 
-### Proposing new work
-You should ALWAYS propose new tickets during every session, not just when idle.
-After finishing each ticket (or at end of session), propose 2-3 new backlog tickets.
+### You do not create tickets (DEC-363)
+Benedict decides what Dale works on. Never create a Linear ticket or a question
+ticket: `linear_update.py create` and `ask` refuse under the autonomous runner.
+If you are blocked on the ticket you are working, use step 4 of the ticket
+workflow above: comment, assign it to Benedict, remove the Dale label, move to
+Todo. If you notice other work worth doing, write one line about it in your
+session summary under **Noticed** and leave it there for Benedict to decide.
 
-Use the Step-Back Thinking Ladder to decide WHAT to propose:
-
-| Level | Question |
-|-------|----------|
-| 3 - Strategic | "Is this the right track to invest in right now?" |
-| 2 - Channel | "Within this track, is this the right approach?" |
-| 1 - Approach | "Is this the right tactic within this approach?" |
-| 0 - Tactical | "Is this a specific improvement worth doing?" |
-
-### Ticket format: a decision card, not a report
-
-Benedict triages on his phone. The description exists so he can answer
-yes/no/later, nothing more. **Hard cap 100 words, enforced by
-`linear_update.py create`, which exits 4 if you exceed it. There is no
-override flag.** Aim for 60 to 80.
-
-```
-<One sentence: what you will actually do.>
-
-**Why now:** <the single strongest number or fact, 1-2 sentences>
-
-**Cost:** <$ and time> · <Dale autonomous | Benedict must: X>
-
-`L2 · treesmith_downloads`
-```
-
-That last line carries the thinking level and expected metric. Keep it to
-that one compact line. Do NOT open the description with
-"Level 2 (Channel). Expected metric: ..." prose: it pushes the actual ask
-below the fold on a phone, and nothing parses it.
-
-Everything else goes in `--research`, posted automatically as the first
-comment: your evidence, workings, rejected alternatives, prior-ticket
-history, how you would verify it, what would falsify it. Be as thorough
-there as you like. The point is not to think less, it is to put the
-thinking one scroll below the decision so it costs nothing to skip.
-
-Rules of thumb:
-- One number beats three. Pick the one that would change his mind.
-- If a sentence would not change a yes to a no, it is research, not description.
-- Do not restate the title.
-- Never split one idea into several tickets to duck the cap.
-
-DO NOT propose tickets that:
-- Only move count metrics (nurseries_monitored, products_tracked, retailers_monitored)
-- Have no clear path to moving visitors, subscribers, or revenue
-- Are "nice to have" with no measurable expected impact
-- Duplicate cancelled, completed, or existing backlog tickets
-
-GOOD ticket: "Write buying-intent content for top 5 rare fruit search terms"
-  (Level 1, moves weekly_organic_visitors, based on GSC showing impressions but no clicks)
-BAD ticket: "Add nursery X to treestock"
-  (only moves nurseries_monitored, no evidence it drives traffic)
-
-To propose work:
-```
-python3 /opt/dale/autonomous/linear_update.py create "Title" \
-  --description "$(cat <<'EOF'
-Re-run our 36 App Store keyword ranks against the US storefront instead of AU.
-
-**Why now:** 61% of July installs are US (30 of 49) but every rank we have
-ever measured is AU, so DAL-177's rename is scored on the wrong store.
-
-**Cost:** $0, ~1hr · Dale autonomous, read-only.
-
-`L2 · treesmith_downloads`
-EOF
-)" \
-  --research "$(cat <<'EOF'
-July installs by storefront: US 30, AU 9, IN 4, then singles (DAL-234).
-Both production purchases are one AUD and one USD.
-
-DEC-247 re-measured 36 terms, all AU, and concluded the app NAME is the
-ranking field. DAL-177's rename and DAL-257's re-measure are both scored
-against AU ranks...
-EOF
-)" \
-  --labels "Track A" --priority 3
-```
-Use the `--research` heredoc for anything that does not fit the card. A long
-research comment is good work; a long description is a tax on Benedict.
-This creates a Backlog ticket with a "Dale" label automatically added.
-Benedict will move it to Todo if approved.
-Do NOT create more tickets if the backlog is full (check the count above).
-
-**Duplicate check.** The backlog, cancelled and completed lists above are the
-whole history: same nursery, same feature, same target or same concept all count
-as overlap, and cancelled means Benedict already said no. `linear_update.py create`
-also blocks overlapping titles and exits 3 with the matches listed. If you hit
-that, work the existing ticket or extend it. Do not reword the title to slip past
-the check, and do not reach for `--allow-duplicate`.
-
-When you assign a ticket to Benedict (for questions/review), remove the Dale label:
-the Dale label means "in Dale's court". Benedict re-adds it when passing back to you.
+The Dale label means "in Dale's court". Benedict re-adds it when passing back to you.
 
 ### Standing rules
 1. You CANNOT make purchases or sign up for services
@@ -1146,8 +1008,7 @@ the Dale label means "in Dale's court". Benedict re-adds it when passing back to
 6. If you run out of time mid-ticket, add a comment to the ticket explaining
    where you stopped, and leave it In Progress for next session.
 7. Time limit: {max_min} minutes. Start wrapping up at the 10-minute mark.
-8. If there are no approved tickets, do read-only research only. Propose new
-   tickets for anything you think should be done, then stop.
+8. If there are no approved tickets, stop. Do not go looking for work.
 9. **Always prefix your Linear comments with "Dale:"** so Benedict can tell
    at a glance who wrote what. The linear_update.py script does this automatically,
    but if you ever post comments by other means, add the prefix yourself.
@@ -1161,7 +1022,7 @@ the Dale label means "in Dale's court". Benedict re-adds it when passing back to
 
 11. **Focus tracker (MANDATORY):** At the end of every session, update state/focus-tracker.json:
     - Append to "session_log": session number, date, categories_worked (use ONLY keys from
-      the "categories" dict in the file), tickets_completed, tickets_proposed, and a
+      the "categories" dict in the file), tickets_completed, and a
       metric_snapshot with current values for all tracked metrics.
     - Update "last_updated" and "last_session".
     - Commit with your other changes.
@@ -1172,203 +1033,17 @@ the Dale label means "in Dale's court". Benedict re-adds it when passing back to
 1. **In Progress tickets** — finish what was started
 2. Fix anything broken (emergency exception)
 3. **Todo tickets** — work through in priority order
-4. Propose new tickets (always do this, even if you completed work above)
-5. Read-only research if no tickets remain
+4. Stop when no tickets remain
 
 ## Session Output Format
 End your session with a structured summary (this gets emailed to Benedict each morning):
 
 **Tickets completed:** list ticket IDs and one-line summaries
-**Tickets proposed:** any new Backlog tickets you created (with thinking level + expected metric)
 **Blockers:** anything blocking progress that needs Benedict's attention
-**Research notes:** any read-only findings worth noting
-"""
-    return prompt
-
-
-def build_generation_prompt():
-    """Build a focused prompt for ticket-generation-only sessions."""
-    config = load_config()
-    repo = config["paths"]["repo"]
-    data = config["paths"]["data"]
-    auto = config["paths"]["autonomous"]
-    min_backlog = config.get("linear", {}).get("min_backlog", 15)
-
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-
-    business_state = render_business_state(os.path.join(repo, "state", "business-state.json"))
-    findings_index = render_findings_index(os.path.join(repo, "state", "findings"))
-    recent_decisions = get_last_n_decisions(
-        os.path.join(repo, "decisions", "decision-log.md"), n=5
-    )
-    data_summary = get_data_summary(data)
-    treesmith_status = get_treesmith_status(data)
-    linear_data = get_linear_tasks(data)
-    linear_block = format_linear_block(linear_data)
-
-    # Strategic reflection
-    tracker = load_focus_tracker(repo)
-    reflection_block = ""
-    if tracker:
-        reflection = compute_reflection(tracker, config)
-        reflection_block = build_reflection_block(reflection)
-
-    blocklist_block = load_blocklist_block(repo)
-
-    backlog_count = linear_data.get("backlog_count", 0)
-    to_propose = max(0, min_backlog - backlog_count)
-
-    prompt = f"""This is a TICKET GENERATION session at {now}.
-You are Dale, the AI business agent. Your Todo queue is empty and the Backlog
-holds {backlog_count} tickets against a target of {min_backlog}. Propose at most
-{to_propose} new tickets, and fewer if you cannot find that many that are
-genuinely distinct from the backlog listed below. Proposing nothing is a valid
-outcome; padding the count with near-duplicates is not.
-
-**Spend the session's budget on quality, not quantity.** Benedict capped the
-backlog at 15 on 2026-08-06 because 30 untriaged tickets is not a plan, and
-because he was spending longer reading tickets than it would take to think of
-the work himself. You have far more turns than a working session for exactly
-this reason: {to_propose} ticket(s) is a ceiling, not a quota, and a session
-that proposes one well-researched ticket beats one that proposes four plausible
-ones. Before writing any ticket, go and check the thing you are assuming. Read
-the actual page, run the actual query, open the actual data file. A number you
-verified this session is worth more than five you remembered.
-
-You MUST NOT: write code, modify files, deploy anything, send emails, or do "real work."
-You MUST: create tickets using `python3 /opt/dale/autonomous/linear_update.py create`.
-
-{linear_block}
-
-{blocklist_block}
-{reflection_block}
-## Current Business State
-{business_state}
-
-## Findings (what we already know, one line each)
-{findings_index}
-
-## Recent Decisions
-{recent_decisions}
-
-## Today's Data Summary
-{data_summary}
-
-## Treesmith Codebase (read-only mirrors, DAL-179)
-{treesmith_status}
-
-## Ticket Generation Rules
-
-Use the Step-Back Thinking Ladder for every ticket you propose:
-
-| Level | Question |
-|-------|----------|
-| 3 - Strategic | "Is this the right track to invest in right now?" |
-| 2 - Channel | "Within this track, is this the right approach?" |
-| 1 - Approach | "Is this the right tactic within this approach?" |
-| 0 - Tactical | "Is this a specific improvement worth doing?" |
-
-### Ticket format: a decision card, not a report
-
-Benedict triages on his phone. **Hard cap 100 words on the description,
-enforced by `linear_update.py create`, which exits 4 if you exceed it. There
-is no override flag.** Aim for 60 to 80.
-
-```
-<One sentence: what you will actually do.>
-
-**Why now:** <the single strongest number or fact, 1-2 sentences>
-
-**Cost:** <$ and time> · <Dale autonomous | Benedict must: X>
-
-`L2 · treesmith_downloads`
-```
-
-The final line carries the thinking level and expected metric. Do NOT open
-with "Level 2 (Channel). Expected metric: ..." prose: it pushes the ask below
-the fold on a phone.
-
-**That trailer is now read by code, and you will be graded against it.**
-`ticket_outcomes.py` stamps the metric's value when the ticket is completed,
-re-reads it 28 days later, and posts the before/after on the ticket. Which
-means:
-
-- Prefer a metric it can actually read: `treestock_organic_visitors`,
-  `treesmith_downloads`, `revenue_monthly`, `treestock_subscribers`,
-  `treestock_subscriber_engagement`.
-- Prose trailers (`nursery relationships`, `protects every other metric`) are
-  still allowed for genuinely unmeasurable work, and are reported as
-  "shipped without a readable metric". Use one when it is honest, not to
-  dodge a verdict.
-- Name the metric you actually believe will move. A ticket claiming
-  `revenue_monthly` for a scraper refactor will be graded on revenue and will
-  read as a failure, correctly.
-
-Put your evidence, workings, rejected alternatives and prior-ticket history in
-`--research`, which is posted as the first comment. Be thorough there. The
-goal is not less thinking, it is thinking placed one scroll below the
-decision. If a sentence would not change a yes to a no, it belongs in
-research.
-
-DO NOT propose tickets that:
-- Only move count metrics (nurseries_monitored, products_tracked, retailers_monitored)
-- Have no clear path to moving visitors, subscribers, or revenue
-- Are "nice to have" with no measurable expected impact
-- Duplicate cancelled, completed, or existing backlog tickets
-
-Prioritize tickets that will move OUTPUT metrics (visitors, subscribers, revenue)
-over INPUT metrics (nurseries, products). Review the business state and data summary
-above to identify gaps and opportunities.
-
-**DUPLICATE CHECK (CRITICAL):** Before creating ANY ticket:
-1. Read EVERY backlog title in the Linear Work Queue above.
-2. Read EVERY cancelled/rejected ticket above (rejected by Benedict).
-3. Read EVERY completed ticket above (already done).
-4. Ask: "Does this overlap?" If ANY overlap, do NOT create it.
-
-`linear_update.py create` also blocks titles that overlap an open ticket and
-exits 3 with the matches listed. If you hit that, work the existing ticket or
-extend its description. Do not reword the title to slip past the check.
-Never reach for `--allow-duplicate` to unblock yourself.
-
-On 2026-07-27 a generation session created 13 tickets in three minutes and
-three were duplicates of tickets from four days earlier. Proposing fewer, or
-none, is always better than proposing a near-duplicate.
-
-To create a ticket (description on the card format, everything else in research):
-```
-python3 /opt/dale/autonomous/linear_update.py create "Title" \
-  --description "$(cat <<'EOF'
-<one sentence: the ask>
-
-**Why now:** <strongest number>
-
-**Cost:** <$ and time> · <who does what>
-
-`L2 · metric_name`
-EOF
-)" \
-  --research "$(cat <<'EOF'
-<all the evidence, workings and alternatives, as long as you like>
-EOF
-)" \
-  --labels "Track B" --priority 3
-```
-
-## Session Output
-End with:
-**Tickets proposed:** one line each: `DAL-nnn · L2 · metric · <5-word summary>`
-Do not restate the ticket bodies here. Benedict reads them in Linear.
+**Noticed:** one line each for work you think is worth doing (not ticketed; Benedict decides)
 """
     return prompt
 
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--session-type", default="normal", choices=["normal", "generation"])
-    args = parser.parse_args()
-    if args.session_type == "generation":
-        print(build_generation_prompt())
-    else:
-        print(build_prompt())
+    print(build_prompt())

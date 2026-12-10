@@ -25,7 +25,7 @@ defence, not the first: the renderers now take a byte budget and degrade under i
 so a breach here means the budget logic is wrong rather than that someone wrote
 too much. If one fails, do NOT just raise the ceiling. Look at what grew:
 
-    python3 tools/autonomous/session-prompt.py --session-type normal | wc -c
+    python3 tools/autonomous/session-prompt.py | wc -c
 
 Run from repo root with:
     python3 -m unittest discover tests/

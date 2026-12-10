@@ -222,7 +222,7 @@ class RunnerClearsOnHealthyNoOpTests(unittest.TestCase):
         self.script = (AUTONOMOUS / "dale-runner.sh").read_text()
 
     def test_healthy_no_op_exit_clears_the_failure_counter(self):
-        marker = "No todo tickets, backlog is healthy"
+        marker = "No Dale tickets in Todo. Exiting."
         self.assertIn(marker, self.script)
         block = self.script.split(marker, 1)[1].split("exit 0", 1)[0]
         self.assertIn("clear-failures", block,

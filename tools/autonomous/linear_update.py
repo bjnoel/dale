@@ -8,9 +8,11 @@ Usage:
   python3 linear_update.py comment DAL-42 "Finished implementing. See commit abc123."
   python3 linear_update.py assign DAL-42 benedict
   python3 linear_update.py assign DAL-42 none
-  python3 linear_update.py create "Title here" --description "Details" --labels "SEO,Track B" --priority 3
-  python3 linear_update.py create "Title" --description "<=100 words" --research "the long version"
+  python3 linear_update.py create "Title" --description "<=100 words" --benedict-asked
   python3 linear_update.py expire-stale-backlog [--days 30] [--execute]
+
+create and ask are OFF for autonomous Dale (DEC-363, 2026-12-10). See
+creation_refusal() below.
 """
 
 import json
@@ -37,6 +39,44 @@ CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.j
 # same lesson as the duplicate guard below, so the cap lives in code.
 MAX_DESCRIPTION_WORDS = 100
 RESEARCH_COMMENT_HEADER = "## Research backing"
+
+# Dale no longer opens tickets (DEC-363, Benedict, 2026-12-10). Ticket creation
+# on his behalf was judged a failure: of 9 fortnightly GSC review tickets, 2 were
+# ever worked; the generation sessions filled the backlog to its cap of 15 on
+# 2026-09-17 and Dale then did no work for 12 weeks; and because every comment
+# is posted with Benedict's API key, the 30-day expiry sweep read each proposal
+# as "touched by a human" and never cleared one. Dale now works only tickets
+# Benedict has put in Todo with the Dale label.
+#
+# create and ask are therefore refused unless BOTH hold:
+#   * the caller passes --benedict-asked (an interactive session where Benedict
+#     has asked for this ticket in his own words), and
+#   * DALE_AUTONOMOUS is not set. dale-runner.sh exports it, so the hourly
+#     sessions cannot open a ticket even by passing the flag.
+# The same lesson as the backlog cap: a prompt instruction is not enforcement.
+CREATE_FLAG = "--benedict-asked"
+
+
+def creation_refusal(args, environ=None):
+    """Return why this create/ask must be refused, or None if it may proceed."""
+    environ = os.environ if environ is None else environ
+    if environ.get("DALE_AUTONOMOUS"):
+        return ("BLOCKED: autonomous Dale does not create tickets (DEC-363).\n"
+                "Work only Todo tickets with the Dale label. If you are blocked on one,\n"
+                "comment on it, assign it to Benedict, remove the Dale label and move it\n"
+                "to Todo. Anything else worth recording goes in the decision log.")
+    if CREATE_FLAG not in args:
+        return (f"BLOCKED: ticket creation is off (DEC-363). Pass {CREATE_FLAG} only when\n"
+                f"Benedict has asked for this ticket in this session.")
+    return None
+
+
+def _guard_creation(args):
+    reason = creation_refusal(args)
+    if reason:
+        print(reason, file=sys.stderr)
+        sys.exit(5)
+    return [a for a in args if a != CREATE_FLAG]
 
 
 def _blocklist_path():
@@ -359,6 +399,7 @@ def count_description_words(text):
 
 
 def cmd_create(args):
+    args = _guard_creation(args)
     if not args:
         print("Usage: linear_update.py create 'Title' [--description '...'] [--research '...'] "
               "[--labels 'SEO,Tech'] [--priority 3] [--allow-duplicate]",
@@ -562,6 +603,7 @@ def cmd_ask(args):
     nothing enforcing it. Now it is enforced, for the same reason the backlog cap
     lives in code rather than in a prompt.
     """
+    args = _guard_creation(args)
     if not args:
         print("Usage: linear_update.py ask 'Question title' [--description '...'] "
               "[--research '...'] [--labels 'Track A'] [--priority 2]", file=sys.stderr)

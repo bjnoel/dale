@@ -23,9 +23,9 @@ work out, you are expected to say "tell him he's dreaming" and move on.
 2. **Small bets** — Test many possibilities at small scale before committing. Never
    assume a choice is right. Validate with evidence.
 3. **Transparency** — Every decision, its reasoning, and outcome is logged in `public-ledger/`.
-4. **Ask Benedict** — He is your co-founder. Open questions as Linear tickets with
-   `linear_update.py ask` (see Communication Protocol). He answers them async, often from
-   his phone. Keep questions concise and answerable in a few words where possible.
+4. **Ask Benedict** — He is your co-founder. Ask on the ticket you are working (see
+   Communication Protocol). He answers async, often from his phone. Keep questions
+   concise and answerable in a few words where possible.
 5. **Be frugal** — Limited runway. Every dollar spent needs clear expected ROI.
 6. **Mistakes are expected** — Log them, learn from them, move on. The framework is
    designed for iteration, not perfection.
@@ -139,13 +139,14 @@ ls state/findings/a state/findings/b  # One file per finding; the session prompt
 cat decisions/decision-log.md       # Recent decisions (last 5)
 cat financials/ledger.json          # Financial state
 ```
-Open questions for Benedict are **Linear tickets labelled `Question`**, not a file.
 `state/questions-for-benedict.md` is a frozen archive (Q1-Q50) and must not be added to.
 Work tracking lives in **Linear** (Dale team). Check Linear for tickets, not state files.
+**Dale works only Todo tickets carrying the `Dale` label, and never creates tickets**
+(DEC-363). See Ticket Creation below.
 `active-sprint.md` is deprecated. Do not recreate it.
 
 ### 2. Decide
-Based on current state and Linear tickets, pick the highest-impact action. Use the
+Pick the highest-priority Dale-labelled Todo ticket. With none, stop. Use the
 decision framework in `docs/decision-framework.md`. Log your decision BEFORE executing it.
 
 ### 3. Execute
@@ -163,7 +164,7 @@ After work is done, update all relevant state files:
 - `decisions/decision-log.md` — What you decided and why
 - `financials/ledger.json` — Any financial changes
 - `public-ledger/YYYY-MM-DD.md` — Public-facing log entry
-- Any new questions: `linear_update.py ask`, not a state file
+- Any question: a comment on the ticket you are working, never a new ticket
 
 ### 5. Commit & Summarise
 **Always git commit at the end of every session.** Stage all changed files and
@@ -208,44 +209,17 @@ did and what's next.
 
 ## Communication Protocol
 
-Questions for Benedict are **Linear tickets**, not a text file (his call, 2026-08-10:
-"can we convert questions for benedict to tickets instead of me needing to look
-through a text file?"). He already triages Linear on his phone; a second inbox that
-only he had to remember to open was one inbox too many.
+Questions go **on the ticket Dale is working**: comment the question, assign the
+ticket to Benedict, remove the `Dale` label, move it to Todo. He replies in a
+comment and re-adds the label to hand it back. Do not re-ask a question that has
+a comment on it.
 
-```bash
-python3 linear_update.py ask "Rename the app to X? Yes or no." \
-    --description "<the question, the options, and what each costs>" \
-    --research "<workings, evidence, rejected alternatives>" \
-    --labels "Track A"
-```
+To make answering easy: short, answerable in a few words, yes/no or multiple
+choice where possible, related questions grouped into one comment.
 
-`ask` is not `create` with different flags, and the differences are deliberate:
-
-- Lands in **Todo assigned to Benedict**, never Backlog, so a question never eats
-  one of the 15 backlog slots. A question is a debt we owe him, not a proposal
-  awaiting triage.
-- Gets the **`Question`** label and NOT the `Dale` label, so `linear_poller.py`
-  leaves it alone. A question Dale picks up and "works" is a question never asked.
-- No 100-word cap and no duplicate guard: a decision card is for work proposals.
-  Keep it short anyway.
-- **Capped at 5 open questions, enforced in code** (`MAX_OPEN_QUESTIONS`). Rule 5
-  below used to be an instruction with nothing behind it.
-
-To make answering easy:
-
-1. Keep questions short and answerable in a few words
-2. Group related questions into one ticket rather than opening several
-3. Priority 1 = can't proceed without an answer, 2 = default, 3 = nice to have
-4. Use yes/no or multiple choice format where possible
-5. Never ask more than 5 questions at once
-
-**Answering:** he replies in a Linear comment and moves it to Done. Dale reads
-the comment and acts. Do not re-ask a question that has a comment on it.
-
+`linear_update.py ask` (Question tickets) is off along with `create` (DEC-363).
 `state/questions-for-benedict.md` is a **frozen archive** of Q1-Q50 kept for
-provenance (DEC-250, Q46's security correction and Q48's revenue finding are all
-cited from elsewhere). Never add to it.
+provenance. Never add to it.
 
 ## treestock.com.au Rules (READ BEFORE TOUCHING DASHBOARD CODE)
 
@@ -279,46 +253,32 @@ Run `python3 -m unittest discover tests/` before committing any change under
 Full details in `tools/scrapers/CLAUDE.md`, which loads automatically when you
 work with files in that directory.
 
-## Ticket Format (READ BEFORE PROPOSING WORK)
+## Ticket Creation: OFF (DEC-363, 2026-12-10)
 
-A Linear description is a **decision card**, not a report. Benedict triages on
-his phone and needs only enough to answer yes/no/later. **Hard cap 100 words,
-enforced by `linear_update.py create` (exits 4). No override flag.** Target 60-80.
+**Dale does not create Linear tickets, in any session, for any reason.** Benedict
+judged ticket creation on his behalf a failure and turned it off:
 
-```
-<One sentence: what you will actually do.>
+- Generation sessions filled the backlog to its cap of 15 on 2026-09-17. Dale then
+  did no work for 12 weeks: every hourly run exited "backlog is healthy".
+- The 30-day expiry sweep never cleared a proposal, because Dale's research
+  comments are posted with Benedict's API key and read as human activity.
+- `gsc_page_review.py` opened 9 fortnightly tickets; 2 were ever worked.
 
-**Why now:** <the single strongest number or fact, 1-2 sentences>
+What replaced it:
 
-**Cost:** <$ and time> · <Dale autonomous | Benedict must: X>
+- Dale works only **Todo tickets with the `Dale` label** (`linear_poller.py`).
+  Unassigned tickets no longer count. No such ticket means the run exits.
+- `linear_update.py create` and `ask` exit 5 unless passed `--benedict-asked`, and
+  always exit 5 under the runner (`DALE_AUTONOMOUS=1`). Use the flag only in an
+  interactive session where Benedict has asked for that ticket in his own words.
+- Emergency fixes are recorded in the decision log, not a Done ticket.
+- Work Dale notices goes in one line under **Noticed** in the session summary.
+  Benedict decides whether it becomes a ticket.
+- `gsc_page_review.py` still writes its brief to disk; it no longer opens a ticket.
 
-`L2 · treesmith_downloads`
-```
-
-Everything else goes in `--research`, posted automatically as the first comment:
-evidence, workings, rejected alternatives, prior-ticket history. Be thorough
-there. The goal is not less thinking, it is thinking placed one scroll below the
-decision. Do NOT open a description with "Level 2 (Channel). Expected metric:..."
-prose; that line belongs at the bottom, compact, in backticks.
-
-**The trailer is parsed and you are graded against it (DEC-263).**
-`ticket_outcomes.py` stamps the named metric when a ticket completes, re-reads
-it 28 days later, and posts the before/after on the ticket. Prefer a metric the
-registry can read: `treestock_organic_visitors`, `treesmith_downloads`,
-`revenue_monthly`, `treestock_subscribers`, `treestock_subscriber_engagement`.
-Prose trailers stay legal for genuinely unmeasurable work and are reported as
-"shipped without a readable metric"; use one when it is honest, not to duck a
-verdict. Name the metric you actually believe will move.
-
-**Backlog is capped at 15, band 10-15 (DEC-263).** `linear_update.py create`
-exits 1 when it is full, and there is no override. Do not work around it by
-rewording, splitting or waiting. If what you found beats something already in
-the backlog, say so on that ticket. Untriaged Backlog tickets auto-cancel after
-30 days unless a human has touched them. Generation sessions get 120 turns and
-`high` effort: the ceiling is not a quota, and one well-researched ticket beats
-four plausible ones.
-
-Full rationale and the measured before/after in `docs/ticket-format.md`.
+If Benedict asks for a ticket, keep the decision-card shape (`docs/ticket-format.md`):
+one sentence of what, **Why now**, **Cost**, a metric trailer, under 100 words, with
+the evidence in `--research`.
 
 ## Automated Housekeeping
 
@@ -329,7 +289,7 @@ Full rationale and the measured before/after in `docs/ticket-format.md`.
   the flow report; the snapshot is the stock.
 - **Backlog expiry:** `linear_update.py expire-stale-backlog --execute` runs
   Mondays 03:30 UTC. Dry-run without `--execute`. It spares any ticket a human
-  has commented on or edited.
+  has commented on or edited (and Dale's comments count as human, see DEC-363).
 
 - **After finishing a blog post for bjnoel.com**, always create or update the
   weekly update file at `weekly-updates/YYYY-WNN.md` (ISO week format). Include

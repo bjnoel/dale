@@ -6,6 +6,10 @@
 
 set -uo pipefail
 
+# Refuses ticket creation in linear_update.py for everything this run starts
+# (DEC-363: Dale works tickets, it does not open them).
+export DALE_AUTONOMOUS=1
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CONFIG="$SCRIPT_DIR/config.json"
 LOG_DIR="$SCRIPT_DIR/logs"
@@ -146,58 +150,33 @@ python3 "$SCRIPT_DIR/linear_poller.py" 2>>"$LOG_DIR/cron.log" || {
 # --- Check if there's work to do ---
 
 TODO_COUNT=0
-BACKLOG_COUNT=0
-MIN_BACKLOG=$(python3 -c "import json; print(json.load(open('$CONFIG')).get('linear', {}).get('min_backlog', 15))")
-
 if [ -f "$TASKS_FILE" ]; then
     TODO_COUNT=$(python3 -c "
 import json; d = json.load(open('$TASKS_FILE'))
 print(len(d.get('todo', [])) + len(d.get('in_progress', [])))" 2>/dev/null || echo 0)
-    BACKLOG_COUNT=$(python3 -c "
-import json; d = json.load(open('$TASKS_FILE'))
-print(d.get('backlog_count', 0))" 2>/dev/null || echo 0)
 fi
 
-if [ "$TODO_COUNT" = "0" ] && [ "$BACKLOG_COUNT" -ge "$MIN_BACKLOG" ]; then
-    log "No todo tickets, backlog is healthy ($BACKLOG_COUNT/$MIN_BACKLOG). Exiting."
+if [ "$TODO_COUNT" = "0" ]; then
+    # Dale works only tickets Benedict has put in Todo with the Dale label.
+    # There used to be a "generation session" here that proposed tickets
+    # whenever the backlog fell below 10. Removed in DEC-363 (2026-12-10): it
+    # filled the backlog to its cap on 2026-09-17, after which this branch
+    # exited every hour for 12 weeks with no work done.
+    #
     # A no-op run is a *successful* run, and the breaker counts consecutive
     # failed runs. Reaching this line proves every component the breaker guards
-    # is working: the repo synced, deploy ran, and Linear answered.
-    #
-    # Without this the counter reset only after a session that did work, so
-    # failures accumulated across days with healthy runs in between. On
-    # 2026-08-13 it still held a git-pull-conflict whose cause had been fixed
-    # hours earlier, and the history carried entries from 30 Jul, 6 Aug and
-    # 10 Aug all counting toward the same three strikes. Two unrelated hiccups
-    # next month would have halted Dale on a tally that was mostly archaeology.
-    #
-    # Deliberately NOT cleared on the other early exits: the STOP file and the
-    # halt flag mean nothing ran at all, and the strike and poller-failed paths
-    # are degraded runs that prove less than this one does.
-    python3 "$SCRIPT_DIR/budget-tracker.py" clear-failures 2>/dev/null
-    rm -f "$HALT_FLAG"
+    # is working: the repo synced, deploy ran, and Linear answered (a failed
+    # poll leaves tickets on file, so it is not cleared on that path).
+    log "No Dale tickets in Todo. Exiting."
+    if [ "$POLLER_OK" = "1" ]; then
+        python3 "$SCRIPT_DIR/budget-tracker.py" clear-failures 2>/dev/null
+        rm -f "$HALT_FLAG"
+    fi
     exit 0
 fi
 
-# Determine session type
-if [ "$TODO_COUNT" = "0" ]; then
-    # A generation session exists to create tickets, and its only defence
-    # against duplicates is the backlog list in the prompt. If the poll failed,
-    # that list is stale or absent and Dale proposes blind: on 2026-07-27 this
-    # produced 13 tickets in three minutes, three of them duplicates of tickets
-    # created four days earlier. Skip rather than guess.
-    if [ "$POLLER_OK" != "1" ]; then
-        log "Linear poll failed. Skipping generation session (would propose tickets blind)."
-        exit 0
-    fi
-    SESSION_TYPE="generation"
-    GEN_TURNS=$(python3 -c "import json; print(json.load(open('$CONFIG')).get('linear', {}).get('generation_session_max_turns', 40))")
-    MAX_TURNS="$GEN_TURNS"
-    log "=== Starting GENERATION session (backlog $BACKLOG_COUNT/$MIN_BACKLOG, ${MAX_TURNS} turns) ==="
-else
-    SESSION_TYPE="normal"
-    log "=== Starting session ($TODO_COUNT ticket(s), ${MAX_MINUTES}min cap, ${MAX_TURNS} turns) ==="
-fi
+SESSION_TYPE="normal"
+log "=== Starting session ($TODO_COUNT ticket(s), ${MAX_MINUTES}min cap, ${MAX_TURNS} turns) ==="
 
 # --- Run Claude ---
 
@@ -215,16 +194,6 @@ CLAUDE_MODEL=$(python3 -c "
 import json; print(json.load(open('$CONFIG')).get('claude', {}).get('model', '') or '')" 2>/dev/null || echo "")
 CLAUDE_EFFORT=$(python3 -c "
 import json; print(json.load(open('$CONFIG')).get('claude', {}).get('effort', '') or '')" 2>/dev/null || echo "")
-
-# Generation sessions think harder. A bad ticket costs Benedict triage time and
-# then sits in the backlog for weeks; a longer generation session costs tokens
-# once. The backlog cap means these sessions now produce fewer tickets, so the
-# extra effort is spent on the ones that survive.
-if [ "$SESSION_TYPE" = "generation" ]; then
-    GEN_EFFORT=$(python3 -c "
-import json; print(json.load(open('$CONFIG')).get('claude', {}).get('generation_effort', '') or '')" 2>/dev/null || echo "")
-    [ -n "$GEN_EFFORT" ] && CLAUDE_EFFORT="$GEN_EFFORT"
-fi
 
 # Expanded as ${MODEL_ARGS[@]+...} at the call site: an empty array under
 # `set -u` is an unbound-variable error on bash < 4.4, and clearing both config
@@ -246,7 +215,7 @@ log "Model: ${CLAUDE_MODEL:-<cli default>} (effort: ${CLAUDE_EFFORT:-<cli defaul
 # under `set -o pipefail` a SIGPIPE'd writer would overwrite claude's exit code
 # and break the "124 means a normal timeout" branch below.
 PROMPT_FILE=$(mktemp "${TMPDIR:-/tmp}/dale-prompt-XXXXXX")
-python3 "$SCRIPT_DIR/session-prompt.py" --session-type "$SESSION_TYPE" \
+python3 "$SCRIPT_DIR/session-prompt.py" \
     > "$PROMPT_FILE" 2>>"$LOG_DIR/prompt-errors.log" || {
     log "Failed to build session prompt."
     python3 "$SCRIPT_DIR/budget-tracker.py" log-failure "prompt-build-failed"

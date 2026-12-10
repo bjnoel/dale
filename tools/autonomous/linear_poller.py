@@ -281,18 +281,12 @@ def poll():
     cancelled_raw = get_issues_by_state(team_id, "canceled", since_days=90)
     completed_raw = get_issues_by_state(team_id, "completed", since_days=90)
 
-    # Filter Todo/In Progress to only tickets Dale should work on:
-    # - Has "Dale" label, OR
-    # - Is unassigned
-    # Tickets assigned to Benedict without "Dale" label are his to handle.
+    # Dale works only tickets Benedict has put in its court: the Dale label
+    # (DEC-363). Unassigned tickets used to count too; they no longer do, so a
+    # ticket Benedict jots down without the label stays his.
     def is_dale_ticket(issue):
         labels = [l["name"] for l in issue.get("labels", {}).get("nodes", [])]
-        assignee = issue.get("assignee")
-        if "Dale" in labels:
-            return True
-        if assignee is None:
-            return True
-        return False
+        return "Dale" in labels
 
     todo_raw = [i for i in todo_raw if is_dale_ticket(i)]
     in_progress_raw = [i for i in in_progress_raw if is_dale_ticket(i)]
