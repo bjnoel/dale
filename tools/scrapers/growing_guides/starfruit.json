@@ -14,7 +14,11 @@
     {"id": "dpird-medfly", "name": "DPIRD Western Australia: Mediterranean fruit fly", "short": "DPIRD medfly", "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/mediterranean-fruit-fly/"},
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
     {"id": "pmc-toxicity", "name": "Star fruit toxicity: a cause of acute kidney injury and chronic kidney disease (case report, peer-reviewed)", "short": "star fruit toxicity review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4683968/"},
-    {"id": "wanatca-dupreez", "name": "WANATCA ACOTANC: Annonas and Carambolas (Rosemary du Preez)", "short": "WANATCA du Preez", "url": "https://wanatca.org.au/acotanc/papers/dupreez-4/"}
+    {"id": "wanatca-dupreez", "name": "WANATCA ACOTANC: Annonas and Carambolas (Rosemary du Preez)", "short": "WANATCA du Preez", "url": "https://wanatca.org.au/acotanc/papers/dupreez-4/"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Starfruit, or carambola, is a fast-growing tropical tree that rewards the right spot: warm and frost-free, full sun, free-draining soil kept steadily moist, a named grafted variety, and a plan for fruit fly. Get those right and a single tree can carry several crops a year. The state sections cover the climate, regions, harvest timing and pests where you are; the notes below apply wherever you can grow the tree.",
@@ -35,6 +39,49 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing starfruit in South Australia. Local growers' records are not encouraging: none of the carambolas in Rare Fruit SA's member survey had fruited. In SA it is a hobby plant for a warm, sheltered spot, not a dependable fruit tree.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Carambola is a tropical tree that essentially stops growing below about 18 degrees, and Adelaide spends most of the year below that: the Bureau of Meteorology's Kent Town station averages a July minimum of about 7.6 degrees. Frost is rarer than many expect on the Plains (the lowest reading in more than 40 years is about minus 0.4 degrees), so a sheltered tree may survive, but the long cool season and dry summer air are against it ever cropping well.",
+          "cites": [
+            "bom-adelaide",
+            "ufifas"
+          ]
+        },
+        {
+          "heading": "How starfruit has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, none of the four carambolas surveyed had fruited, a 0% rate, even though they were planted on the warm Plains, in the ground and in pots, in the open and under cover. Four trees is a small sample, but it is the only local record there is. If you want a tropical-style fruit that does crop around Adelaide, papaya and longan have much better records in the same survey, and the hardier <a href=\"/species/feijoa.html\" class=\"text-green-700 hover:underline\">feijoa</a> fruited for 71% of the 21 trees surveyed.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "If you grow one anyway",
+          "body": "Treat it as a pot plant. A grafted, named variety in a large pot of acidic potting mix sidesteps Adelaide's alkaline soils, which turn carambola leaves yellow with iron deficiency, and lets you move the tree to a warm, bright, frost-free spot such as a glasshouse or north-facing verandah over winter. Water regularly through summer, since dry air and dry roots both make the tree drop its flowers.",
+          "cites": [
+            "jeffries-soil",
+            "ufifas",
+            "rfca-fruitset"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Starfruit is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "bq-qff",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a potted starfruit survive winter on an Adelaide verandah?",
+          "a": "Often, if the verandah faces north, is sheltered from wind and stays frost-free. Expect it to stop growing and drop some leaves from about May to October, and water only lightly while it is cold. Survival is the realistic goal through winter; the tree needs a long run of warm weather in spring and summer before it has any chance of flowering."
+        }
+      ]
+    },
     "QLD": {
       "intro": "Growing starfruit in Queensland. Queensland is the home of Australian carambola: it has been grown in the tropical north for well over a century, and the warm, frost-free coast is where the crop performs best.",
       "sections": [

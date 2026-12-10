@@ -25,7 +25,11 @@
     {"id": "rfca-name", "name": "Rare Fruit Council of Australia archives: origin of the papaya (the names papaya and pawpaw, and the American pawpaw)", "short": "RFCA papaya names", "url": "https://rfcarchives.org.au/Next/Fruits/Papaya/PawpawName3-93.htm"},
     {"id": "rfca-ntred", "name": "Rare Fruit Council of Australia archives: a new pawpaw (NT Red, a red-fleshed bisexual variety)", "short": "RFCA NT Red", "url": "https://rfcarchives.org.au/Next/Fruits/Papaya/NewPawpaw119-2-01.htm"},
     {"id": "rfca-medicine", "name": "Rare Fruit Council of Australia archives: papaya, the medicine tree (papain)", "short": "RFCA papain", "url": "https://rfcarchives.org.au/Next/Fruits/Papaya/PapayaMedicine05-80.htm"},
-    {"id": "wanatca-perth", "name": "WANATCA ACOTANC 2001: exotic fruits in Perth (Neville Passmore)", "short": "WANATCA, Passmore", "url": "https://wanatca.org.au/acotanc/papers/passmore-1/"}
+    {"id": "wanatca-perth", "name": "WANATCA ACOTANC 2001: exotic fruits in Perth (Neville Passmore)", "short": "WANATCA, Passmore", "url": "https://wanatca.org.au/acotanc/papers/passmore-1/"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia the basics of growing papaya are the same: full sun, fast-draining soil, a warm frost-free spot, and a plant of the right sex so it actually sets fruit. Papaya is also sold as pawpaw, and the two names cover the same plant (Carica papaya). The state sections below cover the climate, regions, harvest timing and pests where you are; these notes apply anywhere papaya will grow.",
@@ -45,6 +49,49 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing papaya in South Australia. It is a surprise success around Adelaide: local growers report most of their plants fruiting within about three years, all of them in shade or under cover rather than out in the open.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Papaya is tropical and dislikes cold more than almost any fruit tree you can buy, but the Adelaide Plains are milder than many people assume. The Bureau of Meteorology's Kent Town station has never recorded a temperature below about minus 0.4 degrees in more than 40 years, and long, hot, sunny summers suit a plant that grows fastest in heat. The weak point is the cool, wet winter, when papaya stops growing and its roots rot easily in cold, soggy soil. The colder Hills, with regular frost, are a much harder place to grow one.",
+          "cites": [
+            "bom-adelaide",
+            "ufifas"
+          ]
+        },
+        {
+          "heading": "How papaya has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, papaya fruited for 85% of the 8 plants surveyed, on the Plains, in the Foothills and in the Hills. Every one was planted in the ground, and every one was grown in shade or under cover, never in the open. The average plant bore its first fruit at three years and about two and a half metres tall. A warm, sheltered spot against a north-facing wall, or under a pergola roof or polycarbonate cover that keeps off frost and winter rain, appears to be what works here.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Soil and winter drainage in SA",
+          "body": "Papaya needs fast drainage above everything else, and Adelaide's heavy clays over limestone hold cold water through winter. Plant on a raised mound or in a raised bed of free-draining soil, keep mulch back from the trunk, and water sparingly from late autumn to spring. Papaya tolerates a mildly alkaline soil better than many tropical fruits, but compost and mulch help on strongly limy ground.",
+          "cites": [
+            "jeffries-soil",
+            "ausp-tips",
+            "bq-phytophthora"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Ripe papaya is a fruit fly host, so pick fruit as it starts to colour and ripen it indoors. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "vinehealth-qfly",
+            "dpird-medfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I buy a bisexual papaya for an Adelaide garden?",
+          "a": "Yes, if you only have room for one. A bisexual (self-pollinating) variety fruits on its own, while a female plant needs a male nearby. In a sheltered Adelaide spot you will rarely fit more than one or two plants under cover, so a single bisexual plant is the simplest way to get fruit."
+        }
+      ]
+    },
     "QLD": {
       "intro": "Growing papaya in Queensland. Queensland is papaya country: the warm, wet tropical north grows the great bulk of Australia's crop, and almost any frost-free Queensland garden with sun and sharp drainage can grow one.",
       "sections": [

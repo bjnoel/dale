@@ -17,7 +17,11 @@
     {"id": "bq-anthracnose", "name": "Business Queensland: anthracnose", "short": "Business Qld anthracnose", "url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/diseases/horticultural/anthracnose"},
     {"id": "dpird-medfly", "name": "DPIRD Western Australia: Mediterranean fruit fly", "short": "DPIRD medfly", "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/mediterranean-fruit-fly/"},
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
-    {"id": "gdc-hort", "name": "Gascoyne Development Commission: horticulture in the Gascoyne (Carnarvon)", "short": "Gascoyne Development Commission", "url": "https://www.gdc.wa.gov.au/our-region/industry/horticulture.aspx"}
+    {"id": "gdc-hort", "name": "Gascoyne Development Commission: horticulture in the Gascoyne (Carnarvon)", "short": "Gascoyne Development Commission", "url": "https://www.gdc.wa.gov.au/our-region/industry/horticulture.aspx"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Whatever the label on the pot, the fruit sold as custard apple in Australian nurseries is almost always the atemoya, a hybrid of the sugar apple (Annona squamosa) and the cherimoya (Annona cherimola). The cherimoya is a separate, cooler-climate fruit and the sugar apple its small tropical cousin, but all three are Annona species with the same creamy, sweet flesh, and the atemoya is the one that crops well in Australia's warm coastal districts. Wherever it grows it wants the same things: a warm, frost-free spot, deep free-draining soil, shelter from wind, and steady moisture while the fruit fills. The state sections cover the climate, regions, harvest timing and pests where you are; the notes below apply anywhere custard apple will grow.",
@@ -37,6 +41,50 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing custard apple in South Australia. Local records are thin but encouraging: half of the few trees Adelaide enthusiasts have surveyed fruited, all of them on the Plains and all in shade or under cover.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Custard apple is subtropical and frost-tender, and it needs a long, warm, frost-free season to carry fruit for the 20-odd weeks from flowering to harvest. The Adelaide Plains come closest to that in SA: the Bureau of Meteorology's Kent Town station has never recorded below about minus 0.4 degrees in more than 40 years, and summers are long and hot. The weak points are dry summer air, with afternoon humidity near 36% in January and February, which hurts flowering and fruit set, and a cool winter that slows ripening of a late crop. Frosty Hills gardens are not a realistic site.",
+          "cites": [
+            "bom-adelaide",
+            "caa-about",
+            "daleys"
+          ]
+        },
+        {
+          "heading": "How custard apple has done in Adelaide gardens",
+          "body": "The Rare Fruit Society of South Australia's database of trees fruited around Adelaide holds only four custard apples, so treat it as a hint, not proof: two of them fruited, a 50% rate, and the trees that bore did so quickly, at about two years old and two metres tall. All four were on the Plains, in the ground or in pots, and all grew in shade or under cover rather than in the open.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Hand pollination in dry air",
+          "body": "Custard apple flowers are pollinated poorly at the best of times, and Adelaide's low summer humidity makes it worse. Hand pollinating with a small paintbrush, moving pollen from open, mature flowers into newly opened ones in the morning, is the most reliable way to get fruit here. Watering or misting around the tree on hot days also helps the flowers set.",
+          "cites": [
+            "rfca-pollination",
+            "bom-adelaide"
+          ]
+        },
+        {
+          "heading": "Soil and pests in SA",
+          "body": "Custard apple needs free-draining soil and dislikes waterlogging, so on Adelaide's clay over limestone plant on a mound or in a large pot, and mulch well. The fruit is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "jeffries-soil",
+            "bq-qfly",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which custard apple variety suits a small Adelaide yard?",
+          "a": "A compact, self-fruitful variety such as Golden Emperor, which can be kept small enough for a large pot or a narrow sheltered bed. Smaller trees are easier to cover on the odd cold night, easier to hand pollinate, and easier to water deeply through a dry summer."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing custard apple in Western Australia. WA is a minor custard apple area, a few percent of the national crop, and the limit is not heat but water and frost: the warm north is very dry, and the cooler south-west can frost young trees.",
       "sections": [

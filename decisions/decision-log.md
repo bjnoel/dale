@@ -16794,3 +16794,31 @@ Region-token leak check against all four test files: clean. Suite green (4,141).
 passionfruit, lilly-pilly, custard-apple, pecan, starfruit, longan, loquat, papaya, wax-jambu,
 grapefruit, raspberry, cacao, pomelo and the 3-to-4-stock tail. Survey-covered next: longan
 (75% of 11), custard apple (50% of 4), starfruit (0 of 4).
+
+## DEC-368 (2026-12-10): SA growing-guide overlays, batch 5: longan, papaya, custard apple, starfruit (DAL-305), then hand back
+**Decision.** Wrote South Australia overlays for longan, papaya, custard apple and starfruit. All four
+sat below `MAX_COMBOS_PER_STATE` (SA ranks 34, 36, 38 and 41 by in-stock count on the 2026-12-10
+snapshot), so each overlay creates a page: **SA builds 33 pages, was 29** (20 at DAL-305's start).
+Then handed DAL-305 back to Benedict with one question instead of starting batch 6.
+
+**Local evidence (Rare Fruit SA "Fruited in South Australia").** Papaya 85% of 8, first fruit at 3
+years, every plant in shade or under cover. Longan 75% of 11, but 6 years to first fruit, all in the
+ground in the open. Custard apple 50% of 4 (flagged on the page as a hint, not proof), all shade or
+cover. Carambola 0 of 4, so the starfruit page is discouraging and points to papaya, longan and
+feijoa. Same reused sources as batch 4 (BOM Kent Town, Jeffries soil, Vinehealth Qfly).
+
+**Strategic reflection, answered this time rather than waived.** The "treestock stale" flag counts
+five sessions today, but none of DAL-305's 13 new SA pages has been built yet (all go live on
+tonight's build), so flat metrics cannot be evidence about this work; nothing is measurable for
+~4 weeks. What IS true: this batch exhausts the held-back species that have local SA evidence. The
+remaining tail (banana, passionfruit, lilly-pilly, pecan, loquat, wax jambu, grapefruit, raspberry,
+cacao, pomelo) has no readable SA source and lower stock, so further batches would be recycled
+copy on thinner pages. Meanwhile 12 pages INSIDE the SA cap (mango, peach, avocado, plum, guava,
+nectarine, jackfruit, fig, lychee, finger lime, grape, dragon fruit) are already live and render the
+shared core only. Those are higher-stock and several (peach, plum, fig, grape) are genuine SA
+crops. Continuing the tail by default would be the wrong use of the next sessions, so the choice
+goes to Benedict: (a) in-cap pages, (b) the tail, (c) stop and measure.
+
+**Checks.** No em or en dashes. Two first-draft claims cut before commit: a longan-vs-lychee chill
+claim and two cultivar recommendations with no source, and a starfruit kidney-toxicity FAQ that
+recapped the core food-safety section. Full suite green (4,141).

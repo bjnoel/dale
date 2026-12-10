@@ -16,7 +16,11 @@
     {"id": "rfca-thai", "name": "Rare Fruit Council of Australia archives: longan (Thai industry and North Queensland notes, B.J. Watson, QDPI)", "short": "RFCA longan notes", "url": "https://rfcarchives.org.au/Next/Fruits/Longan/Longan03-80.htm"},
     {"id": "rfca-thelongan", "name": "Rare Fruit Council of Australia archives: the longan (botany, cold hardiness and propagation)", "short": "RFCA the longan", "url": "https://rfcarchives.org.au/Next/Fruits/Longan/TheLongan5-95.htm"},
     {"id": "rfca-rootstocks", "name": "Rare Fruit Council of Australia archives: longan rootstocks and graft compatibility", "short": "RFCA longan rootstocks", "url": "https://rfcarchives.org.au/Next/Fruits/Longan/LonganRootstocks1-90.htm"},
-    {"id": "rfca-storage", "name": "Rare Fruit Council of Australia archives: post-harvest storage of longan fruit (QDPI)", "short": "RFCA longan storage", "url": "https://rfcarchives.org.au/Next/Fruits/Longan/LonganStorage9-89.htm"}
+    {"id": "rfca-storage", "name": "Rare Fruit Council of Australia archives: post-harvest storage of longan fruit (QDPI)", "short": "RFCA longan storage", "url": "https://rfcarchives.org.au/Next/Fruits/Longan/LonganStorage9-89.htm"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Wherever you grow longan in Australia the essentials are the same: a frost-free spot, deep free-draining acid soil, a named air-layered or grafted tree, and a cool, dry winter to switch the tree from leaf to flower. Longan is the close cousin of the lychee and grows much the same way, but it stores far better and a mature tree takes a little more cold. The state sections cover the climate, growing regions, harvest timing and pests where you are; the notes below apply anywhere you can grow the tree.",
@@ -37,6 +41,49 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing longan in South Australia. Of the tropical fruit trees Adelaide enthusiasts have tried, longan has one of the better records: most surveyed trees fruited, though they made growers wait about six years for it.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Longan is frost-tender when young and wants a long, warm season, so in SA it belongs on the frost-light Adelaide Plains and the lower Foothills, not in the colder Hills. The Bureau of Meteorology's Kent Town station has never dropped below about minus 0.4 degrees in more than 40 years of records, which a sheltered young tree can usually ride out with a frost cloth on the coldest nights. Summer is the other half of the job: Adelaide averages about 20 mm of rain in January, so a longan here depends on deep, regular watering from flowering through to harvest.",
+          "cites": [
+            "bom-adelaide",
+            "ifas-longan",
+            "rfca-thelongan"
+          ]
+        },
+        {
+          "heading": "How longan has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, longan fruited for 75% of the 11 trees surveyed, all planted in the ground, in the open, on the Plains and in the Foothills. The catch is time: the average tree took six years to bear its first crop, at about one and a half metres tall. Plant one expecting to wait, and give it the warmest open spot you have.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Alkaline soil in SA",
+          "body": "Longan prefers a slightly acid, free-draining soil, and much of Adelaide is alkaline, often over limestone or heavy clay. Dig in plenty of compost, mulch thickly, plant on a low mound where drainage is poor, and watch the new leaves: yellowing between green veins is the usual sign of iron deficiency on limy ground, corrected with chelated iron.",
+          "cites": [
+            "jeffries-soil",
+            "ifas-longan"
+          ]
+        },
+        {
+          "heading": "Pests in SA",
+          "body": "Birds and possums are the main thieves, so net the tree as the fruit colours. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "vinehealth-qfly",
+            "bq-protect"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where in an Adelaide garden should a longan be planted?",
+          "a": "In the ground, in full sun, in the warmest spot you have: against a north-facing wall or fence is ideal, out of the cold air that pools in low corners on still winter nights. Every tree in Rare Fruit SA's survey was in the ground and in the open. Cover a young tree with frost cloth on the coldest nights for its first two or three winters, after which it hardens up."
+        }
+      ]
+    },
     "QLD": {
       "intro": "Growing longan in Queensland. Queensland grows almost all of Australia's longan, from the Atherton Tableland and the tropical coast behind Cairns down through the central and southern fruit districts, so this is the state the crop was selected for.",
       "sections": [
