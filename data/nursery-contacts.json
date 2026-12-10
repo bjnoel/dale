@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-12-10",
   "note": "Nursery relationship register (DAL-80). One record per monitored nursery, plus prospects (`prospect: true`): nurseries we have written to but do not scrape, kept here so BCC'd mail and replies log against them. Source of truth for who we can contact, what we have said to them, and what is outstanding. Referral click counts are NOT stored here: nursery_crm.py pulls them live from Plausible so they cannot go stale. Contact details were researched in March 2026 and were only recorded in a Linear comment until now, which is why they were unusable. Touches are recorded only where there is evidence; 'evidence' names where that evidence lives. Absence of a touch means we have no record of one, not proof none happened. Heaven On Earth Fruit Trees was removed 2026-08-27 at their own request (they replied to touch 1 demanding removal); their record including contact details was deleted rather than kept, and re-adding them is blocked in state/ticket-blocklist.json.",
   "statuses": {
     "not_contacted": "No recorded outreach.",
@@ -649,7 +649,11 @@
           "evidence": "resend:cabf12ed-d1f8-4301-8ab6-df5c02e02983"
         }
       ],
-      "open_action": null,
+      "open_action": {
+        "owner": "benedict",
+        "what": "Send the allowlist email drafted 2026-12-10: since 2026-12-01 a Cloudflare managed challenge (cf-mitigated: challenge) blocks TreestockBot on /shop/, product-sitemap.xml and the Store API, so the scraper fails nightly. Ask them to allowlist the UA or 178.104.20.9. Do NOT work around it with a browser UA. If they decline, remove them as with Heaven on Earth. Nov 2026: 76 people sent, 52 of 84 clicks from VIC.",
+        "since": "2026-12-10"
+      },
       "notes": "9th largest referral destination in the last 30 days and we have no contact route recorded."
     },
     {
@@ -810,10 +814,10 @@
       ],
       "open_action": {
         "owner": "dale",
-        "what": "Two things pending. (1) Stuart's answer to the 2026-10-26 offer: if he wants to be marked closed, add a dormant_note ('Reopening in the new year after relocating') so the nursery page shows Closed and search hides his stock. (2) Not before mid-January 2027: draft one new-year email to Stuart, as he asked. Check first whether they have relocated and reopened (new address? delivery area? posting again?) and update the registry and nursery page to match. Lead with what treestock sent them over the summer, quote PEOPLE not clicks. Open with 'touching base like you said'; no pitch beyond asking what working together could look like to him.",
+        "what": "Not before mid-January 2027: draft one new-year email to Stuart, as he asked. Check first whether they have relocated and reopened (new address? delivery area? posting again?) and update the registry and nursery page to match; remove the registry dormant_note once the shop is back. Lead with what treestock sent them over the summer, quote PEOPLE not clicks. Open with 'touching base like you said'; no pitch beyond asking what working together could look like to him.",
         "since": "2026-10-26"
       },
-      "notes": "Register held sales@stclementcitrus.com.au (missing the s in Clements), which is undeliverable: stclementcitrus.com.au has no MX and no A record. The real domain stclementscitrus.com.au has Google MX. Corrected 2026-08-27 before it was ever used.\n\nMoved store 2026-10-25 from Shopify (stclementscitrus.com.au, now empty) to Wix at www.stclementscitrus.com. The new shipping policy names info@stclementscitrus.com, so that is the email now; sales@ on the old domain is unverified since the move. Delivery is now Perth metro only (flat $30), not WA-wide post.\n\n2026-10-26: Stuart says they are not posting out small items for now and will reopen properly after relocating in the new year. The Wix site still lists 124 of 167 in stock, so whether treestock should treat them as open is an open question for Benedict."
+      "notes": "Register held sales@stclementcitrus.com.au (missing the s in Clements), which is undeliverable: stclementcitrus.com.au has no MX and no A record. The real domain stclementscitrus.com.au has Google MX. Corrected 2026-08-27 before it was ever used.\n\nMoved store 2026-10-25 from Shopify (stclementscitrus.com.au, now empty) to Wix at www.stclementscitrus.com. The new shipping policy names info@stclementscitrus.com, so that is the email now; sales@ on the old domain is unverified since the move. Delivery is now Perth metro only (flat $30), not WA-wide post.\n\n2026-10-26: Stuart says they are not posting out small items for now and will reopen properly after relocating in the new year. The Wix site still lists 124 of 167 in stock, so whether treestock should treat them as open is an open question for Benedict.\n\n2026-12-10: shop emptied. Store sitemap 404 since 2026-11-25, every Wix category page says 'We don't have any products to show here right now'. Added a registry dormant_note (relocating, reopening in the new year), so the page says Closed for the season."
     },
     {
       "key": "the-heritage-nursery",
