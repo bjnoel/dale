@@ -212,16 +212,27 @@ def render_dormancy_banner(meta: dict, name: str, scraped_at_fmt: str) -> str:
     the number below is a record, not an offer.
     """
     note = meta.get("dormant_note") or (
-        f"We haven't been able to reach {name} since {scraped_at_fmt}, so the stock "
-        "below is from our last check and might not be available now. We'll keep "
-        "checking weekly and update this page when they're back."
+        f"We haven't been able to read {name}'s stock since {scraped_at_fmt}, so "
+        "the stock below is from our last check and might not be available now. "
+        "We'll keep checking and update this page when we can read it again."
     )
     return (
         '<div class="border rounded-lg p-4 mb-6 text-sm bg-amber-50 border-amber-200 text-amber-900">'
-        '<p class="font-semibold mb-1">Closed for the season</p>'
+        f'<p class="font-semibold mb-1">{dormant_heading(meta)}</p>'
         f'<p>{note}</p>'
         '</div>'
     )
+
+
+def dormant_heading(meta: dict) -> str:
+    """"Closed" only when a human read a closure off the nursery's own site.
+
+    A stale snapshot alone does not mean the nursery shut. Rayners Orchard
+    turned on a Cloudflare bot challenge on 2026-12-01 while still trading, and
+    the page told readers they were "Closed for the season". All we know
+    without a `dormant_note` is that we cannot read their stock.
+    """
+    return "Closed for the season" if meta.get("dormant_note") else "Stock checks paused"
 
 
 def visible_products(data: dict) -> list:
@@ -334,7 +345,12 @@ def build_nursery_page(nursery_key: str, data: dict, species_lookup: dict,
     # stays. Its cadence claim does not survive the backoff, though, and "daily"
     # on the one page that just said checks are paused is the sort of small lie
     # that costs more than the sentence is worth.
-    monitor_cadence = "weekly while they're closed" if dormant else "daily"
+    # Only the BigCommerce scraper backs off to weekly probes, so a cadence
+    # claim here was false for every other dormant nursery. Say what is true.
+    monitor_line = (f"We'll keep checking {name} and update this page when we can "
+                    "read their stock again."
+                    if dormant else
+                    f"We check {name} and {nursery_count_minus_one} other nurseries daily.")
 
     restrict_badge = f'<span class="text-xs px-2 py-0.5 bg-red-100 text-red-800 rounded-full font-semibold ml-2">{restrict}</span>' if restrict else ''
     tag_badges_tw = "".join(f'<span class="text-xs px-2 py-0.5 bg-gray-100 text-gray-700 border border-gray-200 rounded mr-1 mb-1 whitespace-nowrap">{t}</span>' for t in tags)
@@ -466,7 +482,7 @@ def build_nursery_page(nursery_key: str, data: dict, species_lookup: dict,
 
   <p class="text-xs text-gray-400 mt-4">{freshness_line}</p>
 
-  <p class="text-xs text-gray-400 mt-1">We check {name} and {nursery_count_minus_one} other nurseries {monitor_cadence}.</p>
+  <p class="text-xs text-gray-400 mt-1">{monitor_line}</p>
 </main>
 
 {footer}
@@ -495,7 +511,7 @@ def build_index_page(nurseries_data: dict, species_lookup: dict, today: str) -> 
         # behind it labels as closed is the contradiction worth avoiding here.
         dormant = is_dormant_nursery(meta, data.get("scraped_at"), today)
         dormant_badge = ('<p class="mb-2"><span class="text-xs px-2 py-0.5 bg-amber-100 '
-                         'text-amber-800 rounded-full font-semibold">Closed for the season</span></p>'
+                         f'text-amber-800 rounded-full font-semibold">{dormant_heading(meta)}</span></p>'
                          if dormant else '')
         stock_word = "last in stock" if dormant else "in stock"
         tag_badges = " ".join(f'<span class="text-xs px-1.5 py-0.5 bg-gray-100 text-gray-700 border border-gray-200 rounded">{t}</span>' for t in tags[:3])

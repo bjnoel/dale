@@ -212,6 +212,15 @@ NURSERIES: list[Nursery] = [
                  "Citrus specialist (yuzu, Buddha's hand, blood lime, citron), now also "
                  "mango, avocado, stone fruit and figs. Delivers to Perth, Rockingham, "
                  "Midland, Yanchep and Kalamunda only, flat $30. Verified 2026-10-26.",
+            # Their own shop, 2026-12-10: every category page says "We don't have
+            # any products to show here right now" and the store sitemap 404s
+            # (empty since 2026-11-25). Stuart told Benedict on 2026-10-26 they
+            # would reopen properly after relocating in the new year.
+            dormant_note=(
+                'St Clements Citrus has taken its online shop down while the nursery '
+                'relocates, and plans to reopen in the new year. The stock below is the '
+                'last we recorded and is kept for reference, not as current availability.'
+            ),
             homepage="https://www.stclementscitrus.com"),
     Nursery("the-heritage-nursery", "The Heritage Nursery",
             ("ACT",),

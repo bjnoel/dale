@@ -187,9 +187,9 @@ class DormantNurseryTests(unittest.TestCase):
         moving, and one failed night is not a closure."""
         data = snapshot([product(t) for t in TREES],
                         scraped_at="2026-08-23T00:26:29")
-        self.assertNotIn("Closed for the season",
+        self.assertNotIn("Stock checks paused",
                          build_nursery_page("guildford", data, {}, today="2026-08-24"))
-        self.assertIn("Closed for the season",
+        self.assertIn("Stock checks paused",
                       build_nursery_page("guildford", data, {}, today="2026-08-26"))
 
     def test_stale_page_never_claims_current_stock(self):
@@ -213,8 +213,24 @@ class DormantNurseryTests(unittest.TestCase):
         data = snapshot([product(t) for t in TREES],
                         scraped_at="2026-08-23T00:26:29")
         html = build_nursery_page("guildford", data, {}, today="2026-08-30")
-        self.assertIn("Closed for the season", html)
-        self.assertIn("We haven't been able to reach Guildford Garden Centre", html)
+        self.assertIn("Stock checks paused", html)
+        self.assertIn("We haven't been able to read Guildford Garden Centre's stock", html)
+
+    def test_unreachable_is_not_the_same_as_closed(self):
+        """Rayners Orchard put a Cloudflare bot challenge in front of its shop on
+        2026-12-01 while still trading, and its page told readers it was
+        "Closed for the season". Without a human-verified dormant_note we only
+        know we cannot read the stock, so neither the page nor the index card
+        may claim a closure, or a checking cadence we do not keep."""
+        data = snapshot([product(t) for t in TREES],
+                        scraped_at="2026-11-30T00:08:00")
+        html = build_nursery_page("rayners", data, {}, today="2026-12-10")
+        index = build_index_page({"rayners": data}, {}, "2026-12-10")
+        for page in (html, index):
+            self.assertNotIn("Closed for the season", page)
+            self.assertIn("Stock checks paused", page)
+        self.assertNotIn("weekly", html)
+        self.assertNotIn("while they're closed", html)
 
     def test_dormancy_outranks_the_low_stock_banner(self):
         """"Only 0% of tracked products are in stock, check back later" is the
@@ -231,13 +247,13 @@ class DormantNurseryTests(unittest.TestCase):
         monitoring three paragraphs later has not really said anything."""
         html = self.page("2026-08-30")
         self.assertNotIn("other nurseries daily", html)
-        self.assertIn("weekly while they're closed", html)
+        self.assertIn("We'll keep checking Heritage Fruit Trees", html)
         self.assertNotIn("Showing top 20 in-stock products", html)
 
     def test_live_page_keeps_the_original_small_print(self):
         html = self.page("2026-08-23")
         self.assertIn("other nurseries daily", html)
-        self.assertNotIn("weekly while they're closed", html)
+        self.assertNotIn("We'll keep checking", html)
 
     def test_index_card_agrees_with_the_profile_page(self):
         index = build_index_page({"heritage-fruit-trees": self.data}, {}, "2026-08-30")
