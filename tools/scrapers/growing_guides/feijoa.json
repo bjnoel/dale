@@ -17,7 +17,10 @@
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
     {"id": "rfca-feijoa", "name": "Rare Fruit Council of Australia archives: Feijoa (varieties, origin, harvest)", "short": "RFCA feijoa", "url": "https://rfcarchives.org.au/Next/Fruits/Feijoa/Feijoa7-83.htm"},
     {"id": "crawford-wanatca", "name": "Martin Crawford, The Feijoa, WANATCA Yearbook Vol 25 (2001), p.51", "short": "Crawford, WANATCA Yearbook 25", "url": "https://wanatca.org.au/yearbooks/Y25all.pdf"},
-    {"id": "passmore-wanatca", "name": "Neville Passmore, Exotic Fruits in Perth, WANATCA ACOTANC 2001", "short": "Passmore, ACOTANC", "url": "https://wanatca.org.au/acotanc/papers/passmore-1/"}
+    {"id": "passmore-wanatca", "name": "Neville Passmore, Exotic Fruits in Perth, WANATCA ACOTANC 2001", "short": "Passmore, ACOTANC", "url": "https://wanatca.org.au/acotanc/papers/passmore-1/"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "indaily-feijoa", "name": "InDaily (Adelaide), 2020: Feijoa fruit wins larger slice of market pie (Waikerie orchard)", "short": "InDaily 2020", "url": "https://www.indailysa.com.au/news/archive/2020/06/04/feijoa-fruit-wins-larger-slice-of-market-pie"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia feijoa is grown much the same way: full sun, free-draining soil, shelter for its brittle wood, a self-fertile variety (or two different ones for a heavier crop), and a little patience for the first few years. The state sections cover the climate, regions, harvest timing and pests where you are; the notes below apply anywhere in the country.",
@@ -38,6 +41,52 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing feijoa in South Australia. Feijoa is one of the dependable exotic fruits of Adelaide gardens, cropping from the Plains up into the Hills, and the Riverland even has a small commercial orchard.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Feijoa wants a light winter chill to flower and is hardy to around minus 10 degrees once established, both easily met across settled SA. The SA catch is summer heat: temperatures above the low to mid 30s can knock back fruit set, so on the hot Plains and in the Riverland give the tree steady summer water and some afternoon protection, while the cooler Hills bring out the best flavour.",
+          "cites": [
+            "daleys-feijoa",
+            "growables-feijoa"
+          ]
+        },
+        {
+          "heading": "How feijoa has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees members have fruited around Adelaide, feijoa is one of the most widely grown: 21 trees, planted in the ground and in the open, across the Plains, the Foothills and the Hills, with a 71% success rate. They first fruited at about three years old and a metre and a half tall.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "A Riverland orchard",
+          "body": "Feijoa is a niche crop in SA, but not an unknown one. At Waikerie in the Riverland, the citrus-growing Arnold family planted feijoas in 2011 as a fill crop and grew the orchard past 300 trees. Their harvest runs about six weeks and was finishing in late May in 2020.",
+          "cites": [
+            "indaily-feijoa"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Feijoa is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town. In a home garden, birds are the other competitor for ripe fruit, though they also pollinate the flowers.",
+          "cites": [
+            "bq-qff",
+            "vinehealth-qfly",
+            "daleys-feijoa"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a feijoa fruit on the Adelaide Plains?",
+          "a": "Usually, yes. Rare Fruit SA members have fruited feijoas on the Plains as well as the Foothills and Hills, typically from about three years old. Water well through summer, since a heatwave at flowering can cut fruit set."
+        },
+        {
+          "q": "When are South Australian feijoas ripe?",
+          "a": "Through autumn. The Riverland harvest runs for about six weeks and finishes around late May, and the cooler Hills tend to ripen a little later than the Plains. Pick fruit as it begins to drop."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing feijoa in Western Australia. Feijoa is one of the most cold-tolerant of all the exotic fruits and a long-standing favourite in Perth gardens, growing happily right across the cooler south-west.",
       "sections": [

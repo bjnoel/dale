@@ -12,7 +12,10 @@
     {"id": "nre-tas-rust", "name": "NRE Tasmania: blueberry rust (Thekopsora minima)", "short": "NRE Tasmania rust", "url": "https://nre.tas.gov.au/biosecurity-tasmania/plant-biosecurity/pests-and-diseases/blueberry-rust"},
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
     {"id": "dpird-medfly", "name": "DPIRD Western Australia: Mediterranean fruit fly", "short": "DPIRD medfly", "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/mediterranean-fruit-fly/"},
-    {"id": "bq-qff", "name": "Business Queensland: Queensland fruit fly", "short": "Business Qld fruit fly", "url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/insects/horticultural/queensland-fruit-fly"}
+    {"id": "bq-qff", "name": "Business Queensland: Queensland fruit fly", "short": "Business Qld fruit fly", "url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/insects/horticultural/queensland-fruit-fly"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia the one thing every blueberry must have is the same: a strongly acidic soil. Get the soil right and match the type to your winter, and blueberries are productive, long-lived shrubs. The state sections below cover the climate, regions, harvest timing and pests where you are; these notes apply anywhere in the country.",
@@ -33,6 +36,44 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing blueberries in South Australia. Climate is not the problem in SA, the soil is: much of Adelaide sits on alkaline ground, and blueberries need acid.",
+      "sections": [
+        {
+          "heading": "The alkaline soil problem",
+          "body": "Adelaide and much of South Australia has alkaline to strongly alkaline soil. Even the Adelaide Botanic Gardens tests between pH 7.1 and 8.31, well above the acid range blueberries need, and alkaline soil is far harder to correct than acid soil. An Adelaide soil supplier's blunt advice is not to plant blueberries straight into alkaline ground at all. The classic sign of a plant struggling on alkaline soil is yellowing between green leaf veins.",
+          "cites": [
+            "jeffries-soil"
+          ]
+        },
+        {
+          "heading": "Grow them in pots or a raised acid bed",
+          "body": "SA gardeners do get crops by giving blueberries their own soil. In the Rare Fruit Society of South Australia's survey of trees fruited around Adelaide, ten blueberries on the Plains, grown both in the ground and in pots, fruited with a 60% success rate, bearing first at about three years old and under a metre tall. A large pot or raised bed of acidic potting mix (the kind sold for azaleas and camellias) is the most reliable way to do it on alkaline ground. Feeding through the leaves can also bypass the uptake problem that high pH causes.",
+          "cites": [
+            "rfsa-fruited",
+            "jeffries-soil"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Birds are the main pest, so net before the fruit colours. Blueberry is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "bq-qff",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I grow blueberries in Adelaide?",
+          "a": "Yes, but not usually in the garden soil. Most of Adelaide is alkaline, so grow blueberries in a large pot or raised bed of acidic mix. Rare Fruit SA members on the Plains have fruited them that way within about three years."
+        },
+        {
+          "q": "Can I just add sulphur to my Adelaide soil and plant blueberries in it?",
+          "a": "It is an uphill fight. Alkaline soil is much harder to correct than acid soil, and SA soils tend to drift back, so a pot or a dedicated raised bed of acid mix is the more reliable route."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing blueberries in Western Australia. The south-west can grow excellent blueberries, but WA's alkaline sands and hard water make the acid-soil rule the real job, so most growers raise them in beds or pots of acidic mix rather than in the native ground.",
       "sections": [

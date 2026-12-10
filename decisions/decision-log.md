@@ -16722,3 +16722,42 @@ clear the FAQ/section overlap guard. Suite green (4,141).
 **Remaining.** Ticket stays In Progress. The held-back guided species by SA stock: macadamia,
 banana, blueberry, passionfruit, pomegranate, feijoa, jaboticaba; then the other ~45 guides
 before the per-species SA tests switch on.
+
+## DEC-366 (2026-12-10): SA growing-guide overlays, batch 3: pomegranate, feijoa, blueberry, macadamia (DAL-305)
+**Decision.** Wrote South Australia overlays for pomegranate, feijoa, blueberry and macadamia.
+All four sat below `MAX_COMBOS_PER_STATE` (SA ranks 21, 24, 26, 27 by in-stock count on the
+2026-12-10 snapshot), so each overlay creates a new page: **SA builds 25 pages, was 21.**
+
+**Why this channel despite the "treestock stale" reflection.** Same as DEC-364/365: DAL-305 is
+the only Dale-labelled ticket and DEC-363 forbids picking anything else. No new approach claimed.
+
+**Swap: macadamia in, passionfruit out.** The planned next species were passionfruit and
+macadamia. Passionfruit has no readable SA source (Rare Fruit SA's survey does not list it, and
+a search returned only forum anecdotes), while macadamia has the best SA evidence of the
+set. Passionfruit stays in the remaining list.
+
+**The source worth keeping: Rare Fruit SA's "Fruited in South Australia" survey**
+(rarefruit-sa.org.au/fruited-in-adelaide-3/), members' trees fruited around Adelaide with count,
+age and height at first crop, districts (Plains/Foothills/Hills) and success rate. It covers
+~35 species, most of them still lacking an SA overlay, so the next batches should use it too.
+Notable figures: macadamia 88% (15 trees, but 6 years to first crop), mango 85%, guava 85%,
+white sapote 83%, persimmon 82%, pomegranate 72%, feijoa 71%, blueberry 60%,
+**jaboticaba 11% (9 trees)**, grumichama 0%, starfruit 0%. The jaboticaba SA overlay should say
+plainly that it rarely fruits there, not sell it.
+
+**Other claims, each fetched and read:** Rare Fruit SA pomegranate article (frost to minus 10,
+salt tolerance, pH, hardwood cuttings July/early August), InDaily 2020 (Arnold family feijoa
+orchard at Waikerie, planted 2011, 300+ trees, six-week harvest), Jeffries soil guide (Adelaide
+alkaline to strongly alkaline, Botanic Gardens pH 7.1 to 8.31, "avoid planting... blueberries").
+Vinehealth Qfly reused from batch 1 on the three Qfly hosts; macadamia is not a host.
+
+**Left out on purpose: feijoa and myrtle rust.** Feijoa is Myrtaceae, and search snippets say
+SA requires certification for Myrtaceae nursery stock from states with myrtle rust (PQS
+condition 26). PIRSA 403s this server and WebFetch, so the rule could not be read and is not on
+the page. Worth checking from a browser because it may explain why some nurseries do not post
+feijoas to SA.
+
+**Tests.** Region-token leak check against all four test files: clean. Suite green (4,141).
+
+**Remaining.** Ticket stays In Progress. Next by SA stock: passionfruit, banana, jaboticaba,
+grumichama, lilly-pilly, mulberry, then the rest of the guided species.

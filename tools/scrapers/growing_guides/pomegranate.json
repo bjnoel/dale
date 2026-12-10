@@ -24,7 +24,9 @@
     {"id": "rfca-loeffler", "name": "Loeffler, From the Pomegranate Action Group, Rare Fruit Council archives", "short": "RFCA Loeffler WA orchard", "url": "https://rfcarchives.org.au/Next/Fruits/Pomegranate/PomAction3-94.htm"},
     {"id": "rfca-burmistrov", "name": "Burmistrov, Pomegranate Culture in Central Asia, Rare Fruit Council archives", "short": "RFCA pomegranate culture", "url": "https://rfcarchives.org.au/Next/Fruits/Pomegranate/Pomegranate1-94.htm"},
     {"id": "rfca-pom87", "name": "Pomegranate (planting, feeding, pruning), Rare Fruit Council archives", "short": "RFCA pomegranate", "url": "https://rfcarchives.org.au/Next/Fruits/Pomegranate/Pomegranate3-87.htm"},
-    {"id": "cohen-acotanc", "name": "Cohen, Experiences in Establishing a Pomegranate Orchard in WA, WANATCA ACOTANC", "short": "Cohen, ACOTANC WA orchard", "url": "https://wanatca.org.au/acotanc/papers/Cohen-1/"}
+    {"id": "cohen-acotanc", "name": "Cohen, Experiences in Establishing a Pomegranate Orchard in WA, WANATCA ACOTANC", "short": "Cohen, ACOTANC WA orchard", "url": "https://wanatca.org.au/acotanc/papers/Cohen-1/"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia the basics of growing pomegranates are much the same: full sun, free-draining soil, a hot dry summer to ripen the fruit, and steady water once the fruit has set so it does not split. The state sections below cover the climate, regions, harvest timing and pests where you are; the notes here apply anywhere in the country.",
@@ -45,6 +47,51 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing pomegranates in South Australia. The Rare Fruit Society of South Australia rates the pomegranate as totally suitable for most of the state: hot dry summers and wet winters are exactly the climate it evolved in.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Adelaide's Mediterranean pattern of hot, dry summers and wet winters is what pomegranates want, and established plants survive frosts down to about minus 10 degrees, so cold is not the limit anywhere in the settled south. The two SA risks are at the extremes of the season. In the hotter inland, exposed fruit can sunburn, and a run of summer or early autumn rain can split ripening fruit, which steady irrigation through the season does a lot to prevent.",
+          "cites": [
+            "rfsa"
+          ]
+        },
+        {
+          "heading": "How pomegranates have done in Adelaide gardens",
+          "body": "The Rare Fruit Society of South Australia keeps a database of exotic trees its members have fruited around Adelaide. Pomegranates have cropped on the Plains, in the Foothills and in the Hills, grown in the ground and in the open, with a 72% success rate across the trees surveyed. They bore their first fruit at about three years old and around two metres tall.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Alkaline soil, salty water",
+          "body": "Pomegranates prefer a pH of about 5.5 to 7.0 but grow just as well in the alkaline soils common across SA, and they tolerate more salt than most fruit trees, which makes them one of the safer choices where bore or recycled water is involved. They are drought tolerant once established, but an unwatered tree gives small, astringent fruit, so water through summer if you want a crop worth eating. Their feeding needs are modest: a pelleted organic fertiliser in spring and again in early autumn is enough.",
+          "cites": [
+            "rfsa"
+          ]
+        },
+        {
+          "heading": "Pests and diseases in SA",
+          "body": "Pomegranate is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but PIRSA has been eradicating outbreaks in the Riverland since 2020, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town. The dry summers keep the fungal fruit rots of humid regions to a minimum, and birds such as parrots learn to raid any fruit that splits.",
+          "cites": [
+            "bq-qff",
+            "vinehealth-qfly",
+            "rfsa"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is a pomegranate a good fruit tree for an Adelaide garden?",
+          "a": "Yes, it is one of the most reliable. Rare Fruit SA members report pomegranates fruiting on the Plains, Foothills and Hills, usually from about three years old, and the tree copes with heat, alkaline soil and some salt."
+        },
+        {
+          "q": "Can I strike my own pomegranate from a cutting in SA?",
+          "a": "Yes. Take pencil-thick hardwood cuttings of 20 to 30 cm while the plant is dormant and strike them in sharp sand or potting mix in July or early August, then plant out the following spring."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing pomegranates in Western Australia. The Mediterranean south-west, with its hot dry summers and mild wet winters, is close to ideal pomegranate country, and the plant has a long, well-documented history in the state.",
       "sections": [

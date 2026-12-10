@@ -36,7 +36,8 @@
     {"id": "wanatca-y5", "name": "Distinguishing the two commercial macadamia species, WANATCA Yearbook Vol 5 (1979)", "short": "WANATCA Yearbook 5", "url": "https://wanatca.org.au/yearbooks/Y5all.pdf"},
     {"id": "aspca-dogs", "name": "ASPCA: macadamia nut is toxic to dogs", "short": "ASPCA macadamia and dogs", "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/macadamia-nut"},
     {"id": "daleys-a16", "name": "Daleys Fruit Tree Nursery: Macadamia A16 (semi-dwarf)", "short": "Daleys A16", "url": "https://www.daleysfruit.com.au/buy/macadamia-a16-tree.htm"},
-    {"id": "stfc-tips", "name": "Sub-Tropical Fruit Club of Queensland: macadamia tips", "short": "STFC macadamia tips", "url": "https://stfc.org.au/tips/macadamia-tips/"}
+    {"id": "stfc-tips", "name": "Sub-Tropical Fruit Club of Queensland: macadamia tips", "short": "STFC macadamia tips", "url": "https://stfc.org.au/tips/macadamia-tips/"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"}
   ],
   "core": {
     "intro": "At heart a macadamia is grown the same way anywhere in Australia: a warm, frost-free, sheltered spot, deep free-draining soil, a grafted named tree (ideally two, for cross-pollination), and patience while it grows. It is the only Australian native plant grown as a major commercial food crop, and every macadamia in the world traces back to a few wild trees in the rainforests of southeast Queensland and northern New South Wales. The state sections cover the climate, regions, harvest timing and pests where you are; the notes below apply anywhere in the country.",
@@ -58,6 +59,41 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing macadamias in South Australia. SA has no macadamia industry, but Adelaide's rare fruit growers report it as one of their most reliable exotic trees, provided you can wait for the first crop and water it through summer.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Adelaide's Mediterranean climate, with its rain in winter and dry summers, is the opposite of the humid east coast the macadamia comes from, and the tree adapts well as long as you supply the summer water it needs for flowering and filling the nuts. Young trees are frost-tender, so pick a sheltered, frost-free spot, especially in the colder pockets of the Hills, and give it shelter from hot, drying winds.",
+          "cites": [
+            "ams-grow",
+            "ams-care",
+            "dpi-grow5"
+          ]
+        },
+        {
+          "heading": "How macadamias have done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, the macadamia has an 88% success rate across 15 trees, among the best of any exotic in the survey, on the Plains, in the Foothills and in the Hills, in the ground and in pots, in the open and in shade. The catch is patience: those trees averaged six years old and two and a half metres tall before their first crop.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Harvest and pests in SA",
+          "body": "Nuts ripen and fall in the cooler months, so gather them off the ground promptly, dehusk within a day and dry them as described in the core notes below. SA's dry summers give little of the husk-spot and insect pressure of the humid north, so the main thieves here are rats and cockatoos. Macadamia is not a fruit fly crop, so the Riverland fruit fly rules do not touch it.",
+          "cites": [
+            "ams-growprocess",
+            "qaafi-huskspot"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long until a macadamia crops in Adelaide?",
+          "a": "Expect a wait of around six years. Rare Fruit SA members' trees averaged six years old and two and a half metres tall at first crop, although nearly nine in ten of them did go on to fruit."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing macadamias in Western Australia. The macadamia is an east-coast native, but the warm, dry, Mediterranean southwest grows it well with irrigation, and individual WA trees have cropped for the best part of a century.",
       "sections": [
