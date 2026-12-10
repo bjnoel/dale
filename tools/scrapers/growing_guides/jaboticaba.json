@@ -26,7 +26,11 @@
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
     {"id": "waol", "name": "DPIRD Western Australia: Western Australian Organism List (Plinia cauliflora, permitted)", "short": "WA Organism List", "url": "https://www.dpird.wa.gov.au/online-tools/western-australian-organism-list/"},
     {"id": "rosscreek", "name": "Ross Creek Tropicals (Goomboorian, Queensland): jaboticaba", "short": "Ross Creek Tropicals", "url": "https://www.rosscreektropicals.com.au/products/jaboticaba"},
-    {"id": "amberleaf", "name": "Amber Leaf Landscaping (Sunshine Coast, Queensland): Myrciaria growing notes", "short": "Amber Leaf Landscaping", "url": "https://www.amberleaflandscaping.com.au/plant-directory/myrciaria/"}
+    {"id": "amberleaf", "name": "Amber Leaf Landscaping (Sunshine Coast, Queensland): Myrciaria growing notes", "short": "Amber Leaf Landscaping", "url": "https://www.amberleaflandscaping.com.au/plant-directory/myrciaria/"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia the basics of growing jaboticaba, the Brazilian tree grape, are the same: a warm, frost-free spot, an acid soil that never dries out, the patience to wait a few years for fruit, and the reward of sweet, grape-like berries that erupt straight from the trunk. The state sections below cover the climate, regions, harvest timing and pests where you are; the notes here apply anywhere in the country.",
@@ -47,6 +51,50 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing jaboticaba in South Australia. It will grow around Adelaide, but local growers' records say it rarely fruits there: one of nine trees in Rare Fruit SA's member survey has cropped. Buy one as a long-term experiment, not a dependable fruit tree.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Cold is not the main obstacle on the Adelaide Plains. The Bureau of Meteorology's Kent Town station recorded a lowest temperature of minus 0.4 degrees over more than 40 years, and jaboticaba is the most frost-tolerant of the Brazilian myrtles. The harder part is summer. Adelaide averages about 20 mm of rain in January and an afternoon humidity near 36%, close to the reverse of the warm, humid summers of jaboticaba's home range, so a tree here relies entirely on you for water through the hot months. The colder gullies of the Hills add frost to that list.",
+          "cites": [
+            "bom-adelaide",
+            "morton",
+            "crfg"
+          ]
+        },
+        {
+          "heading": "How jaboticaba has done in Adelaide gardens",
+          "body": "The Rare Fruit Society of South Australia's database of trees fruited around Adelaide is unusually blunt about this one. Of nine jaboticabas planted on the Plains and in the Foothills, in the ground and in pots, in the open and in shade, one had fruited, an 11% success rate, and the trees that bear took about six years and one and a half metres of growth to get there. For comparison, its hardier myrtle-family relative the <a href=\"/species/feijoa.html\" class=\"text-green-700 hover:underline\">feijoa</a> fruited for 71% of 21 trees in the same survey.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Alkaline soil and pots in SA",
+          "body": "Most Adelaide garden soils are alkaline, often strongly so, and jaboticaba wants an acid soil of about pH 5.5 to 6.5; on limy ground its leaves yellow with iron deficiency. That makes a large pot of acidic potting mix (the kind sold for azaleas and camellias), kept moist and watered with rainwater where you can, the more reliable way to grow one here, and a pot can also be moved to shelter in a hot spell.",
+          "cites": [
+            "jeffries-soil",
+            "crfg",
+            "ifas"
+          ]
+        },
+        {
+          "heading": "Fruit fly in SA",
+          "body": "Jaboticaba's thick skin makes it largely resistant to fruit fly, so this is the one problem it mostly escapes. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town.",
+          "cites": [
+            "greenharvest",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where should a jaboticaba go in an Adelaide garden?",
+          "a": "Somewhere out of the hot northerly and westerly winds that dry it out in summer, with morning sun and some afternoon shade, which it tolerates well and which saves water. A pot on a sheltered patio near a tap is often the best spot, since it lets you control the soil and water and move the tree in a heatwave."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing jaboticaba in Western Australia. The Brazilian tree grape suits the frost-light Perth coast, where it grows well and, thanks to its tough skin, mostly escapes the fruit fly that plagues other backyard fruit.",
       "sections": [

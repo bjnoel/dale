@@ -12,7 +12,11 @@
     {"id": "dpird-medfly", "name": "DPIRD Western Australia: Mediterranean fruit fly", "short": "DPIRD medfly", "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/mediterranean-fruit-fly/"},
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
     {"id": "rfca-shahtoot", "name": "Rare Fruit Council of Australia archives: Shahtoot, the King White Mulberry (Morus macroura)", "short": "RFCA Shahtoot", "url": "https://rfcarchives.org.au/Next/Fruits/Mulberry/Shahtoot9-92.htm"},
-    {"id": "rfca-makinguse", "name": "Rare Fruit Council of Australia archives: Making Use of the Mulberry", "short": "RFCA mulberry uses", "url": "https://rfcarchives.org.au/Next/Fruits/Mulberry/Mulberry3-95.htm"}
+    {"id": "rfca-makinguse", "name": "Rare Fruit Council of Australia archives: Making Use of the Mulberry", "short": "RFCA mulberry uses", "url": "https://rfcarchives.org.au/Next/Fruits/Mulberry/Mulberry3-95.htm"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Mulberries are one of the easiest and most rewarding fruit trees you can plant in Australia: tough, fast, almost pest-free, and heavy-bearing within a year or two. The state sections cover the climate, harvest timing and pests where you are. The notes below apply anywhere in the country.",
@@ -34,6 +38,51 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing mulberries in South Australia. A mulberry is one of the safest fruit trees for an Adelaide garden: Rare Fruit SA members report most of their trees cropping, often within two years of planting.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Mulberries are deciduous, need little winter chill and take frost in their stride, so they suit every settled part of SA, from the warm Adelaide Plains to the colder Hills. Hot, dry summers are no obstacle either: an established tree is drought-hardy, though Adelaide's dry summers, with about 20 mm of rain in an average January, mean a deep soak every week or two through fruiting gives much bigger, sweeter berries.",
+          "cites": [
+            "crfg",
+            "daleys-mulberry",
+            "bom-adelaide"
+          ]
+        },
+        {
+          "heading": "How mulberries have done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, mulberries fruited for 85% of the 20 trees surveyed, on the Plains, in the Foothills and in the Hills, in the open and in part shade. They were quick, too: the average tree bore its first crop at two years old and about one and a half metres tall.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Soil in SA",
+          "body": "Mulberries are not fussy about soil and grow in most garden soils from sand to clay, which makes them a better bet than acid-loving fruit on Adelaide's alkaline ground. What they dislike is shallow or waterlogged soil, so on heavy clay over limestone, plant on a low mound and mulch well.",
+          "cites": [
+            "crfg",
+            "daleys-mulberry",
+            "jeffries-soil"
+          ]
+        },
+        {
+          "heading": "Pests in SA",
+          "body": "Birds are the main problem, so net the tree as the fruit colours. Mulberry is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town. Pick ripe fruit promptly and clear fallen berries, which also keeps the stains off paths.",
+          "cites": [
+            "msg-qff",
+            "bq-qff",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will a mulberry cope with an Adelaide heatwave?",
+          "a": "An established tree will, though a run of 40 degree days in early summer can scorch leaves and shrivel ripening berries. Give it a long, deep soak before the hot spell arrives, keep a thick layer of mulch over the roots, and drape shade cloth over a tree planted in the last year or two."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing mulberries in Western Australia. Mulberries are an old, dependable WA garden tree. They thrive from Perth courtyards to Wheatbelt farms and the warm Gascoyne, and they ask very little once they are established.",
       "sections": [

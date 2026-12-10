@@ -14,7 +14,11 @@
     {"id": "passmore-acotanc", "name": "Neville Passmore, Exotic Fruits in Perth, ACOTANC 2001 (WANATCA)", "short": "Passmore, ACOTANC 2001", "url": "https://wanatca.org.au/acotanc/papers/passmore-1/"},
     {"id": "dpird-medfly", "name": "DPIRD Western Australia: Mediterranean fruit fly", "short": "DPIRD medfly", "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/mediterranean-fruit-fly/"},
     {"id": "dpird-import", "name": "DPIRD Western Australia: importing plants and plant products (Quarantine WA)", "short": "Quarantine WA", "url": "https://www.dpird.wa.gov.au/businesses/biosecurity/importing-and-exporting-quarantine-wa/importing-plants-and-plant-products/"},
-    {"id": "bom-melbourne", "name": "Bureau of Meteorology: climate statistics, Melbourne Regional Office", "short": "BOM Melbourne climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_086071_All.shtml"}
+    {"id": "bom-melbourne", "name": "Bureau of Meteorology: climate statistics, Melbourne Regional Office", "short": "BOM Melbourne climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_086071_All.shtml"},
+    {"id": "rfsa-fruited", "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)", "short": "Rare Fruit SA survey", "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"},
+    {"id": "bom-adelaide", "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020", "short": "BOM Adelaide climate", "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"},
+    {"id": "jeffries-soil", "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens", "short": "Jeffries soil guide", "url": "https://jeffries.com.au/soil/"},
+    {"id": "vinehealth-qfly", "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)", "short": "Vinehealth Australia", "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"}
   ],
   "core": {
     "intro": "Across Australia the basics of growing black sapote are the same: full sun, free-draining soil, a warm and frost-free spot, a named grafted tree, and the discipline to pick the fruit hard and ripen it indoors. The chocolate pudding fruit is a tropical persimmon, so it rewards a leaner, drier hand than most fruit trees. The state sections cover the climate, regions, harvest timing and pests where you are; the notes below apply anywhere black sapote will grow.",
@@ -35,6 +39,50 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing black sapote in South Australia. On paper Adelaide is too cool for a tropical tree, but Rare Fruit SA members have fruited it on the Plains and in the Foothills, with 60% of a dozen surveyed trees cropping.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Black sapote needs freedom from frost: a light frost of about minus 1 degree kills young trees, and mature trees only take brief cold near minus 2. The Adelaide Plains come closer to that than most of southern Australia. The Bureau of Meteorology's Kent Town station recorded a lowest temperature of minus 0.4 degrees over more than 40 years, with July nights averaging 7.6 degrees, and a long, hot summer (a mean January maximum near 30 degrees) gives the fruit time to mature. The Hills and inland frost hollows are a different matter, and a young tree anywhere needs a warm, sheltered spot and frost cloth on cold nights for its first winters.",
+          "cites": [
+            "morton",
+            "bom-adelaide"
+          ]
+        },
+        {
+          "heading": "How black sapote has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, 12 black sapotes have been grown in the ground, in the open and in part shade, on the Plains and in the Foothills, and 60% of them fruited. None of the surveyed trees was in the Hills. Expect a wait: on average they were six years old and about one and a half metres tall at first crop, and a grafted tree is the way to shorten that.",
+          "cites": [
+            "rfsa-fruited",
+            "daleys"
+          ]
+        },
+        {
+          "heading": "Soil and water in SA",
+          "body": "Black sapote prefers a slightly acid to neutral soil of about pH 6 to 7, and much of Adelaide is alkaline, so work in organic matter and mulch well, and watch for yellowing leaves. Water to get a young tree established and through heatwaves, but do not overdo it once it is bearing: a well-fed, well-watered tree tends to run to leaf and crop shyly.",
+          "cites": [
+            "jeffries-soil",
+            "darwin-orchard",
+            "rfca-culture"
+          ]
+        },
+        {
+          "heading": "Fruit fly and harvest in SA",
+          "body": "Black sapote is a Queensland fruit fly host. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town. Pick the fruit hard and ripen it indoors, which keeps it out of reach of both fruit fly and birds.",
+          "cites": [
+            "pha-qff",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I get a young black sapote through its first Adelaide winters?",
+          "a": "Plant it against a warm, north-facing wall on the Plains or in the Foothills rather than in a Hills frost hollow, throw frost cloth over it on clear, still nights, and keep the mulch thick but clear of the trunk. Ease off the water in the cold months so it is not pushing soft growth. Young trees are the vulnerable ones; an established tree only needs the shelter."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing black sapote in Western Australia. WA can grow it, but only in the warm tropical north, not the cool Mediterranean south-west, so in Perth it is a sheltered-microclimate gamble rather than a sure thing.",
       "sections": [

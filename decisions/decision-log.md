@@ -16761,3 +16761,36 @@ feijoas to SA.
 
 **Remaining.** Ticket stays In Progress. Next by SA stock: passionfruit, banana, jaboticaba,
 grumichama, lilly-pilly, mulberry, then the rest of the guided species.
+
+## DEC-367 (2026-12-10): SA growing-guide overlays, batch 4: jaboticaba, grumichama, mulberry, black sapote (DAL-305)
+**Decision.** Wrote South Australia overlays for jaboticaba, grumichama, mulberry and black sapote.
+All four sat below `MAX_COMBOS_PER_STATE` (SA ranks 28, 29, 31 and 33 by in-stock count on the
+2026-12-10 snapshot), so each overlay creates a page: **SA builds 29 pages, was 25.**
+
+**Why this channel despite the "treestock stale" reflection.** Same as DEC-364 to 366: DAL-305 is
+the only Dale-labelled ticket and DEC-363 forbids picking anything else. No new approach claimed.
+
+**Why these four.** They are the held-back guided species that Rare Fruit SA's "Fruited in South
+Australia" survey covers, so each page could carry local evidence rather than recycled VIC copy.
+The survey is the reason two of the pages are deliberately discouraging: **jaboticaba 1 of 9
+trees fruited (11%), grumichama 0 of 6.** Both pages say so plainly and point to feijoa (71% of
+21) as the myrtle that does work in Adelaide. Mulberry 85% of 20 at two years; black sapote 60%
+of 12, Plains and Foothills only. Passionfruit and banana are skipped again: the survey does not
+list them and no readable SA source was found.
+
+**New source: BOM Adelaide (Kent Town, 023090, 1977 to 2020).** Lowest temperature on record
+minus 0.4, July mean minimum 7.6, January mean rain 20.1 mm, 3pm humidity 36% in Jan/Feb. That is
+what makes the black sapote page possible (young trees die at about minus 1) and what frames
+the summer-dryness risk for the two Brazilian myrtles. Reused: Jeffries soil guide (alkalinity)
+and Vinehealth Riverland Qfly. Myrtle rust and SA's Myrtaceae entry condition are still left
+off the jaboticaba and grumichama pages for the DEC-366 reason (PIRSA 403s this server).
+
+**Test caught two recaps.** `test_no_faq_recaps_a_section` failed on the first-draft SA FAQs for
+black sapote and jaboticaba (question-vs-heading 0.50, limit 0.45); both rewritten to ask
+something the body does not headline, and the mulberry FAQ rewritten pre-emptively (was 0.43).
+Region-token leak check against all four test files: clean. Suite green (4,141).
+
+**Remaining.** Ticket stays In Progress. Guided species still held back in SA by stock: banana,
+passionfruit, lilly-pilly, custard-apple, pecan, starfruit, longan, loquat, papaya, wax-jambu,
+grapefruit, raspberry, cacao, pomelo and the 3-to-4-stock tail. Survey-covered next: longan
+(75% of 11), custard apple (50% of 4), starfruit (0 of 4).

@@ -98,6 +98,30 @@
       "name": "DPIRD Western Australia: Western Australian Organism List (legal status of plants entering WA)",
       "short": "WA Organism List",
       "url": "https://www.dpird.wa.gov.au/online-tools/western-australian-organism-list/"
+    },
+    {
+      "id": "rfsa-fruited",
+      "name": "Rare Fruit Society of South Australia: Fruited in South Australia (member survey of trees fruited around Adelaide)",
+      "short": "Rare Fruit SA survey",
+      "url": "https://rarefruit-sa.org.au/fruited-in-adelaide-3/"
+    },
+    {
+      "id": "bom-adelaide",
+      "name": "Bureau of Meteorology: climate statistics, Adelaide (Kent Town), 1977 to 2020",
+      "short": "BOM Adelaide climate",
+      "url": "https://www.bom.gov.au/climate/averages/tables/cw_023090_All.shtml"
+    },
+    {
+      "id": "jeffries-soil",
+      "name": "Jeffries (Adelaide soil and garden supplier): soils, pH and alkaline Adelaide gardens",
+      "short": "Jeffries soil guide",
+      "url": "https://jeffries.com.au/soil/"
+    },
+    {
+      "id": "vinehealth-qfly",
+      "name": "Vinehealth Australia: Riverland Q-fly outbreaks (October 2026)",
+      "short": "Vinehealth Australia",
+      "url": "https://vinehealth.com.au/2026/07/riverland-q-fly-outbreaks/"
     }
   ],
   "core": {
@@ -192,6 +216,50 @@
     ]
   },
   "states": {
+    "SA": {
+      "intro": "Growing grumichama in South Australia. Rare Fruit SA members have planted the Brazilian cherry on the Plains, in the Foothills and in the Hills, and none of the six trees in their survey has fruited yet, so treat it as an experiment for a sheltered, well-watered spot.",
+      "sections": [
+        {
+          "heading": "Climate fit",
+          "body": "Frost is a smaller problem than you might expect on the Adelaide Plains: mature grumichama takes a brief frost to about minus 3 degrees, and the Bureau of Meteorology's Kent Town station has not recorded anything colder than minus 0.4 in over 40 years. Young plants are frost-tender, though, so the colder pockets of the Hills are marginal for them. The real SA problem is dryness. Grumichama has low drought tolerance and sheds its fruit when it runs short of water, and Adelaide summers average about 20 mm of January rain and an afternoon humidity near 36%, so a tree depends on steady irrigation from flowering to harvest.",
+          "cites": [
+            "theferns",
+            "rfca-joyner",
+            "bom-adelaide"
+          ]
+        },
+        {
+          "heading": "How grumichama has done in Adelaide gardens",
+          "body": "In the Rare Fruit Society of South Australia's database of trees fruited around Adelaide, six grumichamas have been tried, in the ground and in pots, in the open and in shade, across the Plains, Foothills and Hills, and none had fruited: a 0% success rate. That is a small sample and the survey does not say why, but its close relative jaboticaba fared little better (one of nine), while the hardier myrtle-family <a href=\"/species/feijoa.html\" class=\"text-green-700 hover:underline\">feijoa</a> fruited for 71% of 21 trees.",
+          "cites": [
+            "rfsa-fruited"
+          ]
+        },
+        {
+          "heading": "Alkaline soil in SA",
+          "body": "Grumichama wants a slightly acid soil and is intolerant of alkaline or limy ground, where its leaves yellow with iron, manganese and magnesium deficiency. Much of Adelaide's soil is alkaline, so dig in plenty of organic matter, use an acidic azalea and camellia fertiliser, or grow it in a large pot of acidic mix. It is not salt-tolerant either, so water it with mains or rainwater rather than bore water.",
+          "cites": [
+            "rfca-joyner",
+            "rfca-ingham",
+            "jeffries-soil"
+          ]
+        },
+        {
+          "heading": "Pests in SA",
+          "body": "Grumichama's thin, soft skin makes it a fruit fly host. Queensland fruit fly is not established in South Australia, but outbreaks have been under eradication in the Riverland, so fruit grown inside an outbreak area cannot be moved freely; check PIRSA's outbreak map before carrying fruit out of a Riverland town. Birds find the ripe fruit quickly, so net the tree if it ever does crop.",
+          "cites": [
+            "bq-qff",
+            "vinehealth-qfly"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Has anyone fruited a grumichama in Adelaide?",
+          "a": "Not among the Rare Fruit SA members surveyed: six trees across the Plains, Foothills and Hills, none fruited. If you try one, give it acidic soil, shelter from wind, and water right through summer."
+        }
+      ]
+    },
     "WA": {
       "intro": "Growing grumichama in Western Australia. The Brazilian cherry is a warm-climate tree for the frost-light Perth coast and the warm north, where the make-or-break factor is keeping the water up to it through the long dry summer.",
       "sections": [
