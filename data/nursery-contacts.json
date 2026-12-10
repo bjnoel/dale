@@ -277,6 +277,14 @@
           "by": "benedict",
           "summary": "Your November report from treestock.com.au",
           "evidence": "resend:4f0516be-0ead-4a19-a599-c3bac43acaeb"
+        },
+        {
+          "date": "2026-12-10",
+          "direction": "out",
+          "channel": "email",
+          "by": "benedict",
+          "summary": "Re: Your November report from treestock.com.au",
+          "evidence": "resend:6a4489ad-2ab0-4a24-bc14-ac58283dbd94"
         }
       ],
       "open_action": null,
