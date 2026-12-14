@@ -218,7 +218,7 @@ class FunnelRenderTest(unittest.TestCase):
         text, _ = self._render()
         head = text[:text.index("Growth")]
         self.assertIn("56%", head)
-        self.assertIn("onboarded -> plant_added", head)
+        self.assertIn("who finished onboarding have not added a plant", head)
         self.assertNotIn("64%", head)
 
 
@@ -491,3 +491,99 @@ class LivenessRenderAccuracyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── 4. Second pass, from a Codex review of the 2026-12-14 dry run ─────────
+#
+# Two calculation bugs and two labels that said something other than what
+# the number measured. Each was confirmed against the code before fixing.
+
+
+class ImportTotalsReadTheRightColumnsTest(unittest.TestCase):
+    """The summary read r[8] and r[9] where it meant r[9] and r[10].
+
+    So "all time" plants imported printed the failed-rows count (0), and
+    "replaced an existing library 78 imports" printed the plants imported.
+    There have only ever been 5 imports, so 78 could not be imports at all.
+    """
+
+    # event, format, all_time, n_7d, people, plants_exported_7d,
+    # plants_imported_7d, rows_imported_7d, rows_failed_7d,
+    # plants_imported_all, replaced
+    ROWS = [["data_imported", "csv", 5, 0, 4, 0, 0, 0, 3, 78, 2],
+            ["data_exported", "csv", 12, 0, 6, 0, 0, 0, 0, 0, 0]]
+
+    def _data(self):
+        with _stub(lambda h, k, q: self.ROWS):
+            return ta.m_data_portability("h", "k")
+
+    def test_plants_imported_all_time_is_the_plants_column(self):
+        self.assertEqual(self._data()["plants_imported_all"], 78)
+
+    def test_replaced_existing_is_the_replaced_column(self):
+        self.assertEqual(self._data()["replaced_existing"], 2)
+
+
+class SegmentsCountEachPersonOnceTest(unittest.TestCase):
+    """Each bucket counted distinct people, then the buckets were summed.
+
+    Someone who went from 0 plants to 11+ in the week sat in both buckets,
+    so "Plants per person" percentages were out of 32 and "Days since
+    install" out of 36, with 28 people active.
+    """
+
+    def test_each_person_is_bucketed_by_their_latest_value(self):
+        captured = []
+
+        def fake(h, k, q):
+            captured.append(q)
+            return []
+        real_cov = ta.m_super_property_coverage
+        ta.m_super_property_coverage = lambda h, k: {"any": True}
+        try:
+            with _stub(fake):
+                ta.m_segments("h", "k")
+        finally:
+            ta.m_super_property_coverage = real_cov
+        self.assertTrue(captured)
+        for q in captured:
+            self.assertIn("argMax(", q)
+            self.assertIn("GROUP BY person_id", q)
+
+
+class RetentionSaysWhatItMeasuresTest(unittest.TestCase):
+    """"Returned 2+ days" read as two returns. It is 2+ active days in total,
+    the first day included, and the return need not be this week."""
+
+    def test_label_names_the_cohort_and_the_test(self):
+        m = base_metrics()
+        m["retention"] = {"ok": True, "data": {"cohort": 14, "returned": 4,
+                                               "rate": 29}}
+        text, _ = ta.render(m)
+        self.assertNotIn("Returned 2+ days", text)
+        self.assertIn("4 of the 14 people first seen the week before used "
+                      "TreeSmith again on a later day (29%)", text)
+
+
+class FunnelDropSaysWhoFromHowManyTest(unittest.TestCase):
+    """"lost 5 of this week's new people" read as 5 of 11. It was 5 of the 9
+    who onboarded, and "lost" is wrong for someone who installed yesterday."""
+
+    def _render(self):
+        m = base_metrics()
+        m["funnel"] = {"ok": True, "data": _run_funnel()}
+        return ta.render(m)
+
+    def test_headline_names_the_denominator_and_says_yet(self):
+        text, _ = self._render()
+        head = text[:text.index("Growth")]
+        self.assertIn("5 of the 9 who finished onboarding have not added a "
+                      "plant yet", head)
+        self.assertNotIn("lost", head)
+
+    def test_funnel_section_uses_the_same_sentence(self):
+        text, _ = self._render()
+        section = text[text.index("Activation funnel (people who installed"):]
+        self.assertIn("5 of the 9 who finished onboarding have not added a "
+                      "plant yet", section)
+        self.assertNotIn("lost 5", section)

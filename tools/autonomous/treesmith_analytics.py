@@ -783,6 +783,35 @@ def m_onboarding(host, key):
     return {"started": started, "completed": completed, "rate": rate}
 
 
+# How each funnel step reads in a sentence: "5 of the 9 who finished
+# onboarding have not added a plant yet".
+FUNNEL_PHRASES = {
+    "opened": "opened the app",
+    "onboarded": "finished onboarding",
+    "plant_added": "added a plant",
+    "activity_logged": "logged an activity",
+}
+
+
+def _drop_sentence(funnel_data):
+    """The biggest drop as people, with its real denominator.
+
+    "lost 5 of this week's new people" read as 5 of the 11 installs when it
+    was 5 of the 9 who onboarded, and "lost" is wrong for someone who
+    installed yesterday and may add a plant tomorrow. Returns None when the
+    step counts are unavailable, so the caller can fall back.
+    """
+    bd = funnel_data.get("biggest_drop")
+    if not bd:
+        return None
+    a, b, lost, _pct = bd
+    counts = {st[0]: st[1] for st in funnel_data.get("steps") or []}
+    if a not in counts or a not in FUNNEL_PHRASES or b not in FUNNEL_PHRASES:
+        return None
+    return (f"{lost} of the {counts[a]} who {FUNNEL_PHRASES[a]} have not "
+            f"{FUNNEL_PHRASES[b]} yet")
+
+
 FUNNEL_STEPS = (
     ("opened", "opened"),
     ("onboarded", "welcome_completed"),
@@ -1510,13 +1539,23 @@ def m_segments(host, key):
 
     splits = {}
     for prop in SEGMENT_PROPERTIES:
+        # One bucket per person: their LATEST value this week. Counting
+        # distinct people per bucket and then summing the buckets put anyone
+        # whose value changed mid-week (0 plants -> 11-30) in two buckets, so
+        # on 2026-12-14 "Plants per person" was out of 32 people and "Days
+        # since install" out of 36, with 28 active.
         rows = hogql(host, key, f"""
-            SELECT coalesce(toString(properties.{prop}), '(null)') AS value,
-                   count(DISTINCT person_id) AS people,
-                   count() AS events
-            FROM events
-            WHERE timestamp >= now() - INTERVAL 7 DAY
-              AND JSONHas(properties, '{prop}')
+            SELECT value, count() AS people, sum(n) AS events
+            FROM (
+              SELECT person_id,
+                     argMax(coalesce(toString(properties.{prop}), '(null)'),
+                            timestamp) AS value,
+                     count() AS n
+              FROM events
+              WHERE timestamp >= now() - INTERVAL 7 DAY
+                AND JSONHas(properties, '{prop}')
+              GROUP BY person_id
+            )
             GROUP BY value
             ORDER BY people DESC, value
         """)
@@ -1904,8 +1943,11 @@ def m_data_portability(host, key):
         "imports_7d": sum(r[3] for r in imports),
         "plants_imported_7d": plants_in,
         "rows_imported_7d": rows_in,
-        "plants_imported_all": sum(r[8] for r in imports),
-        "replaced_existing": sum(r[9] for r in imports),
+        # Column 9 and 10, not 8 and 9: column 8 is rows_failed_7d. Reading
+        # one column early printed failed rows as "all time" plants and the
+        # plants total as "replaced an existing library" (found 2026-12-14).
+        "plants_imported_all": sum(r[9] for r in imports),
+        "replaced_existing": sum(r[10] for r in imports),
         "rows_failed_7d": rows_failed,
         "attempted_7d": rows_in + rows_failed,
         "success_pct": (round(rows_in / (rows_in + rows_failed) * 100)
@@ -2124,9 +2166,9 @@ def _headline(metrics):
     fn = metrics.get("funnel") or {}
     if fn.get("ok") and fn["data"].get("biggest_drop"):
         a, b, lost, pct = fn["data"]["biggest_drop"]
-        rows.append(("Biggest funnel drop", f"{pct}%",
-                     f"{a} -> {b}, lost {lost} of this week's new people",
-                     RED))
+        sentence = _drop_sentence(fn["data"])
+        rows.append(("Biggest funnel gap (new people)", f"{pct}%",
+                     sentence or f"{a} -> {b}, lost {lost}", RED))
 
     # What users actually did. Counts of the act, not of the people: "plants
     # added" is a question about plants. The people figure is in the section
@@ -3007,10 +3049,12 @@ def render(metrics):
                    f"reinstalling.", GREY)
         bd = fn["data"]["biggest_drop"]
         if bd:
-            msg = f"{bd[0]} -> {bd[1]}: lost {bd[2]} ({bd[3]}%)"
-            line(f"  >> Biggest drop: {msg}")
+            sentence = _drop_sentence(fn["data"])
+            msg = (f"{sentence} ({bd[3]}%)" if sentence
+                   else f"{bd[0]} -> {bd[1]}: lost {bd[2]} ({bd[3]}%)")
+            line(f"  >> Biggest gap: {msg}")
             html(f'<div style="margin-top:6px;color:{RED};font-weight:bold;'
-                 f'font-size:13px;">Biggest drop: {msg}</div>')
+                 f'font-size:13px;">Biggest gap: {msg}</div>')
     else:
         err("Funnel", fn["error"])
 
@@ -3165,8 +3209,12 @@ def render(metrics):
         d = rt["data"]
         rate = "n/a" if d["rate"] is None else f"{d['rate']}%"
         color = GREEN if (d["rate"] or 0) >= 20 else RED
-        kv("Returned 2+ days (8-14d cohort)",
-           f"{d['returned']}/{d['cohort']} = {rate}", color)
+        # Was "Returned 2+ days (8-14d cohort) 4/14", which read as two
+        # returns. The test is 2+ active days in total, first day included,
+        # and the later day need not be this week.
+        kv("Came back",
+           f"{d['returned']} of the {d['cohort']} people first seen the week "
+           f"before used TreeSmith again on a later day ({rate})", color)
     else:
         err("Retention", rt["error"])
 
