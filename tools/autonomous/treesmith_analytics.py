@@ -79,7 +79,7 @@ EVENTS = {
     "graft_added": "graft_added",
     # Added 2026-10-22, the first way to change a graft's status: before it a
     # dead graft could only be deleted. Benedict's device test sent 3 that day,
-    # below MIN_HISTORY, so it cannot read as silent before the release ships.
+    # one active day, below MIN_ACTIVE_DAYS, so it cannot read as silent.
     "graft_status_changed": "graft_status_changed",
     "zone_added": "zone_added",
     # photo_added has fired since 2026-06-08 but was never read: photos are
@@ -145,6 +145,12 @@ AWAITING_FIRST_EVENT = {
 # fire on every release. 42 days clears that tail and still catches a capture
 # that was never wired up inside the same quarter.
 AWAITING_GRACE_DAYS = 42
+
+# What a person would have to do to send an overdue event, for the liveness
+# line "either nobody has <action>, or it is not reaching PostHog".
+NEVER_SEEN_ACTIONS = {
+    "plants_bulk_edited": "used multi-select edit",
+}
 
 # Retired event names, mapped to what replaced them.
 #
@@ -251,10 +257,35 @@ PRO_GATED_EVENTS = (
 # takes its denominator from events that carry the property, never from all
 # events. An absent property is "unknown", never "false" (DEC-317).
 
-# How many events a name must have carried historically before its silence is
-# worth reporting. Low-volume events have quiet weeks all the time; a rename
-# shows up as hundreds of events stopping dead.
-MIN_HISTORY = 20
+# Event liveness judges a quiet event against its OWN past gaps, not a fixed
+# week. Until 2026-12-14 any event with 20+ events and none in 7 days was
+# called SILENT, and the 14 Dec digest said "Renamed or dropped?" about
+# zone_added (quiet 8d, its longest past gap 12d) and data_exported (quiet
+# 15d, longest past gap 19d). Both were normal for them.
+#
+# The rule: an event quiet for 7+ days is SILENT only when the current gap is
+# longer than every gap it has had in the last GAP_LOOKBACK_DAYS. On the real
+# history that never fires on an event's normal rhythm, by construction, and
+# it still catches a rename fast where it matters: the frequent events
+# (welcome_screen_completed, plant_added, Application Opened) have longest
+# recent gaps of 1 to 3 days, so the 7-day floor is what binds and they go red
+# in a week, as before. The cost is that a rare event is only called silent
+# after beating its own record, which is a delay, not a miss.
+#
+# Why not "N x the typical gap": with 11 active days, a median gap is too
+# noisy to multiply. The longest gap is the one number the event has already
+# shown it can produce without anything being wrong.
+#
+# Why a lookback: welcome_screen_completed had a 21-day gap at the July
+# launch, and on all-time history that would let a rename hide for three
+# weeks. Usage before launch says nothing about the rhythm now. A gap counts
+# if it ENDS inside the lookback, so the gap that straddles its start counts.
+GAP_LOOKBACK_DAYS = 90
+
+# Below this many active days an event has no rhythm to judge against. It is
+# listed in grey as "too rare to judge", never red: graft_status_changed had 3
+# active days (one of them Benedict's device test) and data_imported 2.
+MIN_ACTIVE_DAYS = 5
 
 
 # ── Credentials ────────────────────────────────────────────────────────────
@@ -454,11 +485,16 @@ def m_event_liveness(host, key):
     the old build stopped sending it on 2026-07-30, and for the eleven days after
     that the digest reported a 100%-converting funnel step as a total collapse.
 
-    Three states, deliberately reported apart because they need different
+    Five states, deliberately reported apart because they need different
     fixes:
 
-      silent      the name has real history and nothing recent. Renamed, or the
+      silent      nothing for 7+ days, and the current gap is longer than any
+                  gap the event has had in GAP_LOOKBACK_DAYS. Renamed, or the
                   code path that fired it was removed.
+      quiet       nothing for 7+ days, but within the event's own normal
+                  rhythm. Grey, one line, no action.
+      too_rare    nothing for 7+ days and fewer than MIN_ACTIVE_DAYS active
+                  days ever, so there is no rhythm to judge. Grey.
       awaiting    the name is in AWAITING_FIRST_EVENT, has never appeared, and
                   was declared less than AWAITING_GRACE_DAYS ago. A build on its
                   way to users, not a defect. Reported in grey with the age, so
@@ -473,9 +509,9 @@ def m_event_liveness(host, key):
     have rendered as a red defect every Monday until the next release reached
     users, and a section that cries wolf ten times is a section nobody reads.
 
-    Anything below MIN_HISTORY is left alone; a low-volume event having a quiet
-    week is ordinary and warning about it would train the reader to skip this
-    section, which is the one failure this section cannot afford.
+    A rare event having a quiet week is ordinary, and warning about it trains
+    the reader to skip this section, which is the one failure this section
+    cannot afford. See GAP_LOOKBACK_DAYS for the rule and why.
     """
     names = sorted(set(EVENTS.values()))
     in_list = ", ".join("'%s'" % n for n in names)
@@ -483,24 +519,34 @@ def m_event_liveness(host, key):
         SELECT event,
                toString(max(toDate(timestamp))) AS last_seen,
                count() AS all_time,
-               countIf(timestamp >= now() - INTERVAL 7 DAY) AS recent
+               countIf(timestamp >= now() - INTERVAL 7 DAY) AS recent,
+               arraySort(groupUniqArray(toString(toDate(timestamp)))) AS days
         FROM events
         WHERE event IN ({in_list})
         GROUP BY event
     """)
 
-    silent = []
+    today = _today()
+    silent, quiet, too_rare = [], [], []
     seen = set()
-    for event, last_seen, all_time, recent in rows:
+    for row in rows:
+        event, last_seen, all_time, recent = row[:4]
+        days = row[4] if len(row) > 4 and row[4] else [last_seen]
         seen.add(event)
-        if recent == 0 and all_time >= MIN_HISTORY:
-            silent.append({
-                "event": event,
-                "last_seen": last_seen,
-                "days_ago": _days_since(last_seen),
-                "all_time": all_time,
-            })
-    silent.sort(key=lambda s: s["all_time"], reverse=True)
+        if recent:
+            continue
+        verdict, info = _gap_verdict(days, today)
+        if verdict == "too_rare":
+            too_rare.append({"event": event, "days_ago": info["days_ago"],
+                             "active_days": info["active_days"]})
+        elif verdict == "quiet":
+            quiet.append({"event": event, **info})
+        else:
+            silent.append({"event": event, "last_seen": last_seen,
+                           "all_time": all_time, **info})
+    silent.sort(key=lambda x: x["all_time"], reverse=True)
+    quiet.sort(key=lambda x: x["event"])
+    too_rare.sort(key=lambda x: x["event"])
 
     # An event that HAS arrived is live regardless of what AWAITING_FIRST_EVENT
     # still says, so `seen` is checked before the declaration is. That way a
@@ -523,7 +569,41 @@ def m_event_liveness(host, key):
                                "days_waiting": waited})
     awaiting.sort(key=lambda a: a["event"])
     never_seen.sort(key=lambda n: n["event"])
-    return {"silent": silent, "awaiting": awaiting, "never_seen": never_seen}
+    return {"silent": silent, "quiet": quiet, "too_rare": too_rare,
+            "awaiting": awaiting, "never_seen": never_seen}
+
+
+def _gap_verdict(days, today):
+    """Judge one quiet event against its own past gaps.
+
+    `days` is the sorted list of ISO dates the event occurred on. Returns
+    (verdict, info) where verdict is "silent", "quiet" or "too_rare", and info
+    carries days_ago, longest_gap and active_days for the render.
+    """
+    dates = sorted({datetime.date.fromisoformat(str(d)[:10]) for d in days})
+    days_ago = (today - dates[-1]).days
+    if len(dates) < MIN_ACTIVE_DAYS:
+        return "too_rare", {"days_ago": days_ago, "active_days": len(dates)}
+    cutoff = today - datetime.timedelta(days=GAP_LOOKBACK_DAYS)
+    gaps = [(b - a).days for a, b in zip(dates, dates[1:]) if b >= cutoff]
+    longest = max(gaps) if gaps else 0
+    info = {"days_ago": days_ago, "longest_gap": longest,
+            "active_days": len(dates)}
+    return ("silent" if days_ago > longest else "quiet"), info
+
+
+def _today():
+    """Today's date. One seam, so tests can pin the clock."""
+    return datetime.date.today()
+
+
+def _day_month(date_str):
+    """'2026-08-31' -> '31 Aug'. Falls back to the input if it will not parse."""
+    try:
+        d = datetime.date.fromisoformat(str(date_str)[:10])
+    except (ValueError, TypeError):
+        return str(date_str)
+    return f"{d.day} {d.strftime('%b')}"
 
 
 def _days_since(date_str):
@@ -536,7 +616,7 @@ def _days_since(date_str):
         seen = datetime.date.fromisoformat(str(date_str)[:10])
     except (ValueError, TypeError):
         return None
-    return (datetime.date.today() - seen).days
+    return (_today() - seen).days
 
 
 def m_plants(host, key):
@@ -703,38 +783,98 @@ def m_onboarding(host, key):
     return {"started": started, "completed": completed, "rate": rate}
 
 
+FUNNEL_STEPS = (
+    ("opened", "opened"),
+    ("onboarded", "welcome_completed"),
+    ("plant_added", "plant_added"),
+    ("activity_logged", "activity_logged"),
+)
+
+
 def m_funnel(host, key):
-    """Activation funnel over the last 7 days: distinct devices per step.
+    """Activation funnel for the people who installed in the last 7 days.
+
+    Only the new cohort, and only in step order. Until 2026-12-14 each step
+    counted every person who did that event this week, so "opened" counted
+    every active user while "onboarded" can only ever be a new one: the
+    welcome screen is shown once. The real week read "opened 25 -> onboarded
+    9, lost 16 (64%)" when the new-user drop was 2 of 11, and the step then
+    went UP to 10 at plant_added because five returning people were counted
+    there. A funnel whose steps can rise is measuring different populations.
+
+    The cohort is the same one m_installs and m_activation use: people whose
+    first event (robots excluded) is inside the window. Returning people's
+    activity is reported under Growth and Feature usage, not here.
+
+    Step order is set membership, not timestamps: someone counts at a step if
+    they did it and every measurable step before it. Someone who reached a
+    step without the one before (a fresh id after a reinstall can add a plant
+    without seeing the welcome screen again) is not counted there; they are
+    reported as `skipped` so the render can reconcile this funnel with
+    "Added a plant (new users)", which counts anyone who added one.
 
     Reports the biggest single drop-off so the digest can call it out.
     """
-    steps = [
-        ("opened", EVENTS["opened"]),
-        ("onboarded", EVENTS["welcome_completed"]),
-        ("plant_added", EVENTS["plant_added"]),
-        ("activity_logged", EVENTS["activity_logged"]),
-    ]
-    counts = []
-    for label, event in steps:
-        # Unioned over every name the step has been sent under, so a funnel
-        # whose window reaches back before ALIAS_CUTOFF_DATE does not lose the
-        # half of the population that was still on the old build. DISTINCT
-        # person_id makes the four-week overlap safe to union.
-        rows = hogql(host, key, f"""
-            SELECT count(DISTINCT if(timestamp >= now() - INTERVAL 7 DAY,
-                                     person_id, NULL)) AS people_7d,
-                   count() AS all_time
-            FROM events WHERE event IN ({_in_list(event_names(event))})
-        """)
-        people_7d = rows[0][0] if rows else 0
-        all_time = rows[0][1] if rows else 0
-        # An event no code path has ever emitted reads as a step nobody
-        # reached. `activity_logged` is the live example: the app declares
-        # captureActivityLogged and never calls it, so this step sat at 0
-        # while the digest blamed the users. Carry whether the step is
-        # measurable at all, so the render and the drop calculation can both
-        # refuse to treat "not instrumented" as "nobody did it".
-        counts.append((label, people_7d, all_time > 0, event))
+    steps = [(label, EVENTS[k]) for label, k in FUNNEL_STEPS]
+
+    # Is each step measurable at all? An event no code path has ever emitted
+    # reads as a step nobody reached. `activity_logged` was the live example:
+    # the app declared captureActivityLogged and never called it, so the step
+    # sat at 0 while the digest blamed the users. Unioned over every name the
+    # step has been sent under (RETIRED_ALIASES).
+    all_names = [n for _label, ev in steps for n in event_names(ev)]
+    totals = {row[0]: row[1] for row in hogql(host, key, f"""
+        SELECT event, count() FROM events
+        WHERE event IN ({_in_list(all_names)})
+        GROUP BY event
+    """)}
+
+    # One row per new person. The cohort subquery and the outer query both
+    # read `FROM events`, so exclude_robots filters both: a robot's events can
+    # neither define someone's first-seen time nor count at a step.
+    flags = ",\n".join(
+        f"max(event IN ({_in_list(event_names(ev))})) AS step_{i}"
+        for i, (_label, ev) in enumerate(steps))
+    people = hogql(host, key, f"""
+        SELECT person_id,
+               toString(min(timestamp)) AS first_seen,
+               argMin(coalesce(toString(properties.$device_model), ''),
+                      timestamp) AS model,
+               argMin(coalesce(toString(properties.$app_version), ''),
+                      timestamp) AS app_version,
+               {flags}
+        FROM events
+        WHERE person_id IN (
+          SELECT person_id FROM events GROUP BY person_id
+          HAVING min(timestamp) >= now() - INTERVAL 7 DAY
+        )
+        GROUP BY person_id
+    """)
+    return _funnel_from_rows(steps, people, totals)
+
+
+def _funnel_from_rows(steps, people, totals):
+    """The funnel arithmetic, apart from the queries so it can be tested."""
+    instrumented = [sum(totals.get(n, 0) for n in event_names(ev)) > 0
+                    for _label, ev in steps]
+    reached = [0] * len(steps)
+    skipped = [0] * len(steps)
+    for row in people:
+        did = [bool(x) for x in row[4:4 + len(steps)]]
+        so_far = True
+        for i in range(len(steps)):
+            if not instrumented[i]:
+                # A step we cannot see is not a gate: requiring it would zero
+                # every step after it for a reason that is about telemetry.
+                continue
+            if so_far and did[i]:
+                reached[i] += 1
+            elif did[i]:
+                skipped[i] += 1
+            so_far = so_far and did[i]
+
+    counts = [(label, reached[i], instrumented[i], ev)
+              for i, (label, ev) in enumerate(steps)]
 
     # Biggest absolute drop between consecutive INSTRUMENTED steps. A step we
     # cannot see is skipped rather than scored: a 100% drop into an event that
@@ -749,7 +889,31 @@ def m_funnel(host, key):
         if prev_n and (biggest is None or drop > biggest[2]):
             pct = round(drop / prev_n * 100)
             biggest = (prev_label, cur_label, drop, pct)
-    return {"steps": counts, "biggest_drop": biggest}
+
+    # Several "new" ids on one phone model, one app version, one day. The
+    # 2026-12-11 week had three Z2357N ids within five hours: one finished
+    # onboarding, one stopped at the welcome screen, one added a plant without
+    # onboarding. Almost certainly one person reinstalling, each install a
+    # fresh PostHog id. Not merged, because the digest cannot prove it; named,
+    # so Benedict can judge it.
+    groups = {}
+    for row in people:
+        model, version = row[2] or "", row[3] or ""
+        if not model:
+            continue
+        key_ = (model, version, str(row[1])[:10])
+        groups[key_] = groups.get(key_, 0) + 1
+    shared = [{"model": m, "app_version": v, "date": d, "n": n}
+              for (m, v, d), n in sorted(groups.items()) if n > 1]
+
+    return {
+        "steps": counts,
+        "biggest_drop": biggest,
+        "cohort": len(people),
+        "skipped": [{"step": steps[i][0], "n": skipped[i]}
+                    for i in range(len(steps)) if skipped[i]],
+        "shared_devices": shared,
+    }
 
 
 PURCHASE_OUTCOMES = (
@@ -1505,6 +1669,30 @@ def m_reminders(host, key):
           AND timestamp >= now() - INTERVAL 7 DAY
     """)
 
+    # Who among this week's blocked people is NEW. Blocked means
+    # notifications are off for TreeSmith on that phone, and the app already
+    # handles it: the Reminders screen shows a "Notifications are off" banner
+    # with a Turn on button, and creating a reminder runs the same check. So a
+    # person who was blocked last month and is blocked again is a choice they
+    # made, not news. dc6c0ec9 was blocked on and off from 2026-09-03 and the
+    # digest raised it as an alert each Monday.
+    #
+    # New = no blocked sweep in the four weeks before this one. The first
+    # blocked date is all time, so the render can say how long it has been.
+    blocked_history = hogql(host, key, f"""
+        SELECT person_id,
+               toString(min(toDate(timestamp))) AS first_blocked,
+               countIf(timestamp >= now() - INTERVAL 7 DAY) AS this_week,
+               countIf(timestamp >= now() - INTERVAL 35 DAY
+                       AND timestamp < now() - INTERVAL 7 DAY) AS prior_4w
+        FROM events
+        WHERE event = 'reminder_sweep' AND {_num('blocked')} > 0
+        GROUP BY person_id
+        HAVING this_week > 0
+    """)
+    blocked_new = sorted(r[1] for r in blocked_history if not r[3])
+    blocked_ongoing = sorted(r[1] for r in blocked_history if r[3])
+
     # All-time, so the render can tell "never arrived" from "quiet week".
     # Hiding a section on a 7-day zero would hide a reminder feature that has
     # been live for months and simply had a slow week, which is a real reading.
@@ -1530,6 +1718,9 @@ def m_reminders(host, key):
         # notifications switched off or two separate users losing one each.
         "people_blocked": s[9] if len(s) > 9 else 0,
         "people_failed": s[10] if len(s) > 10 else 0,
+        # First-blocked dates, one per person blocked this week.
+        "blocked_new": blocked_new,
+        "blocked_ongoing": blocked_ongoing,
     }
     return {
         "all_time": scalar(ever),
@@ -1934,7 +2125,8 @@ def _headline(metrics):
     if fn.get("ok") and fn["data"].get("biggest_drop"):
         a, b, lost, pct = fn["data"]["biggest_drop"]
         rows.append(("Biggest funnel drop", f"{pct}%",
-                     f"{a} -> {b}, lost {lost}", RED))
+                     f"{a} -> {b}, lost {lost} of this week's new people",
+                     RED))
 
     # What users actually did. Counts of the act, not of the people: "plants
     # added" is a question about plants. The people figure is in the section
@@ -2120,13 +2312,18 @@ def render(metrics):
     if lv and lv["ok"]:
         d = lv["data"]
         awaiting = d.get("awaiting") or []
-        if d["silent"] or d["never_seen"] or awaiting:
+        quiet = d.get("quiet") or []
+        too_rare = d.get("too_rare") or []
+        if d["silent"] or d["never_seen"] or awaiting or quiet or too_rare:
             section("Event liveness")
             for s in d["silent"]:
                 ago = ("" if s["days_ago"] is None
                        else f" ({s['days_ago']}d ago)")
+                gap = ("" if s.get("longest_gap") is None
+                       else f", longer than its longest past gap "
+                            f"{s['longest_gap']}d")
                 kv(s["event"],
-                   f"SILENT. Last seen {s['last_seen']}{ago}, "
+                   f"SILENT. Last seen {s['last_seen']}{ago}{gap}, "
                    f"{s['all_time']} events historically. Renamed or dropped? "
                    f"Any metric reading it is showing zero.", RED)
             for entry in d["never_seen"]:
@@ -2135,15 +2332,35 @@ def render(metrics):
                 name = entry["event"] if isinstance(entry, dict) else entry
                 waited = entry.get("days_waiting") if isinstance(entry, dict) else None
                 if waited is not None:
+                    # States only what the digest knows. It used to say "the
+                    # capture was never wired up", which was false for
+                    # plants_bulk_edited: plant_list_screen.dart sends it and
+                    # the app's coverage test checks it. Never receiving an
+                    # event cannot tell "nobody did it" from "it is lost".
+                    action = NEVER_SEEN_ACTIONS.get(name, "done it")
                     kv(name,
-                       f"declared {waited}d ago and STILL never seen (grace was "
-                       f"{AWAITING_GRACE_DAYS}d). The capture was never wired "
-                       f"up, or the name does not match what the app sends.",
-                       RED)
+                       f"wired in the app, never received in {waited} days: "
+                       f"either nobody has {action}, or it is not reaching "
+                       f"PostHog.", RED)
                 else:
                     kv(name,
                        "never seen. Typo in EVENTS, or an event that never "
                        "shipped.", RED)
+            # Quiet within the event's own rhythm, and too rare to judge.
+            # One grey line each, so the reader can see why an event that is
+            # zero this week is not in red, without a line per event.
+            if quiet:
+                kv(f"Quiet, normal for them ({len(quiet)})",
+                   "; ".join(f"{q['event']} quiet {q['days_ago']}d, longest "
+                             f"past gap {q['longest_gap']}d" for q in quiet)
+                   + ". Nothing to do.", GREY)
+            if too_rare:
+                kv(f"Too rare to judge ({len(too_rare)})",
+                   "; ".join(f"{r['event']} ({r['active_days']} active "
+                             f"{'day' if r['active_days'] == 1 else 'days'} "
+                             f"ever, last {r['days_ago']}d ago)"
+                             for r in too_rare)
+                   + ". Nothing to do.", GREY)
             # Grey, and last: this is a rollout in progress, not a defect. It
             # is printed rather than hidden so that "the build has not landed
             # yet" and "we forgot to instrument it" are never the same silence.
@@ -2750,8 +2967,9 @@ def render(metrics):
     else:
         err("Onboarding", ob["error"])
 
-    # Funnel
-    section("Activation funnel (7d, distinct people)")
+    # Funnel. New people only: see m_funnel for why mixing in returning
+    # people produced a 64% "drop" that was really 18%.
+    section("Activation funnel (people who installed this week)")
     fn = metrics["funnel"]
     if fn["ok"]:
         for step in fn["data"]["steps"]:
@@ -2772,6 +2990,21 @@ def render(metrics):
             else:
                 kv(label, "not instrumented (the app has never sent this "
                           "event, so this is not a user behaviour)", RED)
+        # Reconciles the funnel with "Added a plant (new users)", which
+        # counts anyone in the cohort who added one, in or out of order.
+        labels = [st[0] for st in fn["data"]["steps"]]
+        for sk in fn["data"].get("skipped") or []:
+            i = labels.index(sk["step"]) if sk["step"] in labels else 0
+            before = labels[i - 1] if i > 0 else "the step before"
+            kv("", f"{sk['n']} more did {sk['step']} without {before} "
+                   f"first, so not counted at that step", GREY)
+        cohort = fn["data"].get("cohort")
+        for sd in fn["data"].get("shared_devices") or []:
+            day = datetime.date.fromisoformat(sd["date"])
+            kv("", f"{sd['n']} of the {cohort} new ids are one phone model "
+                   f"on one day ({sd['model']}, {day.day} "
+                   f"{day.strftime('%b')}): possibly one person "
+                   f"reinstalling.", GREY)
         bd = fn["data"]["biggest_drop"]
         if bd:
             msg = f"{bd[0]} -> {bd[1]}: lost {bd[2]} ({bd[3]}%)"
@@ -2975,24 +3208,50 @@ def render(metrics):
             kv("  Past due and still not done",
                str(sw["left_due"]),
                RED if sw["left_due"] else GREY)
-            if sw["blocked"] or sw["failed"]:
-                # Was two bare numbers with a slash between them. Say what
-                # each is, how many people it hit, and what it costs the user.
-                parts = []
-                if sw["blocked"]:
-                    parts.append(
-                        f"{sw['blocked']} blocked by the phone (almost always "
-                        f"notifications switched off for TreeSmith), "
-                        f"affecting {sw['people_blocked']} "
-                        f"{'person' if sw['people_blocked'] == 1 else 'people'}")
-                if sw["failed"]:
-                    parts.append(
-                        f"{sw['failed']} failed for another reason, affecting "
-                        f"{sw['people_failed']} "
-                        f"{'person' if sw['people_failed'] == 1 else 'people'}")
-                alert("some reminders could not be set when the app opened",
-                      "; ".join(parts) + ". Those reminders will not go off.",
-                      PRODUCT)
+            if sw["blocked"]:
+                # Said in full every week, alerted only when it is news. The
+                # app already shows these people a "Turn on" banner, so a
+                # person already known to have notifications off needs nothing
+                # from Benedict. Without the history (an older metric, or a
+                # query that failed) everyone counts as new: hiding a real
+                # change is worse than repeating a known one.
+                known = "blocked_new" in sw and "blocked_ongoing" in sw
+                new = sw["blocked_new"] if known else None
+                ongoing = sw["blocked_ongoing"] if known else []
+                n = sw["people_blocked"]
+                detail = (f"{n} {'person has' if n == 1 else 'people have'} "
+                          f"notifications off for TreeSmith "
+                          f"({sw['blocked']} reminders could not be set)")
+                if known:
+                    parts = []
+                    if new:
+                        parts.append(f"{len(new)} new this week")
+                    if ongoing:
+                        parts.append(
+                            "already off before this week, first seen off "
+                            + " and ".join(_day_month(d) for d in ongoing))
+                    if parts:
+                        detail += ": " + "; ".join(parts)
+                detail += (". Their reminders will not go off. The app shows "
+                           "them a Turn on banner on the Reminders screen.")
+                kv("Notifications off", detail, RED if new or not known
+                   else GREY)
+                if new or not known:
+                    k = len(new) if known else n
+                    alert("notifications newly off for TreeSmith",
+                          f"{k} {'person' if k == 1 else 'people'} newly "
+                          f"blocked this week (none in the 4 weeks before). "
+                          f"Their reminders will not go off until they tap "
+                          f"Turn on.", PRODUCT)
+            if sw["failed"]:
+                # Failed is not the permission: something else went wrong
+                # while setting the reminder. Always worth a look.
+                pf = sw["people_failed"]
+                alert("some reminders failed to set when the app opened",
+                      f"{sw['failed']} failed for a reason other than "
+                      f"notifications being off, affecting {pf} "
+                      f"{'person' if pf == 1 else 'people'}. Those reminders "
+                      f"will not go off.", PRODUCT)
         note(REMINDER_DELIVERY_NOTE)
     elif rm and not rm["ok"]:
         section("Reminders (7d)")

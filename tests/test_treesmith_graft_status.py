@@ -42,7 +42,8 @@ class GraftStatusRegistryTest(unittest.TestCase):
     def test_the_developer_test_events_do_not_make_it_silent(self):
         """The 3 events from the 2026-10-22 device test are history, but too
         little to call a quiet week a regression before the release ships."""
-        self.assertGreater(ta.MIN_HISTORY, 3)
+        # One active day (2026-10-22); liveness needs MIN_ACTIVE_DAYS.
+        self.assertGreater(ta.MIN_ACTIVE_DAYS, 1)
 
 
 class GraftStatusRenderTest(unittest.TestCase):

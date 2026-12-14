@@ -164,7 +164,8 @@ class AwaitingFirstEventTest(unittest.TestCase):
         """The dangerous case: still declared, but now has real history."""
         rows = [[n, "2026-08-30", 500, 50] for n in ta.EVENTS.values()
                 if n != "graft_added"]
-        rows.append(["graft_added", "2026-07-01", 400, 0])
+        days = [f"2026-06-{d:02d}" for d in range(1, 31)] + ["2026-07-01"]
+        rows.append(["graft_added", "2026-07-01", 400, 0, days])
         data = self._classify(rows)
         self.assertEqual([s["event"] for s in data["silent"]], ["graft_added"])
         self.assertEqual(data["awaiting"], [])
@@ -229,7 +230,7 @@ class AwaitingRenderTest(unittest.TestCase):
         text, html = self._render(never_seen=[{
             "event": "graft_added", "declared": "2026-08-31",
             "days_waiting": 60}])
-        self.assertIn("60d", text)
+        self.assertIn("60 days", text)
         start = html.index("graft_added")
         self.assertIn(f"color:{ta.RED}", html[start:start + 600])
 
@@ -513,7 +514,7 @@ class AliasUnionTest(unittest.TestCase):
 
         def fake(host, key, query):
             captured.append(query)
-            return [[10, 100]]
+            return [["welcome_screen_completed", 100]] if "GROUP BY event" in query else []
 
         ta.hogql = fake
         try:
@@ -527,7 +528,7 @@ class AliasUnionTest(unittest.TestCase):
     def test_funnel_steps_carry_their_event_name(self):
         """So the render can tell awaiting from never-instrumented."""
         real = ta.hogql
-        ta.hogql = lambda h, k, q: [[10, 100]]
+        ta.hogql = lambda h, k, q: []
         try:
             data = ta.m_funnel("h", "k")
         finally:

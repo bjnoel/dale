@@ -24,6 +24,7 @@ These tests pin the rendered text, because per DEC-251 the render is the only
 surface a human reads. They never touch the network.
 """
 
+import datetime
 import os
 import sys
 import unittest
@@ -113,8 +114,8 @@ class EventNamesTest(unittest.TestCase):
     def test_funnel_onboarded_step_reads_the_live_event(self):
         """m_funnel's steps are built from EVENTS, not from loose strings."""
         import inspect
-        source = inspect.getsource(ta.m_funnel)
-        self.assertIn('EVENTS["welcome_completed"]', source)
+        self.assertIn(("onboarded", "welcome_completed"), ta.FUNNEL_STEPS)
+        self.assertIn("EVENTS[k]", inspect.getsource(ta.m_funnel))
 
 
 class LivenessRenderTest(unittest.TestCase):
@@ -201,19 +202,26 @@ class LivenessClassifierTest(unittest.TestCase):
             ta.hogql = real
 
     def test_event_with_history_and_no_recent_events_is_silent(self):
+        # Near-daily from June, then nothing since 2026-07-30: a gap far
+        # longer than any it had before, which is what a rename looks like.
+        days = [str(datetime.date(2026, 6, 1) + datetime.timedelta(days=i))
+                for i in range(60)]
         data = self._classify([
             [name, "2026-08-09", 500, 50] for name in ta.EVENTS.values()
-        ][:-1] + [["purchase_succeeded", "2026-07-30", 152, 0]])
+        ][:-1] + [["purchase_succeeded", "2026-07-30", 152, 0, days]])
         self.assertEqual([s["event"] for s in data["silent"]],
                          ["purchase_succeeded"])
         self.assertEqual(data["silent"][0]["all_time"], 152)
         self.assertEqual(data["silent"][0]["last_seen"], "2026-07-30")
 
     def test_low_volume_event_going_quiet_does_not_warn(self):
-        """Below MIN_HISTORY a zero week is ordinary, not a rename."""
+        """Below MIN_ACTIVE_DAYS there is no rhythm to judge: too rare, not red."""
         rows = [[name, "2026-08-09", 500, 50] for name in ta.EVENTS.values()]
-        rows[-1] = [rows[-1][0], "2026-07-30", ta.MIN_HISTORY - 1, 0]
-        self.assertEqual(self._classify(rows)["silent"], [])
+        days = [f"2026-07-{d:02d}" for d in range(26, 26 + ta.MIN_ACTIVE_DAYS - 1)]
+        rows[-1] = [rows[-1][0], days[-1], 40, 0, days]
+        data = self._classify(rows)
+        self.assertEqual(data["silent"], [])
+        self.assertEqual([r["event"] for r in data["too_rare"]], [rows[-1][0]])
 
     def test_an_event_absent_from_the_result_set_is_never_seen(self):
         """An undeclared event that never arrives is a defect, not a rollout.
@@ -312,12 +320,18 @@ class UninstrumentedFunnelStepTest(unittest.TestCase):
     def _funnel(self, per_step):
         """Drive the real m_funnel with a stubbed hogql.
 
-        m_funnel issues one query per step in order, each returning
-        [[people_7d, all_time]].
+        `per_step` is (people reaching the step, all-time event count) per
+        step. m_funnel now reads one row per new person, so the helper builds
+        a nested cohort that reaches exactly those counts in step order.
         """
+        steps = [ta.EVENTS[k] for _label, k in ta.FUNNEL_STEPS]
+        totals = [[ev, all_time] for ev, (_n, all_time) in zip(steps, per_step)]
+        people = []
+        for i in range(per_step[0][0]):
+            flags = [1 if i < n else 0 for n, _all in per_step]
+            people.append([f"p{i}", "2026-08-09 00:00:00", "", ""] + flags)
         real = ta.hogql
-        seq = iter([[list(row)] for row in per_step])
-        ta.hogql = lambda h, k, q: next(seq)
+        ta.hogql = lambda h, k, q: totals if "GROUP BY event" in q else people
         try:
             return ta.m_funnel("host", "key")
         finally:
