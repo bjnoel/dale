@@ -16822,3 +16822,23 @@ goes to Benedict: (a) in-cap pages, (b) the tail, (c) stop and measure.
 **Checks.** No em or en dashes. Two first-draft claims cut before commit: a longan-vs-lychee chill
 claim and two cultivar recommendations with no source, and a starfruit kidney-toxicity FAQ that
 recapped the core food-safety section. Full suite green (4,141).
+
+## DEC-369 (2026-12-17): Daleys declined commission; accept it, and offer their team Treesmith instead
+**What happened.** Correy replied on 2026-12-16 to the commission question Benedict raised on
+2026-10-18. Daleys' staff discussed it at two meetings and would rather not add an ongoing cost
+going into 2027. They prefer to say thanks with plants, as they do for people who feature their
+plants in videos, and asked which varieties Benedict is keen on when the next WA window opens.
+
+**Decision (Benedict).** Accept the no. The listing does not change. Do not raise commission with
+Daleys again unless they do. In the same reply, offer Correy's team free Treesmith Pro and Cloud
+Backup to try.
+
+**Considered, not in the draft.** A Treesmith card in Daleys' orders, with a commission to them.
+Benedict raised it, then judged the free accounts the better first step. Nothing exists today to
+attribute an app sale to a nursery's card, so a commission could not be calculated yet.
+
+**Idea only, nothing committed.** The nursery photographs a plant before posting it and the customer
+gets it in Treesmith as the first photo. The reply says it is not built and asks whether it would
+suit how they pack. It would be a change to the app, so it is Benedict's call.
+
+**State.** Reply saved as a Fastmail draft on 2026-12-17, not sent. Register updated.

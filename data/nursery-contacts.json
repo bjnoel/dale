@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-17",
   "note": "Nursery relationship register (DAL-80). One record per monitored nursery, plus prospects (`prospect: true`): nurseries we have written to but do not scrape, kept here so BCC'd mail and replies log against them. Source of truth for who we can contact, what we have said to them, and what is outstanding. Referral click counts are NOT stored here: nursery_crm.py pulls them live from Plausible so they cannot go stale. Contact details were researched in March 2026 and were only recorded in a Linear comment until now, which is why they were unusable. Touches are recorded only where there is evidence; 'evidence' names where that evidence lives. Absence of a touch means we have no record of one, not proof none happened. Heaven On Earth Fruit Trees was removed 2026-08-27 at their own request (they replied to touch 1 demanding removal); their record including contact details was deleted rather than kept, and re-adding them is blocked in state/ticket-blocklist.json.",
   "statuses": {
     "not_contacted": "No recorded outreach.",
@@ -150,10 +150,22 @@
           "by": "benedict",
           "summary": "Re: Your nursery is on treestock.com.au",
           "evidence": "resend:1795bbf0-f95e-46ae-b97e-f23bef85c502"
+        },
+        {
+          "date": "2026-12-16",
+          "direction": "in",
+          "channel": "email",
+          "by": "correy",
+          "summary": "Declined ongoing commission after two staff meetings: online retail headwinds going into 2027, careful about any extra ongoing cost. Prefers plants as a thank-you, as they do for people who feature their plants in videos and websites. Asked Benedict to name a few varieties he's keen on when the next WA window opens. Pleased the report numbers keep growing, with WA interest even while the window is closed. Noted the Krasuey arrived 2026-11-11.",
+          "evidence": "Fastmail thread A-GCZSia0aF-, read 2026-12-17; arrived to his inbox so not BCC-captured"
         }
       ],
-      "open_action": null,
-      "notes": "Meta feed URL is obscured (feeds/meta-products-<token>.php), treat as semi-private: fetch it, never publish it. Verified 2026-08-15: feed 'out of stock' includes PreSale items (SKU 5642 almond is PreSale on-page, in-stock 18 on Plant-List, out of stock in feed), so the binary feed alone would drop the winter catalogue pre-orders; the custom 4-state feed is the one to take. Custom feed live as our source from 2026-08-20 (DEC-304): treat the URL as semi-private, it lives in /opt/dale/secrets/feeds.env and is never committed. Correy re-sent the same URL on 2026-08-27, unchanged. Feed now HAS a category column (added 2026-08-27, last column, 1998/1998 groups), so the frozen daleys_category_map.json is demoted to a fallback rather than load-bearing. Its vocabulary is breadcrumb paths ('Fruit Trees/Tropical Fruit Trees/Sapodilla'), not the Plant-List headings, and fruit_filters had to learn a third spelling ('Plant List/Fruit and Nut Trees'). PreSale and PreOrder are DIFFERENT waits, not synonyms: 1-2 months from a seasonal catalogue vs 1-6 months once a graft or cutting has struck. Two rows carry a healthy qty while saying OutOfStock (sku 1045 qty 40, sku 3939 qty 36); availability is the authority, qty is advisory. QTY vs OutOfStock EXPLAINED (Correy, 2026-08-31): plants blocked from automatic pre-purchase keep a qty while showing OutOfStock online; OutOfStock is correct. Verified 2026-10-18: sku 3939 now qty 0, sku 1045 has since become a real presale (qty 37). Nine other skus (5075, 5073, 1106, 4350, 2122, 4990, 810, 4949, 2160) show the same pattern today: expected, do not raise with Correy again."
+      "open_action": {
+        "owner": "benedict",
+        "what": "Send Correy the reply saved in Fastmail Drafts 2026-12-17 (accepts the no on commission, offers the team free Treesmith Pro + Cloud Backup).",
+        "since": "2026-12-17"
+      },
+      "notes": "Meta feed URL is obscured (feeds/meta-products-<token>.php), treat as semi-private: fetch it, never publish it. Verified 2026-08-15: feed 'out of stock' includes PreSale items (SKU 5642 almond is PreSale on-page, in-stock 18 on Plant-List, out of stock in feed), so the binary feed alone would drop the winter catalogue pre-orders; the custom 4-state feed is the one to take. Custom feed live as our source from 2026-08-20 (DEC-304): treat the URL as semi-private, it lives in /opt/dale/secrets/feeds.env and is never committed. Correy re-sent the same URL on 2026-08-27, unchanged. Feed now HAS a category column (added 2026-08-27, last column, 1998/1998 groups), so the frozen daleys_category_map.json is demoted to a fallback rather than load-bearing. Its vocabulary is breadcrumb paths ('Fruit Trees/Tropical Fruit Trees/Sapodilla'), not the Plant-List headings, and fruit_filters had to learn a third spelling ('Plant List/Fruit and Nut Trees'). PreSale and PreOrder are DIFFERENT waits, not synonyms: 1-2 months from a seasonal catalogue vs 1-6 months once a graft or cutting has struck. Two rows carry a healthy qty while saying OutOfStock (sku 1045 qty 40, sku 3939 qty 36); availability is the authority, qty is advisory. QTY vs OutOfStock EXPLAINED (Correy, 2026-08-31): plants blocked from automatic pre-purchase keep a qty while showing OutOfStock online; OutOfStock is correct. Verified 2026-10-18: sku 3939 now qty 0, sku 1045 has since become a real presale (qty 37). Nine other skus (5075, 5073, 1106, 4350, 2122, 4990, 810, 4949, 2160) show the same pattern today: expected, do not raise with Correy again.\n\nCOMMISSION DECLINED 2026-12-16 (DEC-369). Staff discussed it twice; Benedict accepted. Do NOT raise commission or a referral percentage on plant sales with Daleys again unless Correy does. Standing arrangement: plants as a thank-you. When the next WA window opens (2027, date not set), Benedict sends Correy a few varieties he is keen on."
     },
     {
       "key": "ross-creek",
