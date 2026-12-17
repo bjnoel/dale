@@ -16842,3 +16842,10 @@ gets it in Treesmith as the first photo. The reply says it is not built and asks
 suit how they pack. It would be a change to the app, so it is Benedict's call.
 
 **State.** Reply saved as a Fastmail draft on 2026-12-17, not sent. Register updated.
+
+**Update, 2026-12-17: sent, without the photo idea.** Benedict sent a revised reply. The
+photo-before-posting idea was left out: Correy had just said they are wary of extra costs, it adds
+work to every order, and the feature does not exist. Correy has NOT been told about it, so it can
+be raised later if they take up the app. The reply attached two Treesmith screenshots of the
+Krasuey Daleys sent (whole plant, new growth) and offered the team free Pro and Cloud Backup.
+Waiting on Correy.
