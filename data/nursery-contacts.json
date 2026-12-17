@@ -362,11 +362,11 @@
         }
       ],
       "open_action": {
-        "owner": "benedict",
-        "what": "Wait for VJ's reply to the 2026-11-05 WhatsApp (page link only). Paste any reply, WhatsApp isn't captured. The report and GoAffPro ask come later, in person or once he's replied.",
-        "since": "2026-11-05"
+        "owner": "dale",
+        "what": "No reply from VJ to the 2026-11-05 WhatsApp (confirmed by Benedict 2026-12-17). Do not draft another message unless Benedict asks; next step is in person, when he next sees VJ.",
+        "since": "2026-12-17"
       },
-      "notes": "WA, so Benedict can follow up in person. WhatsApp available on the same number. 4th largest referral destination and the largest WA one. CONTACT (Benedict, 2026-10-18): run by VJ, who also runs Tass1 Trees (walk-in nursery, Middle Swan; not tracked on treestock, being walk-in only) and has a Facebook presence. Benedict has met him in person and chatted for about 20 minutes (date not recorded, so not logged as a touch). The 2026-03 notes name the Tass1 contact as 'Joe'; unconfirmed whether that is the same person. Their site says the number is WhatsApp only, Mon-Sat 8-5. Sept 2026 report built: https://treestock.com.au/reports/perth-mobile-nursery-2026-09-74ed52098b.html (offer goaffpro, Shopify). 147 people (75 in Aug), 227 clicks, 67% of clicks from WA, 28% from states they cannot deliver to; only 3% of product clicks hit sold-out lines; their Irwin mango is the only one in stock across the 27 nurseries."
+      "notes": "WA, so Benedict can follow up in person. WhatsApp available on the same number. 4th largest referral destination and the largest WA one. CONTACT (Benedict, 2026-10-18): run by VJ, who also runs Tass1 Trees (walk-in nursery, Middle Swan; not tracked on treestock, being walk-in only) and has a Facebook presence. Benedict has met him in person and chatted for about 20 minutes (date not recorded, so not logged as a touch). The 2026-03 notes name the Tass1 contact as 'Joe'; unconfirmed whether that is the same person. Their site says the number is WhatsApp only, Mon-Sat 8-5. Sept 2026 report built: https://treestock.com.au/reports/perth-mobile-nursery-2026-09-74ed52098b.html (offer goaffpro, Shopify). 147 people (75 in Aug), 227 clicks, 67% of clicks from WA, 28% from states they cannot deliver to; only 3% of product clicks hit sold-out lines; their Irwin mango is the only one in stock across the 27 nurseries.\n\n2026-12-17: Benedict confirms VJ never replied to the 2026-11-05 WhatsApp. No further message planned; the report and GoAffPro ask wait until Benedict next sees VJ in person."
     },
     {
       "key": "yalca-fruit-trees",
@@ -1220,12 +1220,8 @@
           "evidence": "Benedict told Dale in session 2026-11-12 (exact contact date and channel not stated)"
         }
       ],
-      "open_action": {
-        "owner": "benedict",
-        "since": "2026-11-12",
-        "what": "Send Andrew the short Treesmith Pro + Cloud Backup offer drafted in session 2026-11-12, or drop it."
-      },
-      "notes": "DECLINED LISTING 2026-11-12. Do NOT scrape kalamundaplants.com.au or add them to the stocklib registry. Not an angry opt-out (contrast Heaven On Earth, DEC-319): he is too busy to cope with more orders, so it is a capacity no, not hostility. Only Andrew's explicit say-so reverses it. Domain kalamundaplants.com.au resolves with Microsoft 365 MX (checked 2026-11-12), but no address on file. Kalamunda, Perth Hills WA, so Benedict can visit in person.\n\nFROM HIS ABOUT PAGE (pasted by Benedict 2026-11-12): trades as Kalamunda Plant Company (KPCo), started 2018. Andrew propagates everything he sells himself (no bought-in stock), 700+ edible, medicinal and bush food plants, coir pots, organic mix, no sprays. No grafting. Online and Facebook only, no public nursery, does every job himself including deliveries (Perth metro and Kalamunda pickup). Diploma of Horticulture, former police officer, founded the Kalamunda Garden Festival. The one-man operation is why more orders is a problem, not a selling point."
+      "open_action": null,
+      "notes": "DECLINED LISTING 2026-11-12. Do NOT scrape kalamundaplants.com.au or add them to the stocklib registry. Not an angry opt-out (contrast Heaven On Earth, DEC-319): he is too busy to cope with more orders, so it is a capacity no, not hostility. Only Andrew's explicit say-so reverses it. Domain kalamundaplants.com.au resolves with Microsoft 365 MX (checked 2026-11-12), but no address on file. Kalamunda, Perth Hills WA, so Benedict can visit in person.\n\nFROM HIS ABOUT PAGE (pasted by Benedict 2026-11-12): trades as Kalamunda Plant Company (KPCo), started 2018. Andrew propagates everything he sells himself (no bought-in stock), 700+ edible, medicinal and bush food plants, coir pots, organic mix, no sprays. No grafting. Online and Facebook only, no public nursery, does every job himself including deliveries (Perth metro and Kalamunda pickup). Diploma of Horticulture, former police officer, founded the Kalamunda Garden Festival. The one-man operation is why more orders is a problem, not a selling point.\n\nTREESMITH OFFER CLOSED 2026-12-17: Benedict reports Andrew said he isn't interested. Do not offer Treesmith or a listing again unless Andrew raises it."
     },
     {
       "key": "growthyme",
