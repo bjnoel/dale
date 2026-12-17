@@ -1209,7 +1209,7 @@
       "phone": null,
       "contact_form": null,
       "preferred_channel": null,
-      "status": "courtesy",
+      "status": "cold",
       "touches": [
         {
           "date": "2026-11-12",

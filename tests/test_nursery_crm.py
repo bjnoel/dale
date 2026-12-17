@@ -73,7 +73,8 @@ class TestRegisterData(unittest.TestCase):
         self.assertNotIn("ladybird", missing)
         for key in missing:
             n = crm.find(self.reg, key)
-            self.assertTrue(n.get("open_action") or n["status"] == "personal",
+            # cold = decided not to chase, so there is no contact route to find.
+            self.assertTrue(n.get("open_action") or n["status"] in ("personal", "cold"),
                             f"{key} has no contact route and nobody owns fixing it")
 
     def test_no_em_dashes_in_register_text(self):
